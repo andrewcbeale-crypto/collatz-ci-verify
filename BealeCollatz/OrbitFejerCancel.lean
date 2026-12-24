@@ -1693,4 +1693,17 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ 
 #print axioms theorem_91_no_positive_integer_boost_fixed_points
 #print axioms theorem_92_crt_modulus_surplus_over_height_gain
 
+
+/-- 93. Magnitude-Scaled Stage-N (19N-Bit) Gate Capture for Any B0-Bit Integer -/
+theorem theorem_93_magnitude_scaled_stage_n_capture (B0 n : ℕ) (hn : n < 2 ^ B0) :
+    let N := B0 / 19 + 1
+    n < 2 ^ (19 * N) ∧ n % 2 ^ (19 * N) = n := by
+  intro N
+  have hB : B0 < 19 * N := by omega
+  have hpow : 2 ^ B0 ≤ 2 ^ (19 * N) := Nat.pow_le_pow_right (by norm_num) (le_of_lt hB)
+  have hlt : n < 2 ^ (19 * N) := lt_of_lt_of_le hn hpow
+  exact ⟨hlt, Nat.mod_eq_of_lt hlt⟩
+
+#print axioms theorem_93_magnitude_scaled_stage_n_capture
+
 end BealeCollatz.Theorems54to74
