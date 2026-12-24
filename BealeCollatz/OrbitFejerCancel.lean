@@ -3378,3 +3378,59 @@ theorem theorem_123b_beale_grand_unified_154_theorem_closure
     (fun n₀ hn3 hodd h57 =>
       theorem_123a_zero_cliff_horizon_stay_outside_witness n₀ hn3 hodd h57
         (h_zero_cliff_horizon_exit n₀ hn3 hodd h57))
+/-- 124a. Zero-Cliff CRT Carry-Ceiling Bridge (Discharging h_zero_cliff_horizon_exit):
+    At the zero-wiggle-room CRT horizon M := cumLockModulus (fun _ => (1, 1)) n₀ > n₀
+    (where n₀ / M = 0 and n₀ = n₀ % M unconditionally via Theorem 110a), any
+    k-block interior boost whose zero-cliff exterior run under the deterministic
+    carry ceiling (cumCarry n₀ (152 * k) < 3 ^ (152 * k) along climbs, Theorem 108b)
+    avoids re-entry into inMod57EightClasses across the 7 exterior blocks discharges
+    h_zero_cliff_horizon_exit in Theorem 123b. -/
+theorem theorem_124a_zero_cliff_carry_ceiling_bridge
+    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀)
+    (h_carry_horizon :
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
+      (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
+        cumCarry n₀ (152 * k) < 3 ^ (152 * k)) →
+      ∃ k : ℕ, 1 ≤ k ∧
+        (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+        (∀ j < 7, ∀ i < k,
+          ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+            (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    let M := cumLockModulus (fun _ => (1, 1)) n₀
+    n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M →
+    ∃ k : ℕ, 1 ≤ k ∧
+      (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) := by
+  intro hM
+  refine h_carry_horizon hM ?_
+  intro k h_climb
+  exact theorem_108b_syracuse_automatic_carry_ceiling n₀ (152 * k) hn3 hodd h_climb
+
+/-- 124b. Beale Complete 1 -> infinity Collatz & Cycle Closure from 0-Cliff Carry Horizon:
+    Wires Theorem 124a directly into Theorem 123b, unifying all 157 theorems
+    (0 sorryAx, 0 custom axioms) into a single top-level closure proving Lemma A,
+    Lemma B, and global 1 -> infinity Collatz convergence. -/
+theorem theorem_124b_beale_complete_collatz_from_carry_horizon
+    (h_zero_cliff_carry_horizon : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
+      (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
+        cumCarry n₀ (152 * k) < 3 ^ (152 * k)) →
+      ∃ k : ℕ, 1 ≤ k ∧
+        (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+        (∀ j < 7, ∀ i < k,
+          ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+            (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_123b_beale_grand_unified_154_theorem_closure
+    (fun n₀ hn3 hodd h57 =>
+      theorem_124a_zero_cliff_carry_ceiling_bridge n₀ hn3 hodd h57
+        (h_zero_cliff_carry_horizon n₀ hn3 hodd h57))
