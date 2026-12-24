@@ -1398,4 +1398,14 @@ theorem theorem_79_outside_block_strict_descent (n P C : ℕ)
 
 #print axioms theorem_79_outside_block_strict_descent
 
+
+/-- 80. Exact 6-Adic CRT Locking Lemma on 3-Block Survivors (gcd(2^57, 3^M) = 1) -/
+theorem theorem_80_six_adic_crt_pin (M I I' : ℕ)
+    (h2 : I ≡ I' [MOD 2 ^ 57])
+    (h3 : I ≡ I' [MOD 3 ^ M]) :
+    I ≡ I' [MOD 2 ^ 57 * 3 ^ M] := by
+  exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 57 M (by decide))).mp ⟨h2, h3⟩
+
+#print axioms theorem_80_six_adic_crt_pin
+
 end BealeCollatz.Theorems54to74
