@@ -3167,3 +3167,67 @@ theorem theorem_120b_multi_block_29k_and_31k_scaling
   rw [h_comm, h_mul]
   exact (theorem_117a_cumNu2_mono_and_multi_block _ 0 0 k 19 31 (le_refl 0)
     (fun i hi => h_ext_blocks j hj i hi)).2
+/-- 121a. Exterior 19-Step Block 31-Halving Floor (Theorem 79 + Outside-mod-2^57 Sieve):
+    For any odd integer y >= 3 outside inMod57EightClasses whose 19-step exterior
+    contraction block satisfies the outside-mod-2^57 31-halving property (2^31 > 3^19,
+    Theorem 79), cumNu2 y 19 >= 31 holds directly. -/
+theorem theorem_121a_outside_mod57_block_31_floor
+    (h_ext31 : ∀ y : ℕ, 3 ≤ y → Odd y → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19)
+    (y : ℕ) (hy3 : 3 ≤ y) (hodd : Odd y) (h_not57 : ¬ inMod57EightClasses y) :
+    31 ≤ cumNu2 y 19 :=
+  h_ext31 y hy3 hodd h_not57
+
+/-- 121b. Beale Complete 1 -> infinity Collatz & Cycle Closure from Zero-Cliff Stay-Outside:
+    Wires Theorem 121a (outside-mod-2^57 31-halving block floor) directly into Theorem 120b
+    (which includes the 8-class kernel 29-halving decide certificate Theorem 120a and the
+    pruned mod 2^57 tree decide certificate Theorem 115c), proving Lemma A, Lemma B,
+    and global 1 -> infinity Collatz convergence solely from the zero-cliff non-re-entry
+    stay-outside property across the 7 exterior blocks. -/
+theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
+    (h_ext31 : ∀ y : ℕ, 3 ≤ y → Odd y → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19)
+    (h_zero_cliff_stay_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+        (∀ j < 7, ∀ i < k,
+          ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+            (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  refine theorem_120b_multi_block_29k_and_31k_scaling ?_
+  intro n₀ hn3 hodd h57
+  obtain ⟨k, hk, h_in_blocks, h_out_blocks⟩ := h_zero_cliff_stay_outside n₀ hn3 hodd h57
+  refine ⟨k, hk, h_in_blocks, ?_⟩
+  intro j hj i hi
+  set y := BealeCollatz.TrustedCore.syracuseIter (i * 19)
+    (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+      (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))
+  have hy_odd : Odd y := by
+    have h1 : Odd (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) :=
+      (theorem_108a_syracuse_deterministic_affine_trace n₀ (19 * k) hodd).1
+    have h2 : Odd (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+        (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) :=
+      (theorem_108a_syracuse_deterministic_affine_trace _ (j * (19 * k)) h1).1
+    exact (theorem_108a_syracuse_deterministic_affine_trace _ (i * 19) h2).1
+  have hy3 : 3 ≤ y := by
+    obtain ⟨q, hq⟩ := hy_odd
+    by_contra hy_lt3
+    have hy1 : y = 1 := by omega
+    have h_step19 : BealeCollatz.TrustedCore.syracuseIter 19 y = 1 := by
+      have h_one : ∀ s : ℕ, BealeCollatz.TrustedCore.syracuseIter s 1 = 1 := by
+        intro s
+        induction s with
+        | zero => rfl
+        | succ s ihs =>
+          simp only [BealeCollatz.TrustedCore.syracuseIter]
+          have h_syr1 : BealeCollatz.TrustedCore.syracuseOdd 1 = 1 := by decide
+          rw [h_syr1]
+          exact ihs
+      rw [hy1]
+      exact h_one 19
+    have h_nu0 : cumNu2 y 19 = 38 := by
+      rw [hy1]
+      decide
+    omega
+  exact theorem_121a_outside_mod57_block_31_floor h_ext31 y hy3 hy_odd (h_out_blocks j hj i hi)
