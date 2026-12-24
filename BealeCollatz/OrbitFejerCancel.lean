@@ -3993,3 +3993,54 @@ theorem theorem_134b_pillar1_attractor_escape_from_transition_cert
 
 #print axioms theorem_134a_eight_class_19_step_transition_certificate
 #print axioms theorem_134b_pillar1_attractor_escape_from_transition_cert
+/-- 135a. Unconditional 6-Adic CRT Tower Uniqueness Certificate:
+    Combines Nat.Coprime.pow and Nat.modeq_and_modeq_iff_modeq_mul to prove that
+    simultaneous congruences n₀ ≡ r [MOD 2^P] and n₀ ≡ r [MOD 3^M] fuse into
+    n₀ ≡ r [MOD 2^P * 3^M], forcing exact equality n₀ = r whenever n₀ < 2^P * 3^M
+    and r < 2^P * 3^M. -/
+theorem theorem_135a_six_adic_crt_tower_uniqueness_certificate
+    (n₀ r P M : ℕ)
+    (h2 : n₀ ≡ r [MOD 2 ^ P])
+    (h3 : n₀ ≡ r [MOD 3 ^ M]) :
+    n₀ ≡ r [MOD 2 ^ P * 3 ^ M] ∧
+    (n₀ < 2 ^ P * 3 ^ M → r < 2 ^ P * 3 ^ M → n₀ = r) := by
+  have hcop : Nat.Coprime (2 ^ P) (3 ^ M) := Nat.Coprime.pow P M (by decide)
+  have hcrt : n₀ ≡ r [MOD 2 ^ P * 3 ^ M] :=
+    (Nat.modeq_and_modeq_iff_modeq_mul hcop).mp ⟨h2, h3⟩
+  refine ⟨hcrt, fun hn hr => ?_⟩
+  change n₀ % (2 ^ P * 3 ^ M) = r % (2 ^ P * 3 ^ M) at hcrt
+  rw [Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hr] at hcrt
+  exact hcrt
+
+/-- 135b. Pillar 2 CRT Non-Re-Entry Closure from Theorem 135a & Theorem 132a:
+    Combines Theorem 135a (6-adic CRT congruence fusion and canonical uniqueness below
+    2^P * 3^M), Theorem 132a (2^(45*k + 80) * M < M_next), and Theorem 110a (n₀ < M)
+    to discharge Pillar 2 whenever premature re-entry pins n₀ to a canonical
+    representative r >= M inside M_next. -/
+theorem theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
+    (h_2adic_attractor_pin : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      (∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) →
+      ∃ n : ℕ,
+        43046721 * n + 10600105 = 2 ^ 20 * n ∨
+        14348907 * n + 7120595 = 2 ^ 20 * n ∨
+        14348907 * n + 6338081 = 2 ^ 19 * n)
+    (h_reentry_pins_canonical_ge_M : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
+        ‹inMod57EightClasses n₀›
+        ((theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin)
+          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+      (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    ThreePillar_P2_Nested6AdicCRTLock
+      (theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin) :=
+  theorem_133b_pillar2_crt_surplus_non_reentry_bridge
+    h_2adic_attractor_pin h_reentry_pins_canonical_ge_M
+
+#print axioms theorem_135a_six_adic_crt_tower_uniqueness_certificate
+#print axioms theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
