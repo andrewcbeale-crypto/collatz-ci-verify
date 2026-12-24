@@ -92,3 +92,5 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 - **Theorems 80–83:** Proved 6-adic CRT pinning mod 2^{57} * 3^M (gcd(2^{57}, 3^M) = 1) and explicit overtaking bound M >= B_0 -> n < 2^{57} * 3^M.
 - **Theorems 84–88:** Proved exact integer 7k-to-k burn-off ratio (3^{149k} < 2^{237k}), continuous 1-to-infinity closure (	heorem_87), and exact re-entry divisibility lock (3^M n + C) mod 2^{P+19} = 2^P r (	heorem_88).
 - **Single Remaining Target (Conjecture 7.16):** Prove no finite n in Z^+ inside inMod57EightClasses can satisfy 	heorem_88 within <= 7k - 1 outside blocks infinitely often.
+
+- **Theorems 89–94:** Added joint 6-adic re-entry lock mod 2^{19} * 3^M (	heorem_90), zero positive integer boost fixed points (	heorem_91), > 2^{45k+80} CRT surplus (	heorem_92), magnitude-scaled Stage-N capture (	heorem_93), and unified funnel-contraction partition (	heorem_94).

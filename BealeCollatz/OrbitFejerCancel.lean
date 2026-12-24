@@ -1706,4 +1706,23 @@ theorem theorem_93_magnitude_scaled_stage_n_capture (B0 n : ℕ) (hn : n < 2 ^ B
 
 #print axioms theorem_93_magnitude_scaled_stage_n_capture
 
+
+/-- 94. Unified Magnitude-Scaled Stage-N Funnel & Contraction Partition (Theorems 75–79 + 93) -/
+theorem theorem_94_magnitude_scaled_funnel_partition (B0 n : ℕ)
+    (hn2 : 2 ≤ n) (hnB : n < 2 ^ B0) :
+    let N := B0 / 19 + 1
+    n < 2 ^ (19 * N) ∧
+    ((inMod57EightClasses n ∧ inMod38FiveEdges n) ∨
+     (¬ inMod57EightClasses n ∧
+      ∀ P C : ℕ, 31 ≤ P → C < 3 ^ 19 → (3 ^ 19 * n + C) / 2 ^ P < n)) := by
+  intro N
+  refine ⟨(theorem_93_magnitude_scaled_stage_n_capture B0 n hnB).1, ?_⟩
+  by_cases h57 : inMod57EightClasses n
+  · exact Or.inl ⟨h57, theorem_77_mod57_inclusion n h57⟩
+  · refine Or.inr ⟨h57, ?_⟩
+    intro P C hP hC
+    exact theorem_79_outside_block_strict_descent n P C hn2 hP hC
+
+#print axioms theorem_94_magnitude_scaled_funnel_partition
+
 end BealeCollatz.Theorems54to74
