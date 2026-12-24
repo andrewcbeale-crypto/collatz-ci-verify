@@ -198,7 +198,7 @@ theorem tree_trunk_phase_vanish (p_n v P_j : ℕ) (xi_odd inv3_pow : ℤ)
     push_cast [hpow]
     have h2ne : ((2 : ℂ) ^ p_n) ≠ 0 := pow_ne_zero p_n (by norm_num)
     field_simp [h2ne]
-  rw [hdiv]; exact Complex.exp_int_mul_two_pi_mul_I (xi_odd * inv3_pow * (2 : ℤ) ^ k)
+  rw [mul_div_assoc, hdiv]; exact Complex.exp_int_mul_two_pi_mul_I (xi_odd * inv3_pow * (2 : ℤ) ^ k)
 
 /-- 2. Modulo-24 Two-Step Sibling Branch Existence -/
 def nextOddMod24 (r : ℕ) (b : ℕ) : ℕ :=
