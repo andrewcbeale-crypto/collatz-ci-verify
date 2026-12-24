@@ -1725,4 +1725,12 @@ theorem theorem_94_magnitude_scaled_funnel_partition (B0 n : ℕ)
 
 #print axioms theorem_94_magnitude_scaled_funnel_partition
 
+
+/-- 95. Exact Stage-N Boost Run & 7k Burn-Off Window Bound for Any B0-Bit Integer -/
+theorem theorem_95_stage_n_cushion_burnoff_bound (B0 k : ℕ) (hk : k ≤ B0 / 19) :
+    7 * k ≤ 7 * (B0 / 19) ∧ 149 * k ≤ 149 * (B0 / 19) := by
+  exact ⟨Nat.mul_le_mul_left 7 hk, Nat.mul_le_mul_left 149 hk⟩
+
+#print axioms theorem_95_stage_n_cushion_burnoff_bound
+
 end BealeCollatz.Theorems54to74

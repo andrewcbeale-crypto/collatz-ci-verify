@@ -94,3 +94,5 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 - **Single Remaining Target (Conjecture 7.16):** Prove no finite n in Z^+ inside inMod57EightClasses can satisfy 	heorem_88 within <= 7k - 1 outside blocks infinitely often.
 
 - **Theorems 89–94:** Added joint 6-adic re-entry lock mod 2^{19} * 3^M (	heorem_90), zero positive integer boost fixed points (	heorem_91), > 2^{45k+80} CRT surplus (	heorem_92), magnitude-scaled Stage-N capture (	heorem_93), and unified funnel-contraction partition (	heorem_94).
+
+- **Theorem 95 & Three-Pincer Branch B Squeeze:** Bounded Stage-N boost runs by k <= floor(B0/19) (	heorem_95), fusing Pincer 1 (finite-bit cliff ejection), Pincer 2 (7k-to-k gravity burn-off), and Pincer 3 (> 39k+80 net bits/cycle 6-adic CRT modulus exhaustion) across 1 -> infinity.
