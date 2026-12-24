@@ -2227,3 +2227,89 @@ theorem theorem_108b_syracuse_automatic_carry_ceiling
     simp only [cumCarry]
     have h3 : 3 ^ (S + 1) = 3 * 3 ^ S := by rw [pow_succ']
     omega
+
+/-- Helper: Dividing an even multiple 2^v * y by 2 repeatedly v times via collatzIter yields y. -/
+theorem collatzIter_two_pow_mul (v y : ℕ) :
+    BealeCollatz.TrustedCore.collatzIter v (2 ^ v * y) = y := by
+  induction v generalizing y with
+  | zero => simp [BealeCollatz.TrustedCore.collatzIter]
+  | succ v ih =>
+    have h_even : (2 ^ (v + 1) * y) % 2 = 0 := by
+      rw [pow_succ']; omega
+    have h_step : BealeCollatz.TrustedCore.collatz (2 ^ (v + 1) * y) = 2 ^ v * y := by
+      unfold BealeCollatz.TrustedCore.collatz
+      rw [if_pos h_even, pow_succ']
+      omega
+    simp only [BealeCollatz.TrustedCore.collatzIter]
+    rw [h_step]
+    exact ih y
+
+/-- Helper: Single Syracuse step equals 1 + nu2(3x+1) classical Collatz steps for odd x. -/
+theorem collatzIter_syracuseOdd (x : ℕ) (hx : Odd x) :
+    BealeCollatz.TrustedCore.collatzIter (1 + BealeCollatz.TrustedCore.nu2 (3 * x + 1)) x =
+      BealeCollatz.TrustedCore.syracuseOdd x := by
+  have h_not_even : ¬ (x % 2 = 0) := by
+    obtain ⟨k, rfl⟩ := hx
+    omega
+  have h_first : BealeCollatz.TrustedCore.collatz x = 3 * x + 1 := by
+    unfold BealeCollatz.TrustedCore.collatz
+    exact if_neg h_not_even
+  have h_dvd := (syracuseOdd_spec x hx).2
+  have h_idx : 1 + BealeCollatz.TrustedCore.nu2 (3 * x + 1) =
+      BealeCollatz.TrustedCore.nu2 (3 * x + 1) + 1 := by omega
+  rw [h_idx]
+  simp only [BealeCollatz.TrustedCore.collatzIter]
+  rw [h_first, ← h_dvd]
+  exact collatzIter_two_pow_mul _ _
+
+/-- 109a. Exact Equivalence Between Accelerated Syracuse and Classical Collatz Iterates:
+    For every odd integer n₀ >= 1 and every S >= 0, S accelerated Syracuse steps
+    equal S + cumNu2 n₀ S classical Collatz steps. -/
+theorem theorem_109a_syracuse_to_collatz_iter (n₀ S : ℕ) (hn : Odd n₀) :
+    BealeCollatz.TrustedCore.collatzIter (S + cumNu2 n₀ S) n₀ =
+      BealeCollatz.TrustedCore.syracuseIter S n₀ := by
+  induction S with
+  | zero => simp [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.syracuseIter, cumNu2]
+  | succ S ih =>
+    set x := BealeCollatz.TrustedCore.syracuseIter S n₀
+    have hx_odd : Odd x := (theorem_108a_syracuse_deterministic_affine_trace n₀ S hn).1
+    have h_iter_syr : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ =
+        BealeCollatz.TrustedCore.syracuseOdd x := by
+      clear ih
+      induction S generalizing n₀ with
+      | zero => rfl
+      | succ k ihk =>
+        simp only [BealeCollatz.TrustedCore.syracuseIter]
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (syracuseOdd_spec n₀ hn).1
+    have h_sum : (S + 1) + cumNu2 n₀ (S + 1) =
+        (1 + BealeCollatz.TrustedCore.nu2 (3 * x + 1)) + (S + cumNu2 n₀ S) := by
+      simp only [cumNu2]
+      omega
+    rw [h_sum, collatzIter_add, ih, h_iter_syr]
+    exact collatzIter_syracuseOdd x hx_odd
+
+/-- 109b. Unconditional Syracuse & Classical Collatz Burn-Off Descent:
+    For any odd integer n₀ >= 3, if syracuseIter j n₀ >= n₀ for all j < 149 * k
+    and cumNu2 n₀ (149 * k) >= 237 * k (guaranteed by Theorem 105a once a k-block
+    boost exits through 7 exterior blocks), then BOTH syracuseIter (149 * k) n₀ < n₀
+    AND collatzIter (149 * k + cumNu2 n₀ (149 * k)) n₀ < n₀ hold unconditionally. -/
+theorem theorem_109b_syracuse_burnoff_descent
+    (n₀ k : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (hk : 1 ≤ k)
+    (h_climb : ∀ j < 149 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀)
+    (h_halvings : 237 * k ≤ cumNu2 n₀ (149 * k)) :
+    BealeCollatz.TrustedCore.syracuseIter (149 * k) n₀ < n₀ ∧
+    BealeCollatz.TrustedCore.collatzIter (149 * k + cumNu2 n₀ (149 * k)) n₀ < n₀ := by
+  have hC : cumCarry n₀ (149 * k) < 3 ^ (149 * k) :=
+    theorem_108b_syracuse_automatic_carry_ceiling n₀ (149 * k) hn3 hodd h_climb
+  have h_trace := (theorem_108a_syracuse_deterministic_affine_trace n₀ (149 * k) hodd).2
+  have h_pos : 0 < 2 ^ cumNu2 n₀ (149 * k) := pow_pos (by decide : 0 < 2) _
+  have h_div : BealeCollatz.TrustedCore.syracuseIter (149 * k) n₀ =
+      (3 ^ (149 * k) * n₀ + cumCarry n₀ (149 * k)) / 2 ^ cumNu2 n₀ (149 * k) := by
+    rw [← h_trace, Nat.mul_div_right _ h_pos]
+  have h_lt : BealeCollatz.TrustedCore.syracuseIter (149 * k) n₀ < n₀ := by
+    rw [h_div]
+    exact theorem_85_explicit_seven_to_one_burnoff_descent k n₀ (cumNu2 n₀ (149 * k))
+      (cumCarry n₀ (149 * k)) hk (by omega) h_halvings hC
+  refine ⟨h_lt, ?_⟩
+  rw [theorem_109a_syracuse_to_collatz_iter n₀ (149 * k) hodd]
+  exact h_lt
