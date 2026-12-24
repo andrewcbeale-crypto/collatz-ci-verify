@@ -2135,3 +2135,95 @@ theorem theorem_107_zero_cliff_burnoff_realization
   exact theorem_103b_non_descent_carry_and_burnoff n₀ t k (P_in + P_out)
     (3 * C_prev + 2 ^ (P_in + P_out)) hn hk hP
     ⟨C_prev, rfl, hC_prev, hP_prev⟩ h_trace h_pos
+
+/-- Deterministic cumulative 2-adic halving count across S accelerated Syracuse steps. -/
+def cumNu2 (n₀ : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | S + 1 => cumNu2 n₀ S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n₀ + 1)
+
+/-- Deterministic cumulative carry constant across S accelerated Syracuse steps. -/
+def cumCarry (n₀ : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | S + 1 => 3 * cumCarry n₀ S + 2 ^ cumNu2 n₀ S
+
+/-- Helper: Single Syracuse step preserves oddness and satisfies 2^(nu2(3x+1)) * syracuseOdd x = 3x + 1. -/
+theorem syracuseOdd_spec (x : ℕ) (hx : Odd x) :
+    Odd (BealeCollatz.TrustedCore.syracuseOdd x) ∧
+    2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x = 3 * x + 1 := by
+  have h_even : Even (3 * x + 1) := by
+    obtain ⟨k, rfl⟩ := hx
+    exact ⟨3 * k + 2, by ring⟩
+  have h_ne : 3 * x + 1 ≠ 0 := by omega
+  have h_dvd : 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) ∣ 3 * x + 1 := by
+    unfold BealeCollatz.TrustedCore.nu2
+    exact pow_padicValNat_dvd
+  have h_eq : 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x = 3 * x + 1 := by
+    unfold BealeCollatz.TrustedCore.syracuseOdd
+    exact Nat.mul_div_cancel' h_dvd
+  refine ⟨?_, h_eq⟩
+  by_contra h_not_odd
+  rw [Nat.not_odd_iff_even] at h_not_odd
+  obtain ⟨m, hm⟩ := h_not_odd
+  have h_dvd_succ : 2 ^ (BealeCollatz.TrustedCore.nu2 (3 * x + 1) + 1) ∣ 3 * x + 1 := by
+    refine ⟨m, ?_⟩
+    calc 3 * x + 1 = 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x := h_eq.symm
+      _ = 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * (m + m) := by rw [hm]
+      _ = 2 ^ (BealeCollatz.TrustedCore.nu2 (3 * x + 1) + 1) * m := by rw [pow_succ]; ring
+  have h_le : BealeCollatz.TrustedCore.nu2 (3 * x + 1) + 1 ≤ BealeCollatz.TrustedCore.nu2 (3 * x + 1) := by
+    unfold BealeCollatz.TrustedCore.nu2 at h_dvd_succ ⊢
+    exact (padicValNat_dvd_iff_le h_ne).mp h_dvd_succ
+  omega
+
+/-- 108a. Deterministic Syracuse Affine Trace (Eliminating Existential P, C):
+    For every odd integer n₀ >= 1 and every S >= 0, syracuseIter S n₀ is odd
+    and satisfies the exact deterministic identity
+    2^(cumNu2 n₀ S) * syracuseIter S n₀ = 3^S * n₀ + cumCarry n₀ S. -/
+theorem theorem_108a_syracuse_deterministic_affine_trace (n₀ S : ℕ) (hn : Odd n₀) :
+    Odd (BealeCollatz.TrustedCore.syracuseIter S n₀) ∧
+    2 ^ cumNu2 n₀ S * BealeCollatz.TrustedCore.syracuseIter S n₀ = 3 ^ S * n₀ + cumCarry n₀ S := by
+  induction S with
+  | zero =>
+    refine ⟨hn, ?_⟩
+    simp [BealeCollatz.TrustedCore.syracuseIter, cumNu2, cumCarry]
+  | succ S ih =>
+    obtain ⟨h_odd_S, h_eq_S⟩ := ih
+    set x := BealeCollatz.TrustedCore.syracuseIter S n₀
+    obtain ⟨h_odd_next, h_step⟩ := syracuseOdd_spec x h_odd_S
+    have h_iter : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseOdd x := by
+      clear h_eq_S h_step
+      induction S generalizing n₀ with
+      | zero => rfl
+      | succ k ihk =>
+        simp only [BealeCollatz.TrustedCore.syracuseIter]
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (syracuseOdd_spec n₀ hn).1
+    refine ⟨?_, ?_⟩
+    · rw [h_iter]; exact h_odd_next
+    · rw [h_iter]
+      simp only [cumNu2, cumCarry]
+      calc 2 ^ (cumNu2 n₀ S + BealeCollatz.TrustedCore.nu2 (3 * x + 1)) * BealeCollatz.TrustedCore.syracuseOdd x
+          = 2 ^ cumNu2 n₀ S * (2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x) := by
+              rw [pow_add]; ring
+        _ = 2 ^ cumNu2 n₀ S * (3 * x + 1) := by rw [h_step]
+        _ = 3 * (2 ^ cumNu2 n₀ S * x) + 2 ^ cumNu2 n₀ S := by ring
+        _ = 3 * (3 ^ S * n₀ + cumCarry n₀ S) + 2 ^ cumNu2 n₀ S := by rw [h_eq_S]
+        _ = 3 ^ (S + 1) * n₀ + (3 * cumCarry n₀ S + 2 ^ cumNu2 n₀ S) := by rw [pow_succ']; ring
+
+/-- 108b. Automatic Carry Ceiling Along Non-Descending Syracuse Climbs:
+    For any odd integer n₀ >= 3, if syracuseIter j n₀ >= n₀ for all j < S,
+    then cumCarry n₀ S < 3^S holds unconditionally by induction on S. -/
+theorem theorem_108b_syracuse_automatic_carry_ceiling
+    (n₀ S : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀)
+    (h_climb : ∀ j < S, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) :
+    cumCarry n₀ S < 3 ^ S := by
+  induction S with
+  | zero => simp [cumCarry]
+  | succ S ih =>
+    have hC_S : cumCarry n₀ S < 3 ^ S := ih (fun j hj => h_climb j (Nat.lt_succ_of_lt hj))
+    have h_ge_S : n₀ ≤ BealeCollatz.TrustedCore.syracuseIter S n₀ := h_climb S (Nat.lt_succ_self S)
+    have h_trace_S := (theorem_108a_syracuse_deterministic_affine_trace n₀ S hodd).2
+    have h_pow_le : 2 ^ cumNu2 n₀ S ≤ 3 ^ S :=
+      theorem_105b_non_descending_halving_ceiling n₀ (BealeCollatz.TrustedCore.syracuseIter S n₀)
+        S (cumNu2 n₀ S) (cumCarry n₀ S) (by omega) h_ge_S hC_S h_trace_S
+    simp only [cumCarry]
+    have h3 : 3 ^ (S + 1) = 3 * 3 ^ S := by rw [pow_succ']
+    omega
