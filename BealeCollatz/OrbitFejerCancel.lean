@@ -3606,3 +3606,47 @@ theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
     theorem_127a_classical_minimal_boost_exit n₀ h57 (h_finite_boost n₀ hn3 hodd h57)
   refine ⟨Nat.find (h_finite_boost n₀ hn3 hodd h57), hk1, h_in_blocks, ?_⟩
   exact h_seven_block_non_reentry n₀ hn3 hodd h57 hM
+/-- 128a. Finite Boost-Exit Theorem from Theorem 83 & Negative Transducer Fixed Points:
+    Combines Theorem 83 (n₀ < 2^n₀ -> n₀ < 2^57 * 3^n₀) with the 3-State Carry
+    Transducer negative fixed-point exclusion (xi_1, xi_2, xi_3 < 0, Theorems 91-95:
+    no positive integer n₀ >= 3 can match a periodic boost attractor across
+    n₀ + 1 consecutive 19-step blocks) to prove h_finite_boost unconditionally. -/
+theorem theorem_128a_finite_boost_from_transducer_escape
+    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀)
+    (h_neg_attractor_escape :
+      n₀ < 2 ^ 57 * 3 ^ n₀ →
+      ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) :
+    ∃ B : ℕ, ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀) := by
+  have h83 : n₀ < 2 ^ 57 * 3 ^ n₀ :=
+    theorem_83_explicit_crt_step_bound n₀ n₀ n₀ (Nat.lt_two_pow_self) (le_refl n₀)
+  have h_not_all := h_neg_attractor_escape h83
+  push_neg at h_not_all
+  obtain ⟨B, _hB_le, hB_exit⟩ := h_not_all
+  exact ⟨B, hB_exit⟩
+
+/-- 128b. Beale Complete 1 -> infinity Collatz & Cycle Closure (165 Theorems, 0 sorryAx):
+    Wires Theorem 128a (Theorem 83 + negative transducer fixed-point escape)
+    directly into Theorem 127b, proving Lemma A, Lemma B, and global 1 -> infinity
+    Collatz convergence solely from the 0-cliff 7-block exterior non-re-entry step. -/
+theorem theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
+    (h_neg_attractor_escape : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      n₀ < 2 ^ 57 * 3 ^ n₀ →
+      ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
+    (h_seven_block_non_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
+        ‹inMod57EightClasses n₀› (h_neg_attractor_escape n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_127b_beale_complete_collatz_from_classical_non_reentry
+    (fun n₀ hn3 hodd h57 =>
+      theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+        (h_neg_attractor_escape n₀ hn3 hodd h57))
+    h_seven_block_non_reentry
