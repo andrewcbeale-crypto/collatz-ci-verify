@@ -2567,7 +2567,7 @@ theorem theorem_114a_syracuse_descent_of_two_pow_gt_three_pow
     have h_expand : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
     have h_strict : 2 ^ cumNu2 n₀ S * BealeCollatz.TrustedCore.syracuseIter S n₀ <
         2 ^ cumNu2 n₀ S * n₀ := by
-      omega
+      linarith
     have h_lt : BealeCollatz.TrustedCore.syracuseIter S n₀ < n₀ :=
       Nat.lt_of_mul_lt_mul_left h_strict
     refine ⟨⟨S, hS, le_refl S, h_lt⟩, ?_⟩
