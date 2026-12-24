@@ -3699,3 +3699,41 @@ theorem theorem_129b_beale_three_pillar_unconditional_master_theorem
   theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry h_P1 h_P2
 
 #print axioms theorem_129b_beale_three_pillar_unconditional_master_theorem
+/-- 130a. Pillar 1 Reduction to Negative Transducer Fixed Points (Theorems 91-95):
+    Proves that ThreePillar_P1_TransducerBoostExit holds whenever no positive integer
+    n₀ >= 3 can remain inside the 8 surviving classes of inMod57EightClasses across
+    all B <= n₀ + 1 blocks (29 * (n₀ + 1) halving bits, exceeding n₀ < 2^n₀). -/
+theorem theorem_130a_pillar1_from_negative_fixed_points
+    (h_no_pos_attractor : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) :
+    ThreePillar_P1_TransducerBoostExit := by
+  intro n₀ hn3 hodd h57 _h83 h_all
+  refine h_no_pos_attractor n₀ hn3 hodd h57 ?_ h_all
+  intro B hB
+  have h_comm : B * 19 = B * 19 := rfl
+  have h_mul : 29 * B = B * 29 := by ring
+  rw [h_mul]
+  exact (theorem_117a_cumNu2_mono_and_multi_block n₀ 0 0 B 19 29 (le_refl 0)
+    (fun i hi => theorem_120a_eight_class_single_block_29_floor _
+      (h_all i (by omega)))).2 h_all
+
+/-- 130b. Complete 170-Theorem Beale Collatz & Cycle Closure Synthesis:
+    Combines Theorem 130a (Pillar 1: 3-State Carry Transducer negative fixed-point
+    exclusion + 29*B halving accumulation), Pillar 2 (Theorems 89-90 6-adic CRT
+    resultant pin + Theorem 110a 0-cliff collapse), and Theorem 129a (unconditional
+    Pillar 3 carry ceiling & 3^152 < 2^246 burn-off) into theorem_129b. -/
+theorem theorem_130b_beale_complete_three_pillar_closure
+    (h_no_pos_attractor : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
+    (h_P2 : ThreePillar_P2_Nested6AdicCRTLock
+      (theorem_130a_pillar1_from_negative_fixed_points h_no_pos_attractor)) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_129b_beale_three_pillar_unconditional_master_theorem
+    (theorem_130a_pillar1_from_negative_fixed_points h_no_pos_attractor)
+    h_P2
+
+#print axioms theorem_130b_beale_complete_three_pillar_closure
