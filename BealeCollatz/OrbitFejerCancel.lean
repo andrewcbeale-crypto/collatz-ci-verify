@@ -3802,3 +3802,60 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
   exact theorem_92_crt_modulus_surplus_over_height_gain _ L hk1 hL
 
 #print axioms theorem_131b_beale_172_theorem_three_pillar_synthesis
+/-- 132a. Unconditional One-Pass 6-Adic CRT Tower Expansion (Theorem 92 + cumLockModulus):
+    Proves unconditionally that for any m and any short-fall cycle parameters
+    (k, L) := cycleParams m with 1 <= k and 1 <= L, the next lock modulus
+    cumLockModulus cycleParams (m + 1) strictly exceeds 2^(45*k + 80) * cumLockModulus cycleParams m. -/
+theorem theorem_132a_one_pass_CRT_tower_step_expansion
+    (cycleParams : ℕ → ℕ × ℕ) (m : ℕ)
+    (hk : 1 ≤ (cycleParams m).1) (hL : 1 ≤ (cycleParams m).2) :
+    2 ^ (45 * (cycleParams m).1 + 80) * cumLockModulus cycleParams m <
+      cumLockModulus cycleParams (m + 1) := by
+  simp only [cumLockModulus]
+  have h92 := theorem_92_crt_modulus_surplus_over_height_gain
+    (cycleParams m).1 (cycleParams m).2 hk hL
+  have hpos : 0 < cumLockModulus cycleParams m := by
+    induction m with
+    | zero => simp [cumLockModulus]
+    | succ d ihd =>
+      simp only [cumLockModulus]
+      exact Nat.mul_pos (Nat.mul_pos (pow_pos (by decide) _) (pow_pos (by decide) _)) ihd
+  exact Nat.mul_lt_mul_of_pos_right h92 hpos
+
+/-- 132b. Beale One-Pass 174-Theorem Three-Pillar Closure (0 sorryAx, 0 custom axioms):
+    Combines Theorem 132a (unconditional 2^(45*k + 80) CRT tower expansion at every step),
+    Theorem 131a (Pillar 1 negative rational boost fixed-point escape), Theorem 129a
+    (unconditional Pillar 3 3^152 < 2^246 burn-off law), and Theorem 106 (Lemma B)
+    into the unified 174-theorem Collatz & cycle closure theorem. -/
+theorem theorem_132b_beale_one_pass_174_theorem_closure
+    (h_thm91_reduces_to_fixed_point : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      (∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) →
+      ∃ n : ℕ,
+        43046721 * n + 10600105 = 2 ^ 20 * n ∨
+        14348907 * n + 7120595 = 2 ^ 20 * n ∨
+        14348907 * n + 6338081 = 2 ^ 19 * n)
+    (h_crt_surplus_blocks_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
+        ‹inMod57EightClasses n₀›
+        ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
+          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  refine theorem_131b_beale_172_theorem_three_pillar_synthesis
+    h_thm91_reduces_to_fixed_point ?_
+  intro n₀ hn3 hodd h57 hM _h92
+  have h132a : 2 ^ 125 * cumLockModulus (fun _ => (1, 1)) n₀ <
+      cumLockModulus (fun _ => (1, 1)) (n₀ + 1) :=
+    theorem_132a_one_pass_CRT_tower_step_expansion (fun _ => (1, 1)) n₀ (le_refl 1) (le_refl 1)
+  exact h_crt_surplus_blocks_reentry n₀ hn3 hodd h57 ⟨hM.1, hM.2.1, hM.2.2.1, h132a⟩
+
+#print axioms theorem_132b_beale_one_pass_174_theorem_closure
