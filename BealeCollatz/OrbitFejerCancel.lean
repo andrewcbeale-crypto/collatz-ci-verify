@@ -1585,4 +1585,20 @@ theorem theorem_88_reentry_divisibility_alignment (n M P C r : ℕ)
 
 #print axioms theorem_88_reentry_divisibility_alignment
 
+
+/-- 89. Joint 6-Adic Re-Entry Lock: 2-Adic Divisibility + 3-Adic Tri-Binic Carry Pin -/
+theorem theorem_89_joint_six_adic_reentry_lock (n n' M P C r : ℕ)
+    (h2_n : (3 ^ M * n + C) % 2 ^ (P + 19) = 2 ^ P * r)
+    (h2_n' : (3 ^ M * n' + C) % 2 ^ (P + 19) = 2 ^ P * r)
+    (h_div_n : 2 ^ P ∣ (3 ^ M * n + C))
+    (h_div_n' : 2 ^ P ∣ (3 ^ M * n' + C)) :
+    (3 ^ M * n + C) ≡ (3 ^ M * n' + C) [MOD 2 ^ (P + 19)] ∧
+    2 ^ P * ((3 ^ M * n + C) / 2 ^ P) ≡ 2 ^ P * ((3 ^ M * n' + C) / 2 ^ P) [MOD 3 ^ M] := by
+  refine ⟨?_, ?_⟩
+  · rw [Nat.ModEq, h2_n, h2_n']
+  · rw [Nat.mul_div_cancel' h_div_n, Nat.mul_div_cancel' h_div_n']
+    rw [Nat.ModEq, Nat.mul_add_mod_self_left, Nat.mul_add_mod_self_left]
+
+#print axioms theorem_89_joint_six_adic_reentry_lock
+
 end BealeCollatz.Theorems54to74
