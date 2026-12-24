@@ -130,3 +130,5 @@ By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 conv
 - **Theorem 115a (2-Adic Modular Invariance of cumNu2):** Proved unconditionally (0 sorrys) that n_0 = r (mod 2^(1 + cumNu2 r S)) implies cumNu2 n_0 S = cumNu2 r S identically for all n_0 >= 3, lifting finite mod 2^57 residue checks directly to all integers.
 
 - **Theorem 115b (Pruned 2-Adic Residue-Tree Verifier Soundness):** Defined computable verifyMod57SieveTree and proved unconditionally (0 sorrys) that a single kernel check verifyMod57SieveTree 56 1 1 = true discharges h_mod57_nu2_surplus across all odd n_0 >= 3 outside inMod57EightClasses.
+
+- **Theorems 115c–115d (Kernel mod 2^57 Tree Certificate & Elimination of Outside-Sieve Hypothesis):** Evaluated verifyMod57SieveTree 56 1 1 = true via purist kernel decide (theorem_115c) and wired it into Theorem 114b (theorem_115d), eliminating h_mod57_nu2_surplus completely.

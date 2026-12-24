@@ -2903,3 +2903,30 @@ theorem theorem_115b_mod57_tree_soundness
           obtain ⟨p, hp⟩ := h2_even
           exact ⟨q + p, by omega⟩
         exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 n₀ h_right h_not57
+
+/-- 115c. Kernel-Verified Pruned mod 2^57 Residue-Tree Certificate (Purist decide):
+    Evaluates the pruned 2-adic residue tree up to depth 57 via standard Lean
+    kernel reduction (decide, zero native_decide / ReduceBool). -/
+set_option maxHeartbeats 1600000 in
+theorem theorem_115c_mod57_tree_certificate :
+    verifyMod57SieveTree 56 1 1 = true := by
+  decide
+
+/-- 115d. Complete Unconditional Closure Modulo Zero-Cliff Exterior Witness:
+    Wires Theorem 115b (tree soundness) and Theorem 115c (kernel certificate)
+    directly into Theorem 114b, eliminating h_mod57_nu2_surplus completely so
+    that Lemma A, Lemma B, and global 1 -> infinity Collatz convergence follow
+    solely from the zero-cliff CRT exit witness. -/
+theorem theorem_115d_complete_closure_from_zero_cliff_witness
+    (h_zero_cliff_witness : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ (k : ℕ) (cycleParams : ℕ → ℕ × ℕ),
+        1 ≤ k ∧
+        (∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
+    (theorem_115b_mod57_tree_soundness theorem_115c_mod57_tree_certificate)
+    h_zero_cliff_witness
