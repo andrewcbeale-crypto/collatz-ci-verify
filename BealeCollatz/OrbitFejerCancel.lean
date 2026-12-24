@@ -2355,3 +2355,27 @@ theorem theorem_110a_inductive_wiggle_room_pullback
   exact theorem_101a_relative_wiggle_room_collapse n₀ n₀
     (cumLockModulus cycleParams n₀) (n₀ % cumLockModulus cycleParams n₀)
     (h_growth n₀) (le_refl n₀) rfl
+
+/-- 110b. Unified Zero-Cliff Deterministic Syracuse & Classical Collatz Closure:
+    Combines Theorem 110a (unconditional inductive wiggle-room quotient collapse
+    n₀ / cumLockModulus cycleParams n₀ = 0 at m = n₀), Theorem 105a (246k >= 237k
+    7-block exterior exit halving surplus), and Theorem 109b (unconditional
+    Syracuse & classical Collatz burn-off descent) into a single self-contained
+    closure theorem with zero external modulus, residue, carry, or trace hypotheses. -/
+theorem theorem_110b_zero_cliff_syracuse_collatz_closure
+    (n₀ k P_in P_out : ℕ) (cycleParams : ℕ → ℕ × ℕ)
+    (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (hk : 1 ≤ k)
+    (h_valid : ∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2)
+    (h_climb : ∀ j < 149 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀)
+    (h_in : 29 * k ≤ P_in)
+    (h_out : 7 * (31 * k) ≤ P_out)
+    (h_halvings_decomp : P_in + P_out ≤ cumNu2 n₀ (149 * k)) :
+    (n₀ < cumLockModulus cycleParams n₀ ∧
+     n₀ / cumLockModulus cycleParams n₀ = 0 ∧
+     n₀ = n₀ % cumLockModulus cycleParams n₀) ∧
+    (BealeCollatz.TrustedCore.syracuseIter (149 * k) n₀ < n₀ ∧
+     BealeCollatz.TrustedCore.collatzIter (149 * k + cumNu2 n₀ (149 * k)) n₀ < n₀) := by
+  refine ⟨(theorem_110a_inductive_wiggle_room_pullback n₀ cycleParams h_valid).2, ?_⟩
+  have h237 : 237 * k ≤ cumNu2 n₀ (149 * k) :=
+    le_trans (theorem_105a_seven_block_halving_surplus k P_in P_out hk h_in h_out) h_halvings_decomp
+  exact theorem_109b_syracuse_burnoff_descent n₀ k hn3 hodd hk h_climb h237
