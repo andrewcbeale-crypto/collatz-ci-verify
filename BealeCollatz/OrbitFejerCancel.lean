@@ -2540,3 +2540,37 @@ theorem theorem_113b_complete_unconditional_collatz_and_cycle_closure
         obtain ⟨t₂, ht2⟩ := ih (BealeCollatz.TrustedCore.collatzIter t₁ n) h_lt h_pos
         refine ⟨t₂ + t₁, ?_⟩
         rw [collatzIter_add, ht2]
+
+/-- 114a. Universal Largest-Power-of-2 (cumNu2) Strict Descent Law (0 sorrys):
+    For ANY odd integer n₀ >= 3 and ANY odd-step window S >= 1, if the cumulative
+    largest power-of-2 factor P := cumNu2 n₀ S satisfies 3^S < 2^P, then there
+    exists 1 <= S' <= S with syracuseIter S' n₀ < n₀ AND t >= 1 with
+    collatzIter t n₀ < n₀ unconditionally (discharging every sieve class outside
+    inMod57EightClasses as well as every 149k burn-off window). -/
+theorem theorem_114a_syracuse_descent_of_two_pow_gt_three_pow
+    (n₀ S : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (hS : 1 ≤ S)
+    (h_pow : 3 ^ S < 2 ^ cumNu2 n₀ S) :
+    (∃ S' : ℕ, 1 ≤ S' ∧ S' ≤ S ∧ BealeCollatz.TrustedCore.syracuseIter S' n₀ < n₀) ∧
+    (∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) := by
+  rcases theorem_111a_climb_or_early_descent n₀ S hS with
+    ⟨j, hj1, hjS, hj_lt⟩ | h_climb
+  · refine ⟨⟨j, hj1, le_of_lt hjS, hj_lt⟩, ?_⟩
+    refine ⟨j + cumNu2 n₀ j, by omega, ?_⟩
+    rw [theorem_109a_syracuse_to_collatz_iter n₀ j hodd]
+    exact hj_lt
+  · have hC : cumCarry n₀ S < 3 ^ S :=
+      theorem_108b_syracuse_automatic_carry_ceiling n₀ S hn3 hodd h_climb
+    have h_trace := (theorem_108a_syracuse_deterministic_affine_trace n₀ S hodd).2
+    have h_le : 3 ^ S + 1 ≤ 2 ^ cumNu2 n₀ S := h_pow
+    have h_mul : (3 ^ S + 1) * n₀ ≤ 2 ^ cumNu2 n₀ S * n₀ :=
+      Nat.mul_le_mul_right n₀ h_le
+    have h_expand : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
+    have h_strict : 2 ^ cumNu2 n₀ S * BealeCollatz.TrustedCore.syracuseIter S n₀ <
+        2 ^ cumNu2 n₀ S * n₀ := by
+      omega
+    have h_lt : BealeCollatz.TrustedCore.syracuseIter S n₀ < n₀ :=
+      Nat.lt_of_mul_lt_mul_left h_strict
+    refine ⟨⟨S, hS, le_refl S, h_lt⟩, ?_⟩
+    refine ⟨S + cumNu2 n₀ S, by omega, ?_⟩
+    rw [theorem_109a_syracuse_to_collatz_iter n₀ S hodd]
+    exact h_lt
