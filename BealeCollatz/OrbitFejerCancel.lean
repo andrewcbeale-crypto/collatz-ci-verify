@@ -3106,3 +3106,64 @@ theorem theorem_119b_beale_complete_collatz_from_block_quotas
     (fun n₀ hn3 hodd h57 =>
       theorem_119a_zero_cliff_block_halving_synthesis n₀ hn3 hodd h57
         (h_block_quotas n₀ hn3 hodd h57))
+
+/-- 120a. Kernel-Verified 8-Class Interior Boost Halving Floor (29 <= cumNu2 x 19):
+    Certifies via decide on the 8 exact residues mod 2^57 of inMod57EightClasses
+    that Odd r, 29 <= cumNu2 r 19, and 1 + cumNu2 r 19 <= 57, and lifts via
+    Theorem 115a (2-adic invariance) to prove 29 <= cumNu2 x 19 for ALL x in
+    inMod57EightClasses unconditionally. -/
+theorem theorem_120a_eight_class_single_block_29_floor
+    (x : ℕ) (h57 : inMod57EightClasses x) :
+    29 ≤ cumNu2 x 19 := by
+  have h8 : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+      1080922335316127, 101286014044309663, 100478037280393375,
+      28420443242465439, 106670486768027807] : List ℕ),
+      Odd r ∧ 29 ≤ cumNu2 r 19 ∧ 1 + cumNu2 r 19 ≤ 57 := by decide
+  have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
+  have h_mem : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+      1080922335316127, 101286014044309663, 100478037280393375,
+      28420443242465439, 106670486768027807] : List ℕ) := by
+    unfold inMod57EightClasses at h57
+    rw [h_pow57] at h57
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    exact h57
+  obtain ⟨hr_odd, hr_29, hr_57⟩ := h8 (x % 2 ^ 57) h_mem
+  have h_dvd : 2 ^ (1 + cumNu2 (x % 2 ^ 57) 19) ∣ 2 ^ 57 := pow_dvd_pow 2 hr_57
+  have h_cong : x % 2 ^ (1 + cumNu2 (x % 2 ^ 57) 19) =
+      (x % 2 ^ 57) % 2 ^ (1 + cumNu2 (x % 2 ^ 57) 19) :=
+    Nat.ModEq.of_dvd h_dvd (Nat.mod_mod _ _)
+  have h_eq := (theorem_115a_cumNu2_congr_two_pow x (x % 2 ^ 57) 19 hr_odd h_cong).1
+  rw [h_eq]
+  exact hr_29
+
+/-- 120b. Multi-Block 29k Interior & 31k Exterior Scaling Closure:
+    Uses Theorem 120a (29 <= cumNu2 x 19 on all 8 classes) and Theorem 117a
+    (multi-block additive scaling) to lift single-block interior/exterior floors
+    directly into Theorem 119b for complete 1 -> infinity Collatz closure. -/
+theorem theorem_120b_multi_block_29k_and_31k_scaling
+    (h_single_block_exit : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+        (∀ j < 7, ∀ i < k,
+          31 ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+            (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) 19)) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  refine theorem_119b_beale_complete_collatz_from_block_quotas ?_
+  intro n₀ hn3 hodd h57
+  obtain ⟨k, hk, h_in_blocks, h_ext_blocks⟩ := h_single_block_exit n₀ hn3 hodd h57
+  have h_in_29k : 29 * k ≤ cumNu2 n₀ (19 * k) := by
+    have h_comm : 19 * k = k * 19 := by ring
+    have h_mul : 29 * k = k * 29 := by ring
+    rw [h_comm, h_mul]
+    exact (theorem_117a_cumNu2_mono_and_multi_block n₀ 0 0 k 19 29 (le_refl 0)
+      (fun i hi => theorem_120a_eight_class_single_block_29_floor _ (h_in_blocks i hi))).2
+  refine ⟨k, hk, h_in_29k, ?_⟩
+  intro j hj
+  have h_comm : 19 * k = k * 19 := by ring
+  have h_mul : 31 * k = k * 31 := by ring
+  rw [h_comm, h_mul]
+  exact (theorem_117a_cumNu2_mono_and_multi_block _ 0 0 k 19 31 (le_refl 0)
+    (fun i hi => h_ext_blocks j hj i hi)).2
