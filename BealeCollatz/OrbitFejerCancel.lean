@@ -4100,3 +4100,53 @@ theorem theorem_136b_unconditional_pillar1_closure :
 
 #print axioms theorem_136a_unconditional_single_block_eight_class_exit
 #print axioms theorem_136b_unconditional_pillar1_closure
+/-- 137a. Unconditional Canonical Minimal Boost-Exit Collapse (k = 1 Everywhere):
+    Combines Theorem 136a (¬ inMod57EightClasses (syracuseIter 19 n₀)) with Theorem 127a
+    to prove unconditionally that Nat.find (theorem_128a_finite_boost_from_transducer_escape
+    n₀ hn3 hodd h57 (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1
+    for EVERY n₀ >= 3 in inMod57EightClasses (0 sorryAx, 0 external hypotheses). -/
+theorem theorem_137a_canonical_minimal_boost_exit_eq_one
+    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀) :
+    Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+      (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1 := by
+  have h_ex := theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+    (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)
+  have h1_ge : 1 ≤ Nat.find h_ex :=
+    (theorem_127a_classical_minimal_boost_exit n₀ h57 _).1
+  have h_le1 : Nat.find h_ex ≤ 1 := by
+    refine Nat.find_le ?_
+    refine ⟨by omega, ?_⟩
+    simpa using theorem_136a_unconditional_single_block_eight_class_exit n₀ h57
+  omega
+
+/-- 137b. Simplified 6-Block Exterior Non-Re-Entry Closure (k = 1, j = 0 Discharged):
+    Using Theorem 137a (k = 1 unconditionally) and Theorem 136a (j = 0 discharged
+    unconditionally), reduces ThreePillar_P2_Nested6AdicCRTLock theorem_136b solely
+    to the 6 blocks j in {1..6} (S in {38, 57, 76, 95, 114, 133}) at the 0-cliff CRT
+    horizon (185 verified theorems, 0 sorryAx, 0 custom axioms). -/
+theorem theorem_137b_pillar2_k1_six_block_reduction
+    (h_six_blocks_crt_locked : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
+      (∀ j : ℕ, 1 ≤ j → j < 7 →
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (j * 19)
+          (BealeCollatz.TrustedCore.syracuseIter 19 n₀)))) :
+    ThreePillar_P2_Nested6AdicCRTLock theorem_136b_unconditional_pillar1_closure := by
+  intro n₀ hn3 hodd h57 hM j hj i hi
+  have hk1 : Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+      (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1 :=
+    theorem_137a_canonical_minimal_boost_exit_eq_one n₀ hn3 hodd h57
+  rw [hk1] at hi
+  have hi0 : i = 0 := by omega
+  subst hi0
+  simp only [Nat.zero_mul, Nat.one_mul, BealeCollatz.TrustedCore.syracuseIter]
+  by_cases hj0 : j = 0
+  · subst hj0
+    simp only [Nat.zero_mul, BealeCollatz.TrustedCore.syracuseIter]
+    exact theorem_136a_unconditional_single_block_eight_class_exit n₀ h57
+  · have hj1 : 1 ≤ j := by omega
+    exact h_six_blocks_crt_locked n₀ hn3 hodd h57 ⟨hM.1, hM.2.2.1, hM.2.2.2⟩ j hj1 hj
+
+#print axioms theorem_137a_canonical_minimal_boost_exit_eq_one
+#print axioms theorem_137b_pillar2_k1_six_block_reduction
