@@ -2069,3 +2069,38 @@ theorem theorem_105b_non_descending_halving_ceiling
   have h4 : (3 ^ S + 1) * n₀ ≤ 2 ^ P * n₀ := Nat.mul_le_mul_right n₀ h_not
   have h5 : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
   omega
+
+/-- Helper: Composition of classical Collatz iterates. -/
+theorem collatzIter_add (a b n : ℕ) :
+    TrustedCore.collatzIter (a + b) n = TrustedCore.collatzIter a (TrustedCore.collatzIter b n) := by
+  induction b generalizing n with
+  | zero => simp [TrustedCore.collatzIter]
+  | succ b ih =>
+    have h1 : a + (b + 1) = (a + b) + 1 := by omega
+    rw [h1]
+    simp only [TrustedCore.collatzIter]
+    exact ih (TrustedCore.collatz n)
+
+/-- 106. Logical Closure of Lemma B from Lemma A (Cycle & Non-Trivial Loop Exclusion):
+    If Lemma A holds (every integer m >= 3 descends strictly below m in finite
+    classical steps), then NO trajectory can remain >= 3 forever; in particular,
+    every non-trivial cycle (including all K > 93 loops) is excluded immediately
+    by taking the minimal element m_min along the orbit. -/
+theorem theorem_106_lemma_a_implies_lemma_b_cycle_exclusion
+    (h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ TrustedCore.collatzIter t m < m)
+    (n₀ : ℕ) (h_orbit_ge3 : ∀ j : ℕ, 3 ≤ TrustedCore.collatzIter j n₀) :
+    False := by
+  classical
+  have hex : ∃ m : ℕ, ∃ j : ℕ, TrustedCore.collatzIter j n₀ = m := ⟨n₀, 0, rfl⟩
+  let m_min := Nat.find hex
+  obtain ⟨j_min, hj_min⟩ := Nat.find_spec hex
+  have hm_ge3 : 3 ≤ m_min := by
+    rw [← hj_min]
+    exact h_orbit_ge3 j_min
+  obtain ⟨t, _ht1, ht_lt⟩ := h_lemma_a m_min hm_ge3
+  have h_in_orbit : ∃ j : ℕ, TrustedCore.collatzIter j n₀ = TrustedCore.collatzIter t m_min := by
+    refine ⟨t + j_min, ?_⟩
+    rw [collatzIter_add, hj_min]
+  have h_not_lt : ¬ TrustedCore.collatzIter t m_min < m_min :=
+    Nat.find_min' hex h_in_orbit
+  exact h_not_lt ht_lt
