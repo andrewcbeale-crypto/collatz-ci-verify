@@ -1621,4 +1621,14 @@ theorem theorem_90_exact_six_adic_resultant_pin (n n' M P C r : ℕ)
 
 #print axioms theorem_90_exact_six_adic_resultant_pin
 
+
+/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
+    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+#print axioms theorem_91_no_positive_integer_boost_fixed_points
+
 end BealeCollatz.Theorems54to74
