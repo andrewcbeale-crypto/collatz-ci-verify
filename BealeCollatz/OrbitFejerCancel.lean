@@ -1456,4 +1456,20 @@ theorem theorem_82_global_one_to_infinity_crt_exhaustion
 
 #print axioms theorem_82_global_one_to_infinity_crt_exhaustion
 
+
+/-- 83. Explicit Linear Step Bound for 6-Adic CRT Modulus Overtaking n < 2^B0 -/
+theorem theorem_83_explicit_crt_step_bound (B0 M n : ℕ)
+    (hn : n < 2 ^ B0) (hM : B0 ≤ M) :
+    n < 2 ^ 57 * 3 ^ M := by
+  have h23 : 2 ^ B0 ≤ 3 ^ M :=
+    le_trans (Nat.pow_le_pow_right (by norm_num) hM) (Nat.pow_le_pow_left (by norm_num) M)
+  have h57 : 1 ≤ 2 ^ 57 := Nat.one_le_pow 57 2 (by norm_num)
+  calc
+    n < 2 ^ B0 := hn
+    _ ≤ 3 ^ M := h23
+    _ = 1 * 3 ^ M := (Nat.one_mul _).symm
+    _ ≤ 2 ^ 57 * 3 ^ M := Nat.mul_le_mul_right (3 ^ M) h57
+
+#print axioms theorem_83_explicit_crt_step_bound
+
 end BealeCollatz.Theorems54to74
