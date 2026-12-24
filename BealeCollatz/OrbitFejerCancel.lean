@@ -1581,7 +1581,7 @@ theorem theorem_88_reentry_divisibility_alignment (n M P C r : ℕ)
     (h_exact : 2 ^ P ∣ (3 ^ M * n + C)) :
     (3 ^ M * n + C) % 2 ^ (P + 19) = 2 ^ P * r := by
   obtain ⟨q, hq⟩ := h_exact
-  rw [hq, Nat.mul_div_cancel_left q (Nat.two_pow_pos P)] at h_reentry
+  rw [hq, Nat.mul_div_cancel_left q (pow_pos (by decide : 0 < 2) P)] at h_reentry
   rw [hq, pow_add, Nat.mul_mod_mul_left, h_reentry]
 
 #print axioms theorem_88_reentry_divisibility_alignment
@@ -1658,7 +1658,7 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ 
   have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
     Nat.pow_le_pow_right (by norm_num) hexp_le
   rw [pow_add] at h2_mono
-  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (Nat.two_pow_pos _))
+  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
 
 #print axioms theorem_91_no_positive_integer_boost_fixed_points
 #print axioms theorem_92_crt_modulus_surplus_over_height_gain
@@ -1689,7 +1689,7 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ 
   have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
     Nat.pow_le_pow_right (by norm_num) hexp_le
   rw [pow_add] at h2_mono
-  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (Nat.two_pow_pos _))
+  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
 
 #print axioms theorem_91_no_positive_integer_boost_fixed_points
 #print axioms theorem_92_crt_modulus_surplus_over_height_gain
@@ -1877,55 +1877,55 @@ theorem theorem_101c_discharge_conjecture_7_16 :
     collatzIter t n₀ = (3^S * n₀ + C) / 2^P. -/
 theorem theorem_102a_collatz_affine_trace (n₀ t : ℕ) :
     ∃ S P C : ℕ, S + P = t ∧
-      2 ^ P * TrustedCore.collatzIter t n₀ = 3 ^ S * n₀ + C ∧
-      TrustedCore.collatzIter t n₀ = (3 ^ S * n₀ + C) / 2 ^ P := by
+      2 ^ P * BealeCollatz.TrustedCore.collatzIter t n₀ = 3 ^ S * n₀ + C ∧
+      BealeCollatz.TrustedCore.collatzIter t n₀ = (3 ^ S * n₀ + C) / 2 ^ P := by
   induction t with
   | zero =>
-    refine ⟨0, 0, 0, rfl, by simp [TrustedCore.collatzIter], by simp [TrustedCore.collatzIter]⟩
+    refine ⟨0, 0, 0, rfl, by simp [BealeCollatz.TrustedCore.collatzIter], by simp [BealeCollatz.TrustedCore.collatzIter]⟩
   | succ t ih =>
     obtain ⟨S, P, C, hSP, hEq, _⟩ := ih
-    set x := TrustedCore.collatzIter t n₀
-    have h_step : TrustedCore.collatzIter (t + 1) n₀ = TrustedCore.collatz x := by
+    set x := BealeCollatz.TrustedCore.collatzIter t n₀
+    have h_step : BealeCollatz.TrustedCore.collatzIter (t + 1) n₀ = BealeCollatz.TrustedCore.collatz x := by
       clear hEq
       induction t generalizing n₀ with
       | zero => rfl
       | succ k ihk =>
-        simp only [TrustedCore.collatzIter]
-        exact ihk (TrustedCore.collatz n₀)
+        simp only [BealeCollatz.TrustedCore.collatzIter]
+        exact ihk (BealeCollatz.TrustedCore.collatz n₀)
     by_cases h_even : x % 2 = 0
     · refine ⟨S, P + 1, C, by omega, ?_, ?_⟩
-      · have h_col : TrustedCore.collatz x = x / 2 := if_pos h_even
+      · have h_col : BealeCollatz.TrustedCore.collatz x = x / 2 := if_pos h_even
         have h_two : 2 * (x / 2) = x := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h_even)
-        have h_id : 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
-          calc 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀
-              = 2 ^ P * (2 * TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
+        have h_id : 2 ^ (P + 1) * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
+          calc 2 ^ (P + 1) * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (2 * BealeCollatz.TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
             _ = 2 ^ P * (2 * (x / 2)) := by rw [h_col]
             _ = 2 ^ P * x := by rw [h_two]
             _ = 3 ^ S * n₀ + C := hEq
         exact h_id
-      · have h_pos : 0 < 2 ^ (P + 1) := Nat.two_pow_pos (P + 1)
-        have h_id : 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
-          have h_col : TrustedCore.collatz x = x / 2 := if_pos h_even
+      · have h_pos : 0 < 2 ^ (P + 1) := pow_pos (by decide : 0 < 2) (P + 1)
+        have h_id : 2 ^ (P + 1) * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
+          have h_col : BealeCollatz.TrustedCore.collatz x = x / 2 := if_pos h_even
           have h_two : 2 * (x / 2) = x := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h_even)
-          calc 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀
-              = 2 ^ P * (2 * TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
+          calc 2 ^ (P + 1) * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (2 * BealeCollatz.TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
             _ = 2 ^ P * (2 * (x / 2)) := by rw [h_col]
             _ = 2 ^ P * x := by rw [h_two]
             _ = 3 ^ S * n₀ + C := hEq
         rw [← h_id, Nat.mul_div_right _ h_pos]
     · refine ⟨S + 1, P, 3 * C + 2 ^ P, by omega, ?_, ?_⟩
-      · have h_col : TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
-        have h_id : 2 ^ P * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
-          calc 2 ^ P * TrustedCore.collatzIter (t + 1) n₀
+      · have h_col : BealeCollatz.TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
+        have h_id : 2 ^ P * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
+          calc 2 ^ P * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀
               = 2 ^ P * (3 * x + 1) := by rw [h_step, h_col]
             _ = 3 * (2 ^ P * x) + 2 ^ P := by ring
             _ = 3 * (3 ^ S * n₀ + C) + 2 ^ P := by rw [hEq]
             _ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by rw [pow_succ']; ring
         exact h_id
-      · have h_pos : 0 < 2 ^ P := Nat.two_pow_pos P
-        have h_id : 2 ^ P * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
-          have h_col : TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
-          calc 2 ^ P * TrustedCore.collatzIter (t + 1) n₀
+      · have h_pos : 0 < 2 ^ P := pow_pos (by decide : 0 < 2) P
+        have h_id : 2 ^ P * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
+          have h_col : BealeCollatz.TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
+          calc 2 ^ P * BealeCollatz.TrustedCore.collatzIter (t + 1) n₀
               = 2 ^ P * (3 * x + 1) := by rw [h_step, h_col]
             _ = 3 * (2 ^ P * x) + 2 ^ P := by ring
             _ = 3 * (3 ^ S * n₀ + C) + 2 ^ P := by rw [hEq]
@@ -1940,9 +1940,9 @@ theorem theorem_102a_collatz_affine_trace (n₀ t : ℕ) :
 theorem theorem_102b_wiggle_room_orbit_bridge
     (n₀ t k P C : ℕ)
     (hn : 3 ≤ n₀) (hk : 1 ≤ k) (hP : 237 * k ≤ P) (hC : C < 3 ^ (149 * k))
-    (h_trace : TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
-    (h_pos : 1 ≤ TrustedCore.collatzIter t n₀) :
-    1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀ := by
+    (h_trace : BealeCollatz.TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
+    (h_pos : 1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀) :
+    1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀ ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
   refine ⟨h_pos, ?_⟩
   rw [h_trace]
   exact theorem_85_explicit_seven_to_one_burnoff_descent k n₀ P C hk (by omega) hP hC
@@ -1968,9 +1968,9 @@ theorem theorem_103b_non_descent_carry_and_burnoff
     (hn : 3 ≤ n₀) (hk : 1 ≤ k) (hP : 237 * k ≤ P)
     (hC_step : ∃ C_prev, C = 3 * C_prev + 2 ^ P ∧ C_prev < 3 ^ (149 * k - 1) ∧
       2 ^ P + 2 * C_prev ≤ 3 ^ (149 * k - 1))
-    (h_trace : TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
-    (h_pos : 1 ≤ TrustedCore.collatzIter t n₀) :
-    1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀ := by
+    (h_trace : BealeCollatz.TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
+    (h_pos : 1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀) :
+    1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀ ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
   obtain ⟨C_prev, rfl, hC_prev, hP_prev⟩ := hC_step
   have h_exp : 149 * k - 1 + 1 = 149 * k := by omega
   have hC : 3 * C_prev + 2 ^ P < 3 ^ (149 * k) := by
@@ -1997,10 +1997,10 @@ theorem theorem_104_beale_paper2_master_closure
         C = 3 * C_prev + 2 ^ P ∧
         C_prev < 3 ^ (149 * k - 1) ∧
         2 ^ P + 2 * C_prev ≤ 3 ^ (149 * k - 1) ∧
-        TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P ∧
-        1 ≤ TrustedCore.collatzIter t n₀) :
+        BealeCollatz.TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P ∧
+        1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀) :
     (∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-      ∃ t : ℕ, 1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀) ∧
+      ∃ t : ℕ, 1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀ ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) ∧
     (∀ n : ℕ, 1 ≤ n → reachesOne n) := by
   refine ⟨?_, ?_⟩
   · intro n₀ hn3 hodd h57
@@ -2072,14 +2072,14 @@ theorem theorem_105b_non_descending_halving_ceiling
 
 /-- Helper: Composition of classical Collatz iterates. -/
 theorem collatzIter_add (a b n : ℕ) :
-    TrustedCore.collatzIter (a + b) n = TrustedCore.collatzIter a (TrustedCore.collatzIter b n) := by
+    BealeCollatz.TrustedCore.collatzIter (a + b) n = BealeCollatz.TrustedCore.collatzIter a (BealeCollatz.TrustedCore.collatzIter b n) := by
   induction b generalizing n with
-  | zero => simp [TrustedCore.collatzIter]
+  | zero => simp [BealeCollatz.TrustedCore.collatzIter]
   | succ b ih =>
     have h1 : a + (b + 1) = (a + b) + 1 := by omega
     rw [h1]
-    simp only [TrustedCore.collatzIter]
-    exact ih (TrustedCore.collatz n)
+    simp only [BealeCollatz.TrustedCore.collatzIter]
+    exact ih (BealeCollatz.TrustedCore.collatz n)
 
 /-- 106. Logical Closure of Lemma B from Lemma A (Cycle & Non-Trivial Loop Exclusion):
     If Lemma A holds (every integer m >= 3 descends strictly below m in finite
@@ -2087,20 +2087,20 @@ theorem collatzIter_add (a b n : ℕ) :
     every non-trivial cycle (including all K > 93 loops) is excluded immediately
     by taking the minimal element m_min along the orbit. -/
 theorem theorem_106_lemma_a_implies_lemma_b_cycle_exclusion
-    (h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ TrustedCore.collatzIter t m < m)
-    (n₀ : ℕ) (h_orbit_ge3 : ∀ j : ℕ, 3 ≤ TrustedCore.collatzIter j n₀) :
+    (h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m)
+    (n₀ : ℕ) (h_orbit_ge3 : ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) :
     False := by
   classical
-  have hex : ∃ m : ℕ, ∃ j : ℕ, TrustedCore.collatzIter j n₀ = m := ⟨n₀, 0, rfl⟩
+  have hex : ∃ m : ℕ, ∃ j : ℕ, BealeCollatz.TrustedCore.collatzIter j n₀ = m := ⟨n₀, 0, rfl⟩
   let m_min := Nat.find hex
   obtain ⟨j_min, hj_min⟩ := Nat.find_spec hex
   have hm_ge3 : 3 ≤ m_min := by
     rw [← hj_min]
     exact h_orbit_ge3 j_min
   obtain ⟨t, _ht1, ht_lt⟩ := h_lemma_a m_min hm_ge3
-  have h_in_orbit : ∃ j : ℕ, TrustedCore.collatzIter j n₀ = TrustedCore.collatzIter t m_min := by
+  have h_in_orbit : ∃ j : ℕ, BealeCollatz.TrustedCore.collatzIter j n₀ = BealeCollatz.TrustedCore.collatzIter t m_min := by
     refine ⟨t + j_min, ?_⟩
     rw [collatzIter_add, hj_min]
-  have h_not_lt : ¬ TrustedCore.collatzIter t m_min < m_min :=
+  have h_not_lt : ¬ BealeCollatz.TrustedCore.collatzIter t m_min < m_min :=
     Nat.find_min' hex h_in_orbit
   exact h_not_lt ht_lt
