@@ -1601,4 +1601,24 @@ theorem theorem_89_joint_six_adic_reentry_lock (n n' M P C r : ℕ)
 
 #print axioms theorem_89_joint_six_adic_reentry_lock
 
+
+/-- 90. Exact 6-Adic Resultant Pin at Re-Entry: I_M(n) ≡ I_M(n') [MOD 2^19 * 3^M] -/
+theorem theorem_90_exact_six_adic_resultant_pin (n n' M P C r : ℕ)
+    (h_reentry_n : (3 ^ M * n + C) / 2 ^ P % 2 ^ 19 = r)
+    (h_reentry_n' : (3 ^ M * n' + C) / 2 ^ P % 2 ^ 19 = r)
+    (h_div_n : 2 ^ P ∣ (3 ^ M * n + C))
+    (h_div_n' : 2 ^ P ∣ (3 ^ M * n' + C)) :
+    (3 ^ M * n + C) / 2 ^ P ≡ (3 ^ M * n' + C) / 2 ^ P [MOD 2 ^ 19 * 3 ^ M] := by
+  have h2 : (3 ^ M * n + C) / 2 ^ P ≡ (3 ^ M * n' + C) / 2 ^ P [MOD 2 ^ 19] := by
+    rw [Nat.ModEq, h_reentry_n, h_reentry_n']
+  have h3_mul : 2 ^ P * ((3 ^ M * n + C) / 2 ^ P) ≡ 2 ^ P * ((3 ^ M * n' + C) / 2 ^ P) [MOD 3 ^ M] := by
+    rw [Nat.mul_div_cancel' h_div_n, Nat.mul_div_cancel' h_div_n']
+    rw [Nat.ModEq, Nat.mul_add_mod_self_left, Nat.mul_add_mod_self_left]
+  have hcop : Nat.Coprime (2 ^ P) (3 ^ M) := Nat.Coprime.pow P M (by decide)
+  have h3 : (3 ^ M * n + C) / 2 ^ P ≡ (3 ^ M * n' + C) / 2 ^ P [MOD 3 ^ M] :=
+    h3_mul.cancel_left_of_coprime hcop
+  exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 19 M (by decide))).mp ⟨h2, h3⟩
+
+#print axioms theorem_90_exact_six_adic_resultant_pin
+
 end BealeCollatz.Theorems54to74
