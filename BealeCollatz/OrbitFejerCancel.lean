@@ -2979,3 +2979,28 @@ theorem theorem_116b_beale_grand_unified_collatz_closure
     (fun n₀ hn3 hodd h57 =>
       theorem_116a_zero_cliff_crt_exit_partition n₀ hn3 hodd h57
         (h_zero_cliff_crt_exit n₀ hn3 hodd h57))
+
+/-- 117a. Monotonicity and Multi-Block Additive Halving Floor for cumNu2:
+    (1) cumNu2 x S is monotone in S (S₁ <= S₂ -> cumNu2 x S₁ <= cumNu2 x S₂).
+    (2) If each of b consecutive blocks of length W contributes >= V halvings,
+        then the combined b * W steps accumulate >= b * V halvings. -/
+theorem theorem_117a_cumNu2_mono_and_multi_block
+    (x S₁ S₂ b W V : ℕ) (hS : S₁ ≤ S₂)
+    (h_blocks : ∀ j < b, V ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * W) x) W) :
+    cumNu2 x S₁ ≤ cumNu2 x S₂ ∧
+    b * V ≤ cumNu2 x (b * W) := by
+  refine ⟨?_, ?_⟩
+  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hS
+    rw [theorem_111b_cumNu2_window_add]
+    omega
+  · induction b with
+    | zero => simp
+    | succ b ih =>
+      have h_prev : b * V ≤ cumNu2 x (b * W) :=
+        ih (fun j hj => h_blocks j (Nat.lt_succ_of_lt hj))
+      have h_last : V ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (b * W) x) W :=
+        h_blocks b (Nat.lt_succ_self b)
+      have h_split : (b + 1) * W = b * W + W := by ring
+      have h_mul : (b + 1) * V = b * V + V := by ring
+      rw [h_split, theorem_111b_cumNu2_window_add, h_mul]
+      exact Nat.add_le_add h_prev h_last
