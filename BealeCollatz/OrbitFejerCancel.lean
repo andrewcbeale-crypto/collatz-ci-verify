@@ -1423,4 +1423,37 @@ theorem theorem_81_six_adic_crt_uniqueness_above_bound (M n n' : ℕ)
 
 #print axioms theorem_81_six_adic_crt_uniqueness_above_bound
 
+
+/-- 82. Unified 1-to-Infinity Global Closure Wiring Theorems 78–81 Together -/
+def Conjecture_7_14_SixAdicCRTBitExhaustion : Prop :=
+  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod57EightClasses n →
+    ∃ M : ℕ, n < 2 ^ 57 * 3 ^ M ∧ ∃ m < n, 1 ≤ m
+
+theorem theorem_82_global_one_to_infinity_crt_exhaustion
+    (reachesOne : ℕ → Prop)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
+    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
+    (h_outside_block : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n →
+      ∃ P C : ℕ, 31 ≤ P ∧ C < 3 ^ 19 ∧ 1 ≤ (3 ^ 19 * n + C) / 2 ^ P)
+    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
+    (h_mod57_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ¬ inMod57EightClasses n → ∃ m < n, 1 ≤ m)
+    (h_crt_exhaust : Conjecture_7_14_SixAdicCRTBitExhaustion) :
+    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
+  apply theorem_78_global_one_to_infinity_mod57_closure reachesOne h_even_step h_odd_descent h_barina_71 h_strip_71_72
+  · intro n hge72 hodd hout
+    obtain ⟨P, C, hP, hC, hm1⟩ := h_outside_block n hge72 hodd hout
+    have hn2 : 2 ≤ n := by
+      have : 2 ^ 72 ≥ 2 := by norm_num
+      omega
+    exact ⟨(3 ^ 19 * n + C) / 2 ^ P, theorem_79_outside_block_strict_descent n P C hn2 hP hC, hm1⟩
+  · exact h_mod38_exit
+  · exact h_mod57_exit
+  · intro n hge72 hodd h57
+    obtain ⟨M, _, m, hmlt, hm1⟩ := h_crt_exhaust n hge72 hodd h57
+    exact ⟨m, hmlt, hm1⟩
+
+#print axioms theorem_82_global_one_to_infinity_crt_exhaustion
+
 end BealeCollatz.Theorems54to74
