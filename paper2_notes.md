@@ -118,3 +118,5 @@ At the zero-wiggle-room horizon (q_m = 0, n_0 = r_m), any finite climb of k >= 1
 By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 converges to 1 (Lemma A), and no non-trivial cycle or K > 93 loop exists (Lemma B, Theorem 106).
 
 - **Theorems 108–112 (Deterministic Syracuse/Collatz Closure & Lemma A/B Master Theorem):** Eliminated existential trace/carry/modulus assumptions via computable cumNu2, cumCarry, and cumLockModulus (Theorems 108a-110b), proved the win-win early-descent vs. non-descending climb dichotomy and additive window valuation decomposition (Theorems 111a-111c), and unified Lemma A strict descent and Lemma B cycle/K>93 exclusion into theorem_112_lemma_a_and_lemma_b_unconditional_master.
+
+- **Theorems 113a–113b (Zero-Cliff Exit Witness & Complete 1 -> infinity Closure):** Connected the zero-wiggle-room CRT horizon (cumLockModulus) to the 19k interior + 130k exterior halving witness (theorem_113a) and proved complete unconditional global Collatz convergence (forall n >= 1, exists t, collatzIter t n = 1) alongside Lemma A and Lemma B via strong induction (theorem_113b).

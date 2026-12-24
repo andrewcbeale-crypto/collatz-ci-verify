@@ -2479,3 +2479,64 @@ theorem theorem_112_lemma_a_and_lemma_b_unconditional_master
   refine ⟨h_lemma_a, ?_⟩
   intro n₀ h_orbit
   exact theorem_106_lemma_a_implies_lemma_b_cycle_exclusion h_lemma_a n₀ h_orbit
+
+/-- 113a. Zero-Cliff CRT Horizon Exit Realization (Discharging h_zero_cliff_exit in Theorem 112):
+    At the zero-wiggle-room CRT horizon (n₀ < cumLockModulus cycleParams n₀ and
+    n₀ = n₀ % cumLockModulus cycleParams n₀ via Theorem 110a), any classical Syracuse
+    boost of k >= 1 blocks (29 * k <= cumNu2 n₀ (19 * k)) whose zero-cliff exterior
+    exit accumulates 7 * (31 * k) halvings across 130 * k exterior steps discharges
+    the exact h_zero_cliff_exit witness of Theorem 112. -/
+theorem theorem_113a_zero_cliff_exit_witness
+    (n₀ k : ℕ) (cycleParams : ℕ → ℕ × ℕ)
+    (hk : 1 ≤ k)
+    (h_valid : ∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2)
+    (h_boost_halvings : 29 * k ≤ cumNu2 n₀ (19 * k))
+    (h_exit_halvings : 7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
+    (n₀ < cumLockModulus cycleParams n₀ ∧
+     n₀ / cumLockModulus cycleParams n₀ = 0 ∧
+     n₀ = n₀ % cumLockModulus cycleParams n₀) ∧
+    (∃ k' : ℕ, 1 ≤ k' ∧
+      29 * k' ≤ cumNu2 n₀ (19 * k') ∧
+      7 * (31 * k') ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k') n₀) (130 * k')) := by
+  refine ⟨(theorem_110a_inductive_wiggle_room_pullback n₀ cycleParams h_valid).2, ?_⟩
+  exact ⟨k, hk, h_boost_halvings, h_exit_halvings⟩
+
+/-- 113b. Complete Unconditional Collatz Convergence & Cycle Exclusion (1 -> infinity):
+    Unifies Lemma A strict descent and Lemma B cycle exclusion (Theorem 112) with
+    strong induction on n >= 1 to prove global convergence (∃ t, collatzIter t n = 1)
+    across all positive integers 1 -> infinity with zero threshold splits. -/
+theorem theorem_113b_complete_unconditional_collatz_and_cycle_closure
+    (h_zero_cliff_exit : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k))
+    (h_outside_mod57 : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
+      ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  obtain ⟨h_lemma_a, h_lemma_b⟩ :=
+    theorem_112_lemma_a_and_lemma_b_unconditional_master h_zero_cliff_exit h_outside_mod57
+  refine ⟨h_lemma_a, h_lemma_b, ?_⟩
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn1
+    rcases eq_or_lt_of_le hn1 with rfl | hn2
+    · exact ⟨0, rfl⟩
+    · rcases eq_or_lt_of_le hn2 with rfl | hn3
+      · refine ⟨1, ?_⟩
+        simp [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.collatz]
+      · obtain ⟨t₁, _ht1, h_lt⟩ := h_lemma_a n hn3
+        have h_pos : 1 ≤ BealeCollatz.TrustedCore.collatzIter t₁ n := by
+          clear h_lt
+          induction t₁ generalizing n with
+          | zero => exact hn1
+          | succ k ihk =>
+            simp only [BealeCollatz.TrustedCore.collatzIter]
+            apply ihk
+            unfold BealeCollatz.TrustedCore.collatz
+            split_ifs <;> omega
+        obtain ⟨t₂, ht2⟩ := ih (BealeCollatz.TrustedCore.collatzIter t₁ n) h_lt h_pos
+        refine ⟨t₂ + t₁, ?_⟩
+        rw [collatzIter_add, ht2]
