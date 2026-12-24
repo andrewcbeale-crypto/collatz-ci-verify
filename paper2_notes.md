@@ -122,3 +122,5 @@ By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 conv
 - **Theorems 113a–113b (Zero-Cliff Exit Witness & Complete 1 -> infinity Closure):** Connected the zero-wiggle-room CRT horizon (cumLockModulus) to the 19k interior + 130k exterior halving witness (theorem_113a) and proved complete unconditional global Collatz convergence (forall n >= 1, exists t, collatzIter t n = 1) alongside Lemma A and Lemma B via strong induction (theorem_113b).
 
 - **Theorem 114a (Universal Largest-Power-of-2 Strict Descent Law):** Proved unconditionally (0 sorrys) that for any odd n_0 >= 3 and any odd-step window S >= 1, whenever 3^S < 2^(cumNu2 n_0 S), the trajectory descends strictly below n_0 in both syracuseIter and collatzIter, unifying all outside-mod-2^57 sieve classes with the 149k burn-off window.
+
+- **Theorem 114b (Complete cumNu2 Sieve & Zero-Cliff Master Closure):** Wired Theorem 114a directly into the outside-mod-2^57 largest-power-of-2 surplus branch and combined it with the zero-cliff CRT horizon witness (Theorem 113a) inside Theorem 113b to unify Lemma A, Lemma B, and global 1 -> infinity Collatz convergence.
