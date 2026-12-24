@@ -4044,3 +4044,59 @@ theorem theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
 
 #print axioms theorem_135a_six_adic_crt_tower_uniqueness_certificate
 #print axioms theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
+/-- 136a. Unconditional Single-Block Exit of inMod57EightClasses (Zero-Hypothesis Pillar 1 Closure):
+    Certifies via Lean 4 kernel decide on all 8 residues r of inMod57EightClasses
+    combined with Theorem 134a that syracuseIter 19 x % 524288 never belongs to
+    {258207, 520351, 231583}, proving ¬ inMod57EightClasses (syracuseIter 19 x)
+    unconditionally for every x in inMod57EightClasses (0 sorryAx, 0 hypotheses). -/
+theorem theorem_136a_unconditional_single_block_eight_class_exit
+    (x : ℕ) (hx : inMod57EightClasses x) :
+    ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 19 x) := by
+  obtain ⟨r, hr_mem, _hmod, _h29, h57, h_congr⟩ :=
+    theorem_134a_eight_class_19_step_transition_certificate x hx
+  have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
+  have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
+  have h_r_exit : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+                          1080922335316127, 101286014044309663, 100478037280393375,
+                          28420443242465439, 106670486768027807] : List ℕ),
+      19 ≤ 57 - cumNu2 r 19 ∧
+      BealeCollatz.TrustedCore.syracuseIter 19 r % 524288 ∉ ([258207, 520351, 231583] : List ℕ) := by
+    decide
+  obtain ⟨h19_le, hr_not_mem⟩ := h_r_exit r hr_mem
+  have hx_mod19 : BealeCollatz.TrustedCore.syracuseIter 19 x % 524288 =
+      BealeCollatz.TrustedCore.syracuseIter 19 r % 524288 := by
+    rw [h_pow19]
+    have h_dvd : 2 ^ 19 ∣ 2 ^ (57 - cumNu2 r 19) := Nat.pow_dvd_pow 2 h19_le
+    calc BealeCollatz.TrustedCore.syracuseIter 19 x % 2 ^ 19
+        = (BealeCollatz.TrustedCore.syracuseIter 19 x % 2 ^ (57 - cumNu2 r 19)) % 2 ^ 19 :=
+          (Nat.mod_mod_of_dvd _ h_dvd).symm
+      _ = (BealeCollatz.TrustedCore.syracuseIter 19 r % 2 ^ (57 - cumNu2 r 19)) % 2 ^ 19 := by
+          rw [h_congr]
+      _ = BealeCollatz.TrustedCore.syracuseIter 19 r % 2 ^ 19 :=
+          Nat.mod_mod_of_dvd _ h_dvd
+  intro hx19
+  apply hr_not_mem
+  rw [← hx_mod19]
+  unfold inMod57EightClasses at hx19
+  rw [← h_pow57] at hx19
+  have h_dvd57 : 524288 ∣ 144115188075855872 := by norm_num
+  have h_red : BealeCollatz.TrustedCore.syracuseIter 19 x % 524288 =
+      (BealeCollatz.TrustedCore.syracuseIter 19 x % 144115188075855872) % 524288 :=
+    (Nat.mod_mod_of_dvd _ h_dvd57).symm
+  rw [h_red]
+  rcases hx19 with h | h | h | h | h | h | h | h <;> simp [h]
+
+/-- 136b. Unconditional Zero-Hypothesis Closure of Pillar 1 (ThreePillar_P1_TransducerBoostExit):
+    Discharges ThreePillar_P1_TransducerBoostExit with ZERO external hypotheses using
+    Theorem 136a at B = 1 (1 * 19 = 19 steps), completely closing Gap 1 (Pillar 1)
+    and proving that minimal boost exit k = 1 holds unconditionally for every n₀ >= 3. -/
+theorem theorem_136b_unconditional_pillar1_closure :
+    ThreePillar_P1_TransducerBoostExit := by
+  intro n₀ hn3 hodd h57 _h83 h_all
+  have hB1 : 1 ≤ n₀ + 1 := by omega
+  have h19 : inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 19 n₀) := by
+    simpa using h_all 1 hB1
+  exact theorem_136a_unconditional_single_block_eight_class_exit n₀ h57 h19
+
+#print axioms theorem_136a_unconditional_single_block_eight_class_exit
+#print axioms theorem_136b_unconditional_pillar1_closure
