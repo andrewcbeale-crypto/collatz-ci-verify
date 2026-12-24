@@ -1662,4 +1662,35 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ 
 #print axioms theorem_91_no_positive_integer_boost_fixed_points
 #print axioms theorem_92_crt_modulus_surplus_over_height_gain
 
+
+/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
+    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- 92. Exact 6-Adic CRT Modulus Surplus Across Any < 7k Re-Entry Cycle (L >= 1) -/
+theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
+    2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) := by
+  have h16 : 2 ^ 25 < 3 ^ 16 := by norm_num
+  have h19 : 2 ^ 30 < 3 ^ 19 := by norm_num
+  have hk_pow : (2 ^ 25) ^ k < (3 ^ 16) ^ k := Nat.pow_lt_pow_left h16 (by omega)
+  have hL_pow : (2 ^ 30) ^ L < (3 ^ 19) ^ L := Nat.pow_lt_pow_left h19 (by omega)
+  have h3_split : 3 ^ (16 * k + 19 * L) = (3 ^ 16) ^ k * (3 ^ 19) ^ L := by
+    rw [pow_add, pow_mul, pow_mul]
+  have h2_split : 2 ^ (25 * k + 30 * L) = (2 ^ 25) ^ k * (2 ^ 30) ^ L := by
+    rw [pow_add, pow_mul, pow_mul]
+  have h3_gt : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
+    rw [h2_split, h3_split]
+    exact Nat.mul_lt_mul'' hk_pow hL_pow
+  have hexp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
+  have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
+    Nat.pow_le_pow_right (by norm_num) hexp_le
+  rw [pow_add] at h2_mono
+  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (Nat.two_pow_pos _))
+
+#print axioms theorem_91_no_positive_integer_boost_fixed_points
+#print axioms theorem_92_crt_modulus_surplus_over_height_gain
+
 end BealeCollatz.Theorems54to74
