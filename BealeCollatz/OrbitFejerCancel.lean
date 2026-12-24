@@ -8,11 +8,11 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-namespace BealeCollatz.Theorems54to74
-
 import BealeCollatz.Definitions
 import BealeCollatz.MarginGuardTube
 import Mathlib.Tactic
+
+namespace BealeCollatz.Theorems54to74
 
 namespace BealeCollatz
 
