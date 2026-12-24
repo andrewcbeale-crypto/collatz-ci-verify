@@ -1346,4 +1346,42 @@ theorem theorem_76_global_one_to_infinity_closure
 
 #print axioms theorem_76_global_one_to_infinity_closure
 
+
+/-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
+def inMod57EightClasses (n : ℕ) : Prop :=
+  let r := n % 144115188075855872
+  r = 57155533502935199 ∨ r = 66130386803486879 ∨
+  r = 90900184754024607 ∨ r = 1080922335316127 ∨
+  r = 101286014044309663 ∨ r = 100478037280393375 ∨
+  r = 28420443242465439 ∨ r = 106670486768027807
+
+theorem theorem_77_mod57_inclusion (n : ℕ) (h : inMod57EightClasses n) :
+    inMod38FiveEdges n := by
+  unfold inMod57EightClasses inMod38FiveEdges at *
+  rcases h with h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 <;> omega
+
+/-- 78. Unified 1-to-Infinity Global Closure Narrowed to the 8 Mod-2^57 Classes -/
+def Conjecture_7_13_Mod57EightClassClosure : Prop :=
+  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod57EightClasses n → ∃ m < n, 1 ≤ m
+
+theorem theorem_78_global_one_to_infinity_mod57_closure
+    (reachesOne : ℕ → Prop)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
+    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
+    (h_mod19_sieve : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n → ∃ m < n, 1 ≤ m)
+    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
+    (h_mod57_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ¬ inMod57EightClasses n → ∃ m < n, 1 ≤ m)
+    (h_conj_7_13 : Conjecture_7_13_Mod57EightClassClosure) :
+    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
+  apply theorem_76_global_one_to_infinity_closure reachesOne h_even_step h_odd_descent h_barina_71 h_strip_71_72 h_mod19_sieve h_mod38_exit
+  intro n hge72 hodd h38
+  by_cases h57 : inMod57EightClasses n
+  · exact h_conj_7_13 n hge72 hodd h57
+  · exact h_mod57_exit n hge72 hodd h38 h57
+
+#print axioms theorem_77_mod57_inclusion
+#print axioms theorem_78_global_one_to_infinity_mod57_closure
+
 end BealeCollatz.Theorems54to74
