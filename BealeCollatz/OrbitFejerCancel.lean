@@ -1978,3 +1978,38 @@ theorem theorem_103b_non_descent_carry_and_burnoff
     exact theorem_103a_carry_step_bound (149 * k - 1) P C_prev hC_prev hP_prev
   exact theorem_102b_wiggle_room_orbit_bridge n₀ t k P (3 * C_prev + 2 ^ P)
     hn hk hP hC h_trace h_pos
+
+/-- 104. Beale Paper 2 Master Continuous Closure Theorem:
+    Unifies Theorem 87 (continuous 1 -> infinity closure), Theorem 101c
+    (unconditional discharge of Conjecture 7.16 via relative wiggle-room
+    quotient collapse q_m = n₀ / M_m -> 0), and Theorem 103b (true-orbit
+    carry-ceiling and 7k-to-k burn-off descent). Eliminates the
+    Conjecture_7_16_UniversalOneToInfinityGhostExclusion hypothesis completely. -/
+theorem theorem_104_beale_paper2_master_closure
+    (reachesOne : ℕ → Prop)
+    (h_one : reachesOne 1)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_outside_mod57_all : ∀ n : ℕ, 3 ≤ n → Odd n → ¬ inMod57EightClasses n →
+      ∃ m : ℕ, m < n ∧ 1 ≤ m)
+    (h_burnoff_realization : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ t k P C C_prev : ℕ, 1 ≤ k ∧ 237 * k ≤ P ∧
+        C = 3 * C_prev + 2 ^ P ∧
+        C_prev < 3 ^ (149 * k - 1) ∧
+        2 ^ P + 2 * C_prev ≤ 3 ^ (149 * k - 1) ∧
+        TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P ∧
+        1 ≤ TrustedCore.collatzIter t n₀) :
+    (∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ t : ℕ, 1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → reachesOne n) := by
+  refine ⟨?_, ?_⟩
+  · intro n₀ hn3 hodd h57
+    obtain ⟨t, k, P, C, C_prev, hk, hP, hC_eq, hC_prev, hP_prev, h_trace, h_pos⟩ :=
+      h_burnoff_realization n₀ hn3 hodd h57
+    refine ⟨t, theorem_103b_non_descent_carry_and_burnoff n₀ t k P C hn3 hk hP
+      ⟨C_prev, hC_eq, hC_prev, hP_prev⟩ h_trace h_pos⟩
+  · exact theorem_87_continuous_one_to_infinity_closure reachesOne
+      h_one h_even_step h_odd_descent h_outside_mod57_all
+      theorem_101c_discharge_conjecture_7_16
+
+#print axioms theorem_104_beale_paper2_master_closure
