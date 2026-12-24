@@ -1486,4 +1486,24 @@ theorem theorem_84_exact_cushion_burnoff_ratio (k : ℕ) (hk : 1 ≤ k) :
 
 #print axioms theorem_84_exact_cushion_burnoff_ratio
 
+
+/-- 85. Explicit Carry-Inclusive Descent Across Any k Inside + 7k Outside Cycle -/
+theorem theorem_85_explicit_seven_to_one_burnoff_descent (k n P C : ℕ)
+    (hk : 1 ≤ k) (hn : 2 ≤ n) (hP : 237 * k ≤ P) (hC : C < 3 ^ (149 * k)) :
+    (3 ^ (149 * k) * n + C) / 2 ^ P < n := by
+  have hbase : 3 ^ 149 < 2 ^ 237 := by norm_num
+  have hpow : (3 ^ 149) ^ k < (2 ^ 237) ^ k :=
+    Nat.pow_lt_pow_left hbase (by omega)
+  have h3 : 3 ^ (149 * k) = (3 ^ 149) ^ k := pow_mul 3 149 k
+  have h2 : 2 ^ (237 * k) = (2 ^ 237) ^ k := pow_mul 2 237 k
+  have hlt : 3 ^ (149 * k) < 2 ^ (237 * k) := by rw [h3, h2]; exact hpow
+  have hPpow : 2 ^ (237 * k) ≤ 2 ^ P := Nat.pow_le_pow_right (by norm_num) hP
+  have hnum : 3 ^ (149 * k) * n + C < 2 ^ P * n := by
+    have h1 : 3 ^ (149 * k) * n + C < 2 ^ (237 * k) * n := by omega
+    have h2' : 2 ^ (237 * k) * n ≤ 2 ^ P * n := Nat.mul_le_mul_right n hPpow
+    omega
+  exact Nat.div_lt_of_lt_mul (by linarith)
+
+#print axioms theorem_85_explicit_seven_to_one_burnoff_descent
+
 end BealeCollatz.Theorems54to74
