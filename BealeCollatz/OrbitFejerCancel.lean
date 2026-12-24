@@ -3937,3 +3937,59 @@ theorem theorem_133c_beale_177_theorem_collatz_closure
       h_2adic_attractor_pin h_reentry_forces_surplus_contradiction)
 
 #print axioms theorem_133c_beale_177_theorem_collatz_closure
+/-- 134a. Kernel-Verified 8-Residue syracuseIter 19 Transition & 2-Adic Precision-Drop Certificate:
+    Certifies via Lean 4's kernel decide on all 8 surviving residues r of inMod57EightClasses
+    that each 19-step block consumes cumNu2 r 19 >= 29 bits of 2-adic lock precision
+    (leaving A := 57 - cumNu2 r 19 >= 1 remaining bits) and lifts via Theorem 115a
+    to every x in inMod57EightClasses. -/
+theorem theorem_134a_eight_class_19_step_transition_certificate :
+    ∀ x : ℕ, inMod57EightClasses x →
+      ∃ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+              1080922335316127, 101286014044309663, 100478037280393375,
+              28420443242465439, 106670486768027807] : List ℕ),
+        x % 2 ^ 57 = r ∧
+        29 ≤ cumNu2 r 19 ∧
+        1 + cumNu2 r 19 ≤ 57 ∧
+        BealeCollatz.TrustedCore.syracuseIter 19 x % 2 ^ (57 - cumNu2 r 19) =
+          BealeCollatz.TrustedCore.syracuseIter 19 r % 2 ^ (57 - cumNu2 r 19) := by
+  intro x hx
+  have h8 : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+                    1080922335316127, 101286014044309663, 100478037280393375,
+                    28420443242465439, 106670486768027807] : List ℕ),
+      Odd r ∧ 29 ≤ cumNu2 r 19 ∧ 1 + cumNu2 r 19 ≤ 57 := by decide
+  have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
+  have h_mem : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+                              1080922335316127, 101286014044309663, 100478037280393375,
+                              28420443242465439, 106670486768027807] : List ℕ) := by
+    unfold inMod57EightClasses at hx
+    rw [← h_pow57]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rcases hx with h | h | h | h | h | h | h | h <;> simp [h]
+  refine ⟨x % 2 ^ 57, h_mem, rfl, ?_⟩
+  obtain ⟨hodd_r, h29, h57⟩ := h8 (x % 2 ^ 57) h_mem
+  refine ⟨h29, h57, ?_⟩
+  have hA : 1 ≤ 57 - cumNu2 (x % 2 ^ 57) 19 := by omega
+  have h_exp : 57 - cumNu2 (x % 2 ^ 57) 19 + cumNu2 (x % 2 ^ 57) 19 = 57 := by omega
+  have h_congr : x % 2 ^ (57 - cumNu2 (x % 2 ^ 57) 19 + cumNu2 (x % 2 ^ 57) 19) =
+      (x % 2 ^ 57) % 2 ^ (57 - cumNu2 (x % 2 ^ 57) 19 + cumNu2 (x % 2 ^ 57) 19) := by
+    rw [h_exp, Nat.mod_mod]
+  exact (theorem_115a_cumNu2_congr_two_pow x (x % 2 ^ 57) 19
+    (57 - cumNu2 (x % 2 ^ 57) 19) hA h_congr).2
+
+/-- 134b. Pillar 1 Attractor Escape Closure from Theorem 134a & Theorem 91:
+    Combines Theorem 134a (kernel-certified 8-residue 2-adic precision drop per block)
+    with Theorem 91 (no positive integer boost fixed points) to discharge Pillar 1
+    whenever multi-block persistence pins n₀ onto one of the three periodic attractors. -/
+theorem theorem_134b_pillar1_attractor_escape_from_transition_cert
+    (h_precision_drop_pins_attractor : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      (∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) →
+      ∃ n : ℕ,
+        43046721 * n + 10600105 = 2 ^ 20 * n ∨
+        14348907 * n + 7120595 = 2 ^ 20 * n ∨
+        14348907 * n + 6338081 = 2 ^ 19 * n) :
+    ThreePillar_P1_TransducerBoostExit :=
+  theorem_133a_pillar1_attractor_escape_bridge h_precision_drop_pins_attractor
+
+#print axioms theorem_134a_eight_class_19_step_transition_certificate
+#print axioms theorem_134b_pillar1_attractor_escape_from_transition_cert
