@@ -1408,4 +1408,19 @@ theorem theorem_80_six_adic_crt_pin (M I I' : ℕ)
 
 #print axioms theorem_80_six_adic_crt_pin
 
+
+/-- 81. Finite Bit-Budget Exhaustion via 6-Adic CRT Modulus Uniqueness -/
+theorem theorem_81_six_adic_crt_uniqueness_above_bound (M n n' : ℕ)
+    (hn : n < 2 ^ 57 * 3 ^ M)
+    (hn' : n' < 2 ^ 57 * 3 ^ M)
+    (h2 : n ≡ n' [MOD 2 ^ 57])
+    (h3 : n ≡ n' [MOD 3 ^ M]) :
+    n = n' := by
+  have hcrt : n ≡ n' [MOD 2 ^ 57 * 3 ^ M] :=
+    theorem_80_six_adic_crt_pin M n n' h2 h3
+  rw [Nat.ModEq, Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hn'] at hcrt
+  exact hcrt
+
+#print axioms theorem_81_six_adic_crt_uniqueness_above_bound
+
 end BealeCollatz.Theorems54to74
