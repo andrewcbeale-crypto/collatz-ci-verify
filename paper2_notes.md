@@ -96,3 +96,5 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 - **Theorems 89–94:** Added joint 6-adic re-entry lock mod 2^{19} * 3^M (	heorem_90), zero positive integer boost fixed points (	heorem_91), > 2^{45k+80} CRT surplus (	heorem_92), magnitude-scaled Stage-N capture (	heorem_93), and unified funnel-contraction partition (	heorem_94).
 
 - **Theorem 95 & Three-Pincer Branch B Squeeze:** Bounded Stage-N boost runs by k <= floor(B0/19) (	heorem_95), fusing Pincer 1 (finite-bit cliff ejection), Pincer 2 (7k-to-k gravity burn-off), and Pincer 3 (> 39k+80 net bits/cycle 6-adic CRT modulus exhaustion) across 1 -> infinity.
+
+- **Theorems 97–100 (100-Theorem Milestone):** Formalized Block-4 mod 2^{76} k=3 burn-off (	heorem_97), arbitrary-stage 3n-1 < 2^{19n-1} exponential collapse (	heorem_98), exponent-x gate scaling k(x)=x/19+1 (	heorem_99), and general Stage-n elimination & burn-off law across 1 -> infinity (	heorem_100).
