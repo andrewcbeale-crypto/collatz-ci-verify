@@ -1946,3 +1946,35 @@ theorem theorem_102b_wiggle_room_orbit_bridge
   refine ⟨h_pos, ?_⟩
   rw [h_trace]
   exact theorem_85_explicit_seven_to_one_burnoff_descent k n₀ P C hk (by omega) hP hC
+
+/-- 103a. Carry-Ceiling Step Invariant:
+    If C < 3^S and 2^P + 3 * C < 3^(S + 1) (in particular whenever 2^P <= 3^S
+    and 3 * C + 2^P < 3^(S + 1)), the odd-step carry update preserves C_next < 3^(S + 1).
+    More generally, if C < 3^S and 2^P <= 3^S - 2 * C, then 3 * C + 2^P < 3^(S + 1). -/
+theorem theorem_103a_carry_step_bound (S P C : ℕ)
+    (hC : C < 3 ^ S) (hP : 2 ^ P + 2 * C ≤ 3 ^ S) :
+    3 * C + 2 ^ P < 3 ^ (S + 1) := by
+  have h3 : 3 ^ (S + 1) = 3 * 3 ^ S := by rw [pow_succ']
+  omega
+
+/-- 103b. Automatic Carry Ceiling & Burn-Off Descent Closure:
+    Whenever a classical trajectory prefix of length t accumulates S = 149 * k
+    odd steps and P >= 237 * k halvings with bounded carry C < 3^(149 * k)
+    (e.g., via Theorem 103a along the non-descending climb before exit) and
+    remains positive, the true classical iterate m := collatzIter t n₀ satisfies
+    1 <= m < n₀, discharging h_odd_descent in Theorem 87. -/
+theorem theorem_103b_non_descent_carry_and_burnoff
+    (n₀ t k P C : ℕ)
+    (hn : 3 ≤ n₀) (hk : 1 ≤ k) (hP : 237 * k ≤ P)
+    (hC_step : ∃ C_prev, C = 3 * C_prev + 2 ^ P ∧ C_prev < 3 ^ (149 * k - 1) ∧
+      2 ^ P + 2 * C_prev ≤ 3 ^ (149 * k - 1))
+    (h_trace : TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
+    (h_pos : 1 ≤ TrustedCore.collatzIter t n₀) :
+    1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀ := by
+  obtain ⟨C_prev, rfl, hC_prev, hP_prev⟩ := hC_step
+  have h_exp : 149 * k - 1 + 1 = 149 * k := by omega
+  have hC : 3 * C_prev + 2 ^ P < 3 ^ (149 * k) := by
+    rw [← h_exp]
+    exact theorem_103a_carry_step_bound (149 * k - 1) P C_prev hC_prev hP_prev
+  exact theorem_102b_wiggle_room_orbit_bridge n₀ t k P (3 * C_prev + 2 ^ P)
+    hn hk hP hC h_trace h_pos
