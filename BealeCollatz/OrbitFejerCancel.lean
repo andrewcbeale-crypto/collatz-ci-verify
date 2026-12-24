@@ -1573,4 +1573,16 @@ theorem theorem_87_continuous_one_to_infinity_closure
 
 #print axioms theorem_87_continuous_one_to_infinity_closure
 
+
+/-- 88. Exact Re-Entry Divisibility Alignment Required to Evade 7k-to-k Burn-Off -/
+theorem theorem_88_reentry_divisibility_alignment (n M P C r : ℕ)
+    (h_reentry : (3 ^ M * n + C) / 2 ^ P % 2 ^ 19 = r)
+    (h_exact : 2 ^ P ∣ (3 ^ M * n + C)) :
+    (3 ^ M * n + C) % 2 ^ (P + 19) = 2 ^ P * r := by
+  obtain ⟨q, hq⟩ := h_exact
+  rw [hq, Nat.mul_div_cancel_left q (Nat.two_pow_pos P)] at h_reentry
+  rw [hq, pow_add, Nat.mul_mod_mul_left, h_reentry]
+
+#print axioms theorem_88_reentry_divisibility_alignment
+
 end BealeCollatz.Theorems54to74

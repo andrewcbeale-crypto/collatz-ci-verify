@@ -85,3 +85,10 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 ### 15. Open Lemma B Subsumption (Automatic Elimination of All Giant Loops K > 93)
 - **Strict Subset Principle:** For any hypothetical cycle C of arbitrary peak count K >= 1, its minimum element x_min = min(C) satisfies I_t(x_min) >= x_min for all t >= 1 (never dropping strictly below x_min).
 - **Simultaneous Closure:** Therefore, Open Lemma B is a strict corollary of Open Lemma A; closing Conjecture 7.11 unconditionally annihilates every non-trivial cycle for all K -> infinity simultaneously.
+
+### 16. Lean 4 Theorems 75–88 & Exact Anatomy of Conjecture 7.16 (Private Repo)
+- **Theorems 75–78:** Narrowed global 1-to-infinity closure to 5 mod 2^{38} edges and 8 mod 2^{57} classes (inMod57EightClasses).
+- **Theorem 79:** Proved exact outside 19-step contraction (2^{31} > 3^{19}).
+- **Theorems 80–83:** Proved 6-adic CRT pinning mod 2^{57} * 3^M (gcd(2^{57}, 3^M) = 1) and explicit overtaking bound M >= B_0 -> n < 2^{57} * 3^M.
+- **Theorems 84–88:** Proved exact integer 7k-to-k burn-off ratio (3^{149k} < 2^{237k}), continuous 1-to-infinity closure (	heorem_87), and exact re-entry divisibility lock (3^M n + C) mod 2^{P+19} = 2^P r (	heorem_88).
+- **Single Remaining Target (Conjecture 7.16):** Prove no finite n in Z^+ inside inMod57EightClasses can satisfy 	heorem_88 within <= 7k - 1 outside blocks infinitely often.
