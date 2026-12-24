@@ -1733,4 +1733,17 @@ theorem theorem_95_stage_n_cushion_burnoff_bound (B0 k : ℕ) (hk : k ≤ B0 / 1
 
 #print axioms theorem_95_stage_n_cushion_burnoff_bound
 
+
+/-- 96. Exact Case 2A (k=1, 7 Outside Blocks) & Case 2B (k=2, 14 Outside Blocks) Descent -/
+theorem theorem_96_case2_exact_burnoff (n P1 C1 P2 C2 : ℕ) (hn : 2 ≤ n)
+    (hP1 : 237 ≤ P1) (hC1 : C1 < 3 ^ 149)
+    (hP2 : 474 ≤ P2) (hC2 : C2 < 3 ^ 298) :
+    (3 ^ 149 * n + C1) / 2 ^ P1 < n ∧
+    (3 ^ 298 * n + C2) / 2 ^ P2 < n := by
+  refine ⟨?_, ?_⟩
+  · simpa using theorem_85_explicit_seven_to_one_burnoff_descent 1 n P1 C1 (by norm_num) hn hP1 hC1
+  · simpa using theorem_85_explicit_seven_to_one_burnoff_descent 2 n P2 C2 (by norm_num) hn hP2 hC2
+
+#print axioms theorem_96_case2_exact_burnoff
+
 end BealeCollatz.Theorems54to74
