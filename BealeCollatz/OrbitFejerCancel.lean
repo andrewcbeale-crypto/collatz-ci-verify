@@ -2379,3 +2379,50 @@ theorem theorem_110b_zero_cliff_syracuse_collatz_closure
   have h237 : 237 * k ≤ cumNu2 n₀ (149 * k) :=
     le_trans (theorem_105a_seven_block_halving_surplus k P_in P_out hk h_in h_out) h_halvings_decomp
   exact theorem_109b_syracuse_burnoff_descent n₀ k hn3 hodd hk h_climb h237
+
+/-- Helper: Composition of accelerated Syracuse iterates. -/
+theorem syracuseIter_add (a b n : ℕ) :
+    BealeCollatz.TrustedCore.syracuseIter (a + b) n =
+      BealeCollatz.TrustedCore.syracuseIter a (BealeCollatz.TrustedCore.syracuseIter b n) := by
+  induction b generalizing n with
+  | zero => simp [BealeCollatz.TrustedCore.syracuseIter]
+  | succ b ih =>
+    have h1 : a + (b + 1) = (a + b) + 1 := by omega
+    rw [h1]
+    simp only [BealeCollatz.TrustedCore.syracuseIter]
+    exact ih (BealeCollatz.TrustedCore.syracuseOdd n)
+
+/-- 111a. Win-Win Climb Dichotomy (Eliminating h_climb as an External Assumption):
+    For any n₀ >= 3 and any window length W >= 1, EITHER syracuseIter already
+    descended below n₀ at some step 1 <= j < W, OR n₀ <= syracuseIter j n₀ holds
+    for all j < W automatically. -/
+theorem theorem_111a_climb_or_early_descent (n₀ W : ℕ) (hW : 1 ≤ W) :
+    (∃ j : ℕ, 1 ≤ j ∧ j < W ∧ BealeCollatz.TrustedCore.syracuseIter j n₀ < n₀) ∨
+    (∀ j < W, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) := by
+  by_cases h_climb : ∀ j < W, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀
+  · exact Or.inr h_climb
+  · push_neg at h_climb
+    obtain ⟨j, hjW, hj_lt⟩ := h_climb
+    have hj1 : 1 ≤ j := by
+      by_contra hj0
+      have hj_eq : j = 0 := by omega
+      subst hj_eq
+      simp [BealeCollatz.TrustedCore.syracuseIter] at hj_lt
+    exact Or.inl ⟨j, hj1, hjW, hj_lt⟩
+
+/-- 111b. Additive Window Decomposition of Cumulative 2-Adic Valuations:
+    For any starting n₀, step offset S₀, and window length W,
+    cumNu2 n₀ (S₀ + W) = cumNu2 n₀ S₀ + cumNu2 (syracuseIter S₀ n₀) W. -/
+theorem theorem_111b_cumNu2_window_add (n₀ S₀ W : ℕ) :
+    cumNu2 n₀ (S₀ + W) =
+      cumNu2 n₀ S₀ + cumNu2 (BealeCollatz.TrustedCore.syracuseIter S₀ n₀) W := by
+  induction W with
+  | zero => simp [cumNu2]
+  | succ W ih =>
+    have h_idx : S₀ + (W + 1) = (S₀ + W) + 1 := by omega
+    rw [h_idx]
+    simp only [cumNu2]
+    rw [ih, add_assoc]
+    congr 2
+    have h_comm : S₀ + W = W + S₀ := by omega
+    rw [h_comm, syracuseIter_add]
