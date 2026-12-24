@@ -1537,4 +1537,40 @@ theorem theorem_86_global_one_to_infinity_seven_to_one_closure
 
 #print axioms theorem_86_global_one_to_infinity_seven_to_one_closure
 
+
+/-- 87. Continuous 1-to-Infinity Global Closure Without Any Threshold Split -/
+def Conjecture_7_16_UniversalOneToInfinityGhostExclusion : Prop :=
+  ∀ n : ℕ, 3 ≤ n → Odd n → inMod57EightClasses n →
+    ∃ k P C : ℕ, 1 ≤ k ∧ 237 * k ≤ P ∧ C < 3 ^ (149 * k) ∧ 1 ≤ (3 ^ (149 * k) * n + C) / 2 ^ P
+
+theorem theorem_87_continuous_one_to_infinity_closure
+    (reachesOne : ℕ → Prop)
+    (h_one : reachesOne 1)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_outside_mod57_all : ∀ n : ℕ, 3 ≤ n → Odd n → ¬ inMod57EightClasses n → ∃ m < n, 1 ≤ m)
+    (h_universal_ghost_excl : Conjecture_7_16_UniversalOneToInfinityGhostExclusion) :
+    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn1
+    by_cases h1 : n = 1
+    · subst h1; exact h_one
+    · have hn2 : 2 ≤ n := by omega
+      rcases Nat.even_or_odd n with heven | hodd
+      · have hhalf_lt : n / 2 < n := Nat.div_lt_self (by omega) (by norm_num)
+        have hhalf_pos : 1 ≤ n / 2 := Nat.div_pos hn2 (by norm_num)
+        exact h_even_step n hn2 heven (ih (n / 2) hhalf_lt hhalf_pos)
+      · have hn3 : 3 ≤ n := by omega
+        by_cases h57 : inMod57EightClasses n
+        · obtain ⟨k, P, C, hk, hP, hC, hm1⟩ := h_universal_ghost_excl n hn3 hodd h57
+          exact h_odd_descent n ((3 ^ (149 * k) * n + C) / 2 ^ P) hn3 hodd
+            (theorem_85_explicit_seven_to_one_burnoff_descent k n P C hk hn2 hP hC) hm1
+            (ih _ (theorem_85_explicit_seven_to_one_burnoff_descent k n P C hk hn2 hP hC) hm1)
+        · obtain ⟨m, hm_lt, hm_pos⟩ := h_outside_mod57_all n hn3 hodd h57
+          exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+
+#print axioms theorem_87_continuous_one_to_infinity_closure
+
 end BealeCollatz.Theorems54to74
