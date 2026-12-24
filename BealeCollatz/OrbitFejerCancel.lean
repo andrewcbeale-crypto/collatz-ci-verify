@@ -3004,3 +3004,45 @@ theorem theorem_117a_cumNu2_mono_and_multi_block
       have h_mul : (b + 1) * V = b * V + V := by ring
       rw [h_split, theorem_111b_cumNu2_window_add, h_mul]
       exact Nat.add_le_add h_prev h_last
+
+/-- 117b. Seven-Block Exterior Exit Halving Bound (7 * (31 * k) <= cumNu2 x_exit (133 * k)):
+    Specializes Theorem 117a across b = 7 consecutive exterior contraction blocks of
+    width W = 19 * k (each accumulating >= 31 * k halvings via Theorem 79: 2^31 > 3^19)
+    to prove 7 * (31 * k) <= cumNu2 x_exit (133 * k) with exact 7 * 19k = 133k arithmetic. -/
+theorem theorem_117b_seven_exterior_blocks_halving_bound
+    (x_exit k : ℕ)
+    (h_ext_blocks : ∀ j < 7, 31 * k ≤
+      cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k)) x_exit) (19 * k)) :
+    7 * (31 * k) ≤ cumNu2 x_exit (133 * k) := by
+  have h_w : 7 * (19 * k) = 133 * k := by ring
+  rw [← h_w]
+  exact (theorem_117a_cumNu2_mono_and_multi_block x_exit 0 0 7 (19 * k) (31 * k)
+    (le_refl 0) h_ext_blocks).2
+
+/-- 117c. Exact 152k-Step (19k Interior + 133k Exterior) Strict Descent Closure:
+    Combines k interior boost blocks (19 * k odd steps, >= 29 * k halvings) with
+    7 exterior blocks (133 * k odd steps, >= 7 * (31 * k) halvings via Theorem 117b)
+    to yield cumNu2 n₀ (152 * k) >= 246 * k, and since 3^152 < 2^246, triggers
+    Theorem 114a to prove strict classical Collatz descent (∃ t >= 1, collatzIter t n₀ < n₀). -/
+theorem theorem_117c_full_152k_window_burnoff_descent
+    (n₀ k : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (hk : 1 ≤ k)
+    (h_in : 29 * k ≤ cumNu2 n₀ (19 * k))
+    (h_ext_blocks : ∀ j < 7, 31 * k ≤
+      cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+        (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k)) :
+    ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
+  have h_out : 7 * (31 * k) ≤
+      cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (133 * k) :=
+    theorem_117b_seven_exterior_blocks_halving_bound _ k h_ext_blocks
+  have h_split : 152 * k = 19 * k + 133 * k := by ring
+  have h_tot : 246 * k ≤ cumNu2 n₀ (152 * k) := by
+    rw [h_split, theorem_111b_cumNu2_window_add]
+    omega
+  have h_base : 3 ^ 152 < 2 ^ 246 := by norm_num
+  have h_pow_lt : 3 ^ (152 * k) < 2 ^ (246 * k) := by
+    rw [pow_mul, pow_mul]
+    exact Nat.pow_lt_pow_left h_base (by omega)
+  have h_pow_le : 2 ^ (246 * k) ≤ 2 ^ cumNu2 n₀ (152 * k) :=
+    Nat.pow_le_pow_right (by decide) h_tot
+  exact (theorem_114a_syracuse_descent_of_two_pow_gt_three_pow n₀ (152 * k)
+    hn3 hodd (by omega) (lt_of_lt_of_le h_pow_lt h_pow_le)).2
