@@ -43,7 +43,7 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 - **Key Structural Takeaway:** Even when engineered to survive two consecutive inSurvivingMod19Pool blocks (+7.5 to +10.7 bits cushion), 100% of tested 73-bit orbits burn off their cushion within <= 145 odd steps with zero post-exit re-entries.
 
 ### 8. 3-Block mod 2^{57} Linear Survivor Scaling & 800/800 73-Bit Verification
-- **Exact Survivor Scaling:** 1 block (mod 2^{19}): 3 classes; 2 blocks (mod 2^{38}): 5 classes; 3 blocks (mod 2^{57}): 8 classes — growing only linearly O(k) out of 2^{19k-1} due to the 2 absorbing self-loops on {258207, 520351}.
+- **Exact Survivor Scaling:** 1 block (mod 2^{19}): 3 classes; 2 blocks (mod 2^{38}): 5 classes; 3 blocks (mod 2^{57}): 8 classes ï¿½ growing only linearly O(k) out of 2^{19k-1} due to the 2 absorbing self-loops on {258207, 520351}.
 - **800/800 73-Bit Verification (n_0 > 2^{72} across all 8 mod 2^{57} classes):** Every tested trajectory burned off its 3-block cushion and dropped strictly below n_0 within <= 199 odd steps.
 - **Lean 4 Target (Theorem 75):** Formalize the exact linear O(k) survivor count bound modulo 2^{19k} and negative 2-adic fixed-point exclusion.
 
@@ -86,18 +86,18 @@ While infinitely many notorious record-delay numbers exist as bit-length B_0 -> 
 - **Strict Subset Principle:** For any hypothetical cycle C of arbitrary peak count K >= 1, its minimum element x_min = min(C) satisfies I_t(x_min) >= x_min for all t >= 1 (never dropping strictly below x_min).
 - **Simultaneous Closure:** Therefore, Open Lemma B is a strict corollary of Open Lemma A; closing Conjecture 7.11 unconditionally annihilates every non-trivial cycle for all K -> infinity simultaneously.
 
-### 16. Lean 4 Theorems 75–88 & Exact Anatomy of Conjecture 7.16 (Private Repo)
-- **Theorems 75–78:** Narrowed global 1-to-infinity closure to 5 mod 2^{38} edges and 8 mod 2^{57} classes (inMod57EightClasses).
+### 16. Lean 4 Theorems 75ï¿½88 & Exact Anatomy of Conjecture 7.16 (Private Repo)
+- **Theorems 75ï¿½78:** Narrowed global 1-to-infinity closure to 5 mod 2^{38} edges and 8 mod 2^{57} classes (inMod57EightClasses).
 - **Theorem 79:** Proved exact outside 19-step contraction (2^{31} > 3^{19}).
-- **Theorems 80–83:** Proved 6-adic CRT pinning mod 2^{57} * 3^M (gcd(2^{57}, 3^M) = 1) and explicit overtaking bound M >= B_0 -> n < 2^{57} * 3^M.
-- **Theorems 84–88:** Proved exact integer 7k-to-k burn-off ratio (3^{149k} < 2^{237k}), continuous 1-to-infinity closure (	heorem_87), and exact re-entry divisibility lock (3^M n + C) mod 2^{P+19} = 2^P r (	heorem_88).
+- **Theorems 80ï¿½83:** Proved 6-adic CRT pinning mod 2^{57} * 3^M (gcd(2^{57}, 3^M) = 1) and explicit overtaking bound M >= B_0 -> n < 2^{57} * 3^M.
+- **Theorems 84ï¿½88:** Proved exact integer 7k-to-k burn-off ratio (3^{149k} < 2^{237k}), continuous 1-to-infinity closure (	heorem_87), and exact re-entry divisibility lock (3^M n + C) mod 2^{P+19} = 2^P r (	heorem_88).
 - **Single Remaining Target (Conjecture 7.16):** Prove no finite n in Z^+ inside inMod57EightClasses can satisfy 	heorem_88 within <= 7k - 1 outside blocks infinitely often.
 
-- **Theorems 89–94:** Added joint 6-adic re-entry lock mod 2^{19} * 3^M (	heorem_90), zero positive integer boost fixed points (	heorem_91), > 2^{45k+80} CRT surplus (	heorem_92), magnitude-scaled Stage-N capture (	heorem_93), and unified funnel-contraction partition (	heorem_94).
+- **Theorems 89ï¿½94:** Added joint 6-adic re-entry lock mod 2^{19} * 3^M (	heorem_90), zero positive integer boost fixed points (	heorem_91), > 2^{45k+80} CRT surplus (	heorem_92), magnitude-scaled Stage-N capture (	heorem_93), and unified funnel-contraction partition (	heorem_94).
 
 - **Theorem 95 & Three-Pincer Branch B Squeeze:** Bounded Stage-N boost runs by k <= floor(B0/19) (	heorem_95), fusing Pincer 1 (finite-bit cliff ejection), Pincer 2 (7k-to-k gravity burn-off), and Pincer 3 (> 39k+80 net bits/cycle 6-adic CRT modulus exhaustion) across 1 -> infinity.
 
-- **Theorems 97–100 (100-Theorem Milestone):** Formalized Block-4 mod 2^{76} k=3 burn-off (	heorem_97), arbitrary-stage 3n-1 < 2^{19n-1} exponential collapse (	heorem_98), exponent-x gate scaling k(x)=x/19+1 (	heorem_99), and general Stage-n elimination & burn-off law across 1 -> infinity (	heorem_100).
+- **Theorems 97ï¿½100 (100-Theorem Milestone):** Formalized Block-4 mod 2^{76} k=3 burn-off (	heorem_97), arbitrary-stage 3n-1 < 2^{19n-1} exponential collapse (	heorem_98), exponent-x gate scaling k(x)=x/19+1 (	heorem_99), and general Stage-n elimination & burn-off law across 1 -> infinity (	heorem_100).
 
 - **Theorems 101â€“106 (Relative Wiggle-Room Collapse & Lemma A/B Closure â€” Commit 96ae20d):** Formalized Relative Wiggle-Room Quotient collapse (q_m = n_0 / M_m -> 0), discharged existential Conjecture 7.16 (theorem_101c), proved classical Collatz affine trace (theorem_102a) and carry ceiling (theorems 103a-103b), unified Paper 2 Master Closure (theorem_104), proved 246k >= 237k halving surplus and 2^P <= 3^S ceiling (theorems 105a-105b), and formalized logical closure of Lemma B (cycle exclusion) from Lemma A (theorem_106).
 
@@ -138,3 +138,5 @@ By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 conv
 - **Theorems 117aâ€“117c (Exact 19k + 133k = 152k Exterior Block Valuation & Burn-Off Closure):** Proved monotonicity and multi-block additive halving floor for cumNu2 (theorem_117a), specialized across 7 exterior blocks to prove 7*(31*k) <= cumNu2 x_exit (133*k) (theorem_117b), and proved 3^(152*k) < 2^(246*k) strict classical Collatz descent across the exact 19k + 133k = 152k window (theorem_117c).
 
 - **Theorem 118 (Beale Exact 152k Grand Unified Closure Theorem):** Wired Theorem 117c (exact 7-block 133k exterior floor, 3^(152*k) < 2^(246*k)) directly with the kernel-verified pruned mod 2^57 residue-tree certificate (Theorems 115b-115c), Lemma B cycle exclusion (Theorem 106), and strong induction to unify Lemma A, Lemma B, and global 1 -> infinity Collatz convergence.
+
+- **Theorems 119aâ€“119b (Zero-Cliff Block Halving Synthesis & Complete Closure from Block Quotas):** Eliminated external cycleParams construction via canonical 6-adic lock instantiation (theorem_119a) and wired it into Theorem 118 (theorem_119b), reducing complete 1 -> infinity Collatz convergence and cycle exclusion solely to the 19-step interior boost quota (29k) and 7-block exterior contraction quota (31k).

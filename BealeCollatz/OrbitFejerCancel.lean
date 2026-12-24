@@ -3110,3 +3110,52 @@ theorem theorem_118_beale_exact_152k_master_closure
         obtain ⟨t₂, ht2⟩ := ih (BealeCollatz.TrustedCore.collatzIter t₁ n) h_lt h_pos
         refine ⟨t₂ + t₁, ?_⟩
         rw [collatzIter_add, ht2]
+
+/-- 119a. Automatic Zero-Cliff CRT Horizon Synthesis (Eliminating cycleParams):
+    For any n₀, instantiating cycleParams := fun _ => (1, 1) in Theorem 110a
+    automatically establishes n₀ < cumLockModulus cycleParams n₀,
+    n₀ / cumLockModulus cycleParams n₀ = 0, and n₀ = n₀ % cumLockModulus cycleParams n₀,
+    reducing h_seven_block_exit in Theorem 118 purely to the 19k interior boost
+    quota (29 * k) and 7-block exterior contraction quota (31 * k per block). -/
+theorem theorem_119a_zero_cliff_block_halving_synthesis
+    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀)
+    (h_quotas : ∃ k : ℕ, 1 ≤ k ∧
+      29 * k ≤ cumNu2 n₀ (19 * k) ∧
+      (∀ j < 7, 31 * k ≤
+        cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+          (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k))) :
+    ∃ (k : ℕ) (cycleParams : ℕ → ℕ × ℕ),
+      1 ≤ k ∧
+      (∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) ∧
+      n₀ < cumLockModulus cycleParams n₀ ∧
+      n₀ / cumLockModulus cycleParams n₀ = 0 ∧
+      n₀ = n₀ % cumLockModulus cycleParams n₀ ∧
+      29 * k ≤ cumNu2 n₀ (19 * k) ∧
+      (∀ j < 7, 31 * k ≤
+        cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+          (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k)) := by
+  obtain ⟨k, hk, h_in, h_ext⟩ := h_quotas
+  let cp : ℕ → ℕ × ℕ := fun _ => (1, 1)
+  have h_valid : ∀ i : ℕ, 1 ≤ (cp i).1 ∧ 1 ≤ (cp i).2 := fun _ => ⟨le_refl 1, le_refl 1⟩
+  obtain ⟨h_lt, h_div0, h_mod⟩ :=
+    (theorem_110a_inductive_wiggle_room_pullback n₀ cp h_valid).2
+  exact ⟨k, cp, hk, h_valid, h_lt, h_div0, h_mod, h_in, h_ext⟩
+
+/-- 119b. Beale Complete 1 -> infinity Collatz & Cycle Closure from Block Halving Quotas:
+    Wires Theorem 119a directly into Theorem 118, proving Lemma A (strict descent),
+    Lemma B (cycle & K > 93 exclusion), and global 1 -> infinity Collatz convergence
+    solely from the 19-step interior boost quota (29k) and 7-block exterior quota (31k). -/
+theorem theorem_119b_beale_complete_collatz_from_block_quotas
+    (h_block_quotas : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        (∀ j < 7, 31 * k ≤
+          cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_118_beale_exact_152k_master_closure
+    (fun n₀ hn3 hodd h57 =>
+      theorem_119a_zero_cliff_block_halving_synthesis n₀ hn3 hodd h57
+        (h_block_quotas n₀ hn3 hodd h57))
