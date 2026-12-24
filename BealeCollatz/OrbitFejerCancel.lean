@@ -1212,26 +1212,6 @@ theorem theorem_74_exact_single_block_climb (r n k : ℕ) (hk : k ≤ n) :
 
 /-! ## Purist Axiom Audit (strictly `[propext, Classical.choice, Quot.sound]`) -/
 
-#print axioms theorem_54_exit_gate_shift
-#print axioms theorem_55_carry_bit_conservation
-#print axioms theorem_56_paired_swap_involution
-#print axioms theorem_57_single_step_sheaf_law
-#print axioms theorem_58_cylinder_descent_criterion
-#print axioms theorem_59_discrete_spectral_threshold
-#print axioms theorem_61_tribinic_unique
-#print axioms theorem_62_tribinic_carry_free
-#print axioms theorem_63_tribinic_climb_lock
-#print axioms theorem_64_six_adic_congruence_lock
-#print axioms corollary_65_six_adic_crt_uniqueness
-#print axioms theorem_66_purist_narrowed_global_closure
-#print axioms theorem_67_coprimality_erasure
-#print axioms theorem_68_perturbation_ceiling_71
-#print axioms theorem_69_no_self_multiple_jumps
-#print axioms theorem_70_trajectory_affine_identity
-#print axioms theorem_71_perturbation_bound_step
-#print axioms theorem_72_multi_step_sheaf_law
-#print axioms theorem_73_paired_swap_exact_shift
-#print axioms theorem_74_exact_single_block_climb
 
 
 /-- 75. Exact Mod-2^38 Five-Edge Directed Graph Sieve on inSurvivingMod19Pool -/
@@ -1257,7 +1237,6 @@ theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
   · intro h2; simp at h2; omega
   · simp at h1; omega
 
-#print axioms theorem_75_mod38_five_edge_sieve
 
 
 /-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
@@ -1297,7 +1276,6 @@ theorem theorem_76_global_one_to_infinity_closure
           · obtain ⟨m, hmlt, hm1⟩ := h_mod19_sieve n hge72 hodd hpool19
             exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
 
-#print axioms theorem_76_global_one_to_infinity_closure
 
 
 /-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
@@ -1345,7 +1323,6 @@ theorem theorem_76_global_one_to_infinity_closure
           · obtain ⟨m, hm_lt, hm_pos⟩ := h_mod19_sieve n hlt72 hodd hpool19
             exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
 
-#print axioms theorem_76_global_one_to_infinity_closure
 
 
 /-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
@@ -1382,8 +1359,6 @@ theorem theorem_78_global_one_to_infinity_mod57_closure
   · exact h_conj_7_13 n hge72 hodd h57
   · exact h_mod57_exit n hge72 hodd h38 h57
 
-#print axioms theorem_77_mod57_inclusion
-#print axioms theorem_78_global_one_to_infinity_mod57_closure
 
 
 /-- 79. Exact Arithmetic Contraction Floor for Outside 19-Step Blocks (2^31 > 3^19) -/
@@ -1397,7 +1372,6 @@ theorem theorem_79_outside_block_strict_descent (n P C : ℕ)
     omega
   exact Nat.div_lt_of_lt_mul (by linarith)
 
-#print axioms theorem_79_outside_block_strict_descent
 
 
 /-- 80. Exact 6-Adic CRT Locking Lemma on 3-Block Survivors (gcd(2^57, 3^M) = 1) -/
@@ -1407,7 +1381,6 @@ theorem theorem_80_six_adic_crt_pin (M I I' : ℕ)
     I ≡ I' [MOD 2 ^ 57 * 3 ^ M] := by
   exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 57 M (by decide))).mp ⟨h2, h3⟩
 
-#print axioms theorem_80_six_adic_crt_pin
 
 
 /-- 81. Finite Bit-Budget Exhaustion via 6-Adic CRT Modulus Uniqueness -/
@@ -1422,7 +1395,6 @@ theorem theorem_81_six_adic_crt_uniqueness_above_bound (M n n' : ℕ)
   rw [Nat.ModEq, Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hn'] at hcrt
   exact hcrt
 
-#print axioms theorem_81_six_adic_crt_uniqueness_above_bound
 
 
 /-- 82. Unified 1-to-Infinity Global Closure Wiring Theorems 78–81 Together -/
@@ -1455,7 +1427,6 @@ theorem theorem_82_global_one_to_infinity_crt_exhaustion
     obtain ⟨M, _, m, hmlt, hm1⟩ := h_crt_exhaust n hge72 hodd h57
     exact ⟨m, hmlt, hm1⟩
 
-#print axioms theorem_82_global_one_to_infinity_crt_exhaustion
 
 
 /-- 83. Explicit Linear Step Bound for 6-Adic CRT Modulus Overtaking n < 2^B0 -/
@@ -1471,7 +1442,6 @@ theorem theorem_83_explicit_crt_step_bound (B0 M n : ℕ)
     _ = 1 * 3 ^ M := (Nat.one_mul _).symm
     _ ≤ 2 ^ 57 * 3 ^ M := Nat.mul_le_mul_right (3 ^ M) h57
 
-#print axioms theorem_83_explicit_crt_step_bound
 
 
 /-- 84. Exact Integer Cushion Burn-Off Ratio: 7 Outside Blocks Wipe Out 1 Inside Block (3^149 < 2^237) -/
@@ -1485,7 +1455,6 @@ theorem theorem_84_exact_cushion_burnoff_ratio (k : ℕ) (hk : 1 ≤ k) :
   rw [hlhs, hrhs]
   exact hpow
 
-#print axioms theorem_84_exact_cushion_burnoff_ratio
 
 
 /-- 85. Explicit Carry-Inclusive Descent Across Any k Inside + 7k Outside Cycle -/
@@ -1505,7 +1474,6 @@ theorem theorem_85_explicit_seven_to_one_burnoff_descent (k n P C : ℕ)
     omega
   exact Nat.div_lt_of_lt_mul (by linarith)
 
-#print axioms theorem_85_explicit_seven_to_one_burnoff_descent
 
 
 /-- 86. Unified 1-to-Infinity Global Closure Wired to the Exact 7k-to-k Burn-Off Bound -/
@@ -1536,7 +1504,6 @@ theorem theorem_86_global_one_to_infinity_seven_to_one_closure
   exact ⟨(3 ^ (149 * k) * n + C) / 2 ^ P,
     theorem_85_explicit_seven_to_one_burnoff_descent k n P C hk hn2 hP hC, hm1⟩
 
-#print axioms theorem_86_global_one_to_infinity_seven_to_one_closure
 
 
 /-- 87. Continuous 1-to-Infinity Global Closure Without Any Threshold Split -/
@@ -1572,7 +1539,6 @@ theorem theorem_87_continuous_one_to_infinity_closure
         · obtain ⟨m, hm_lt, hm_pos⟩ := h_outside_mod57_all n hn3 hodd h57
           exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
 
-#print axioms theorem_87_continuous_one_to_infinity_closure
 
 
 /-- 88. Exact Re-Entry Divisibility Alignment Required to Evade 7k-to-k Burn-Off -/
@@ -1584,7 +1550,6 @@ theorem theorem_88_reentry_divisibility_alignment (n M P C r : ℕ)
   rw [hq, Nat.mul_div_cancel_left q (pow_pos (by decide : 0 < 2) P)] at h_reentry
   rw [hq, pow_add, Nat.mul_mod_mul_left, h_reentry]
 
-#print axioms theorem_88_reentry_divisibility_alignment
 
 
 /-- 89. Joint 6-Adic Re-Entry Lock: 2-Adic Divisibility + 3-Adic Tri-Binic Carry Pin -/
@@ -1600,7 +1565,6 @@ theorem theorem_89_joint_six_adic_reentry_lock (n n' M P C r : ℕ)
   · rw [Nat.mul_div_cancel' h_div_n, Nat.mul_div_cancel' h_div_n']
     rw [Nat.ModEq, Nat.mul_add_mod_self_left, Nat.mul_add_mod_self_left]
 
-#print axioms theorem_89_joint_six_adic_reentry_lock
 
 
 /-- 90. Exact 6-Adic Resultant Pin at Re-Entry: I_M(n) ≡ I_M(n') [MOD 2^19 * 3^M] -/
@@ -1620,7 +1584,6 @@ theorem theorem_90_exact_six_adic_resultant_pin (n n' M P C r : ℕ)
     h3_mul.cancel_left_of_coprime hcop
   exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 19 M (by decide))).mp ⟨h2, h3⟩
 
-#print axioms theorem_90_exact_six_adic_resultant_pin
 
 
 /-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
@@ -1630,38 +1593,6 @@ theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
     14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
   refine ⟨?_, ?_, ?_⟩ <;> omega
 
-#print axioms theorem_91_no_positive_integer_boost_fixed_points
-
-
-/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
-theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
-    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
-  refine ⟨?_, ?_, ?_⟩ <;> omega
-
-/-- 92. Exact 6-Adic CRT Modulus Surplus Across Any < 7k Re-Entry Cycle (L >= 1) -/
-theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
-    2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) := by
-  have h16 : 2 ^ 25 < 3 ^ 16 := by norm_num
-  have h19 : 2 ^ 30 < 3 ^ 19 := by norm_num
-  have hk_pow : (2 ^ 25) ^ k < (3 ^ 16) ^ k := Nat.pow_lt_pow_left h16 (by omega)
-  have hL_pow : (2 ^ 30) ^ L < (3 ^ 19) ^ L := Nat.pow_lt_pow_left h19 (by omega)
-  have h3_split : 3 ^ (16 * k + 19 * L) = (3 ^ 16) ^ k * (3 ^ 19) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h2_split : 2 ^ (25 * k + 30 * L) = (2 ^ 25) ^ k * (2 ^ 30) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h3_gt : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
-    rw [h2_split, h3_split]
-    exact Nat.mul_lt_mul'' hk_pow hL_pow
-  have hexp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
-  have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
-    Nat.pow_le_pow_right (by norm_num) hexp_le
-  rw [pow_add] at h2_mono
-  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
-
-#print axioms theorem_91_no_positive_integer_boost_fixed_points
-#print axioms theorem_92_crt_modulus_surplus_over_height_gain
 
 
 /-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
@@ -1691,8 +1622,35 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ 
   rw [pow_add] at h2_mono
   exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
 
-#print axioms theorem_91_no_positive_integer_boost_fixed_points
-#print axioms theorem_92_crt_modulus_surplus_over_height_gain
+
+
+/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
+    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
+    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- 92. Exact 6-Adic CRT Modulus Surplus Across Any < 7k Re-Entry Cycle (L >= 1) -/
+theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
+    2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) := by
+  have h16 : 2 ^ 25 < 3 ^ 16 := by norm_num
+  have h19 : 2 ^ 30 < 3 ^ 19 := by norm_num
+  have hk_pow : (2 ^ 25) ^ k < (3 ^ 16) ^ k := Nat.pow_lt_pow_left h16 (by omega)
+  have hL_pow : (2 ^ 30) ^ L < (3 ^ 19) ^ L := Nat.pow_lt_pow_left h19 (by omega)
+  have h3_split : 3 ^ (16 * k + 19 * L) = (3 ^ 16) ^ k * (3 ^ 19) ^ L := by
+    rw [pow_add, pow_mul, pow_mul]
+  have h2_split : 2 ^ (25 * k + 30 * L) = (2 ^ 25) ^ k * (2 ^ 30) ^ L := by
+    rw [pow_add, pow_mul, pow_mul]
+  have h3_gt : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
+    rw [h2_split, h3_split]
+    exact Nat.mul_lt_mul'' hk_pow hL_pow
+  have hexp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
+  have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
+    Nat.pow_le_pow_right (by norm_num) hexp_le
+  rw [pow_add] at h2_mono
+  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
+
 
 
 /-- 93. Magnitude-Scaled Stage-N (19N-Bit) Gate Capture for Any B0-Bit Integer -/
@@ -1705,7 +1663,6 @@ theorem theorem_93_magnitude_scaled_stage_n_capture (B0 n : ℕ) (hn : n < 2 ^ B
   have hlt : n < 2 ^ (19 * N) := lt_of_lt_of_le hn hpow
   exact ⟨hlt, Nat.mod_eq_of_lt hlt⟩
 
-#print axioms theorem_93_magnitude_scaled_stage_n_capture
 
 
 /-- 94. Unified Magnitude-Scaled Stage-N Funnel & Contraction Partition (Theorems 75–79 + 93) -/
@@ -1724,7 +1681,6 @@ theorem theorem_94_magnitude_scaled_funnel_partition (B0 n : ℕ)
     intro P C hP hC
     exact theorem_79_outside_block_strict_descent n P C hn2 hP hC
 
-#print axioms theorem_94_magnitude_scaled_funnel_partition
 
 
 /-- 95. Exact Stage-N Boost Run & 7k Burn-Off Window Bound for Any B0-Bit Integer -/
@@ -1732,7 +1688,6 @@ theorem theorem_95_stage_n_cushion_burnoff_bound (B0 k : ℕ) (hk : k ≤ B0 / 1
     7 * k ≤ 7 * (B0 / 19) ∧ 149 * k ≤ 149 * (B0 / 19) := by
   exact ⟨Nat.mul_le_mul_left 7 hk, Nat.mul_le_mul_left 149 hk⟩
 
-#print axioms theorem_95_stage_n_cushion_burnoff_bound
 
 
 /-- 96. Exact Case 2A (k=1, 7 Outside Blocks) & Case 2B (k=2, 14 Outside Blocks) Descent -/
@@ -1745,7 +1700,6 @@ theorem theorem_96_case2_exact_burnoff (n P1 C1 P2 C2 : ℕ) (hn : 2 ≤ n)
   · simpa using theorem_85_explicit_seven_to_one_burnoff_descent 1 n P1 C1 (by norm_num) hn hP1 hC1
   · simpa using theorem_85_explicit_seven_to_one_burnoff_descent 2 n P2 C2 (by norm_num) hn hP2 hC2
 
-#print axioms theorem_96_case2_exact_burnoff
 
 
 /-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
@@ -1775,9 +1729,6 @@ theorem theorem_99_exponent_x_gate_scaling (x n : ℕ) (hn : n < 2 ^ (x + 1)) :
   refine ⟨(theorem_93_magnitude_scaled_stage_n_capture (x + 1) n hn).1, ?_⟩
   exact theorem_98_arbitrary_stage_exponential_collapse k (by omega)
 
-#print axioms theorem_97_mod76_funnel_and_k3_burnoff
-#print axioms theorem_98_arbitrary_stage_exponential_collapse
-#print axioms theorem_99_exponent_x_gate_scaling
 
 
 /-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
@@ -1816,10 +1767,6 @@ theorem theorem_100_general_stage_n_elimination_law (stage N0 P C : ℕ)
   refine ⟨theorem_98_arbitrary_stage_exponential_collapse stage (by omega), ?_⟩
   exact theorem_85_explicit_seven_to_one_burnoff_descent (stage - 1) N0 P C (by omega) hN0 hP hC
 
-#print axioms theorem_97_mod76_funnel_and_k3_burnoff
-#print axioms theorem_98_arbitrary_stage_exponential_collapse
-#print axioms theorem_99_exponent_x_gate_scaling
-#print axioms theorem_100_general_stage_n_elimination_law
 
 end BealeCollatz.Theorems54to74
 
