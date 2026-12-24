@@ -1384,4 +1384,18 @@ theorem theorem_78_global_one_to_infinity_mod57_closure
 #print axioms theorem_77_mod57_inclusion
 #print axioms theorem_78_global_one_to_infinity_mod57_closure
 
+
+/-- 79. Exact Arithmetic Contraction Floor for Outside 19-Step Blocks (2^31 > 3^19) -/
+theorem theorem_79_outside_block_strict_descent (n P C : ℕ)
+    (hn : 2 ≤ n) (hP : 31 ≤ P) (hC : C < 3 ^ 19) :
+    (3 ^ 19 * n + C) / 2 ^ P < n := by
+  have hpow31 : 2 ^ 31 ≤ 2 ^ P := Nat.pow_le_pow_right (by norm_num) hP
+  have hstrict : 3 ^ 19 * n + C < 2 ^ P * n := by
+    have hnum : 3 ^ 19 * n + C < 2 ^ 31 * n := by omega
+    have hmul : 2 ^ 31 * n ≤ 2 ^ P * n := Nat.mul_le_mul_right n hpow31
+    omega
+  exact Nat.div_lt_of_lt_mul (by linarith)
+
+#print axioms theorem_79_outside_block_strict_descent
+
 end BealeCollatz.Theorems54to74
