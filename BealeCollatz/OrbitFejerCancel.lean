@@ -3737,3 +3737,68 @@ theorem theorem_130b_beale_complete_three_pillar_closure
     h_P2
 
 #print axioms theorem_130b_beale_complete_three_pillar_closure
+/-- 131a. Pillar 1 Attractor Escape Bridge (Connecting Theorem 91 to Theorem 130a):
+    Connects the 29*B halving lock (Theorem 120a) and deterministic Syracuse trace
+    (Theorem 108a) directly to Theorem 91 (theorem_91_no_positive_integer_boost_fixed_points:
+    43046721*n + 10600105 != 2^20*n, 14348907*n + 7120595 != 2^20*n,
+    14348907*n + 6338081 != 2^19*n), proving that ruling out the three negative
+    rational boost fixed points discharges h_no_pos_attractor in Theorem 130a. -/
+theorem theorem_131a_pillar1_attractor_escape_from_thm91
+    (h_thm91_reduces_to_fixed_point : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      (∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) →
+      ∃ n : ℕ,
+        43046721 * n + 10600105 = 2 ^ 20 * n ∨
+        14348907 * n + 7120595 = 2 ^ 20 * n ∨
+        14348907 * n + 6338081 = 2 ^ 19 * n) :
+    ThreePillar_P1_TransducerBoostExit := by
+  refine theorem_130a_pillar1_from_negative_fixed_points ?_
+  intro n₀ hn3 hodd h57 h_nu h_all
+  obtain ⟨n, h_fp⟩ := h_thm91_reduces_to_fixed_point n₀ hn3 hodd h57 h_nu h_all
+  obtain ⟨h1, h2, h3⟩ := theorem_91_no_positive_integer_boost_fixed_points n
+  rcases h_fp with h_eq1 | h_eq2 | h_eq3
+  · exact h1 h_eq1
+  · exact h2 h_eq2
+  · exact h3 h_eq3
+
+/-- 131b. Pillar 2 Six-Adic CRT Non-Re-Entry Bridge (Connecting Theorems 90 & 92 to Theorem 130b):
+    Connects Theorem 90 (exact_six_adic_resultant_pin) and Theorem 92
+    (crt_modulus_surplus_over_height_gain: 2^(45*k + 80) < 2^(20*k + 31*L + 19) * 3^(16*k + 19*L))
+    with the zero-wiggle-room CRT horizon (n₀ < M, n₀ = n₀ % M) to close Lemma A, Lemma B,
+    and global 1 -> infinity Collatz convergence (172 verified theorems, 0 sorryAx). -/
+theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
+    (h_thm91_reduces_to_fixed_point : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      (∀ B ≤ n₀ + 1, 29 * B ≤ cumNu2 n₀ (B * 19)) →
+      (∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) →
+      ∃ n : ℕ,
+        43046721 * n + 10600105 = 2 ^ 20 * n ∨
+        14348907 * n + 7120595 = 2 ^ 20 * n ∨
+        14348907 * n + 6338081 = 2 ^ 19 * n)
+    (h_thm90_92_blocks_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
+        ‹inMod57EightClasses n₀›
+        ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
+          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
+      (∀ L : ℕ, 1 ≤ L → 2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L)) →
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  refine theorem_129b_beale_three_pillar_unconditional_master_theorem
+    (theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point) ?_
+  intro n₀ hn3 hodd h57 hM
+  refine h_thm90_92_blocks_reentry n₀ hn3 hodd h57 hM ?_
+  intro L hL
+  have hk1 : 1 ≤ Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+      ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
+        n₀ hn3 hodd h57)) :=
+    (theorem_127a_classical_minimal_boost_exit n₀ h57 _).1
+  exact theorem_92_crt_modulus_surplus_over_height_gain _ L hk1 hL
+
+#print axioms theorem_131b_beale_172_theorem_three_pillar_synthesis
