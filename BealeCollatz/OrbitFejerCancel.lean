@@ -3231,3 +3231,100 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
       decide
     omega
   exact theorem_121a_outside_mod57_block_31_floor h_ext31 y hy3 hy_odd (h_out_blocks j hj i hi)
+/-- Pruned 2-adic residue-tree verifier certifying 31 <= cumNu2 y 19 outside inMod57EightClasses:
+    Prunes any branch (B, r) where 31 <= cumNu2 r 19 and 1 + cumNu2 r 19 <= B
+    (which lifts to all y ≡ r mod 2^B via Theorem 115a), and checks inMod57EightClasses r at B = 57. -/
+def verifyMod57Ext31Tree : ℕ → ℕ → ℕ → Bool
+  | fuel, B, r =>
+    let P := cumNu2 r 19
+    if (31 ≤ P) && (1 + P ≤ B) then true
+    else if 57 ≤ B then decide (inMod57EightClasses r)
+    else match fuel with
+      | 0 => false
+      | fuel' + 1 =>
+        verifyMod57Ext31Tree fuel' (B + 1) r &&
+        verifyMod57Ext31Tree fuel' (B + 1) (r + 2 ^ B)
+
+/-- 122a. Soundness of Pruned 2-Adic Exterior 31-Halving Tree Verifier:
+    If verifyMod57Ext31Tree 56 1 1 = true, then EVERY odd integer y >= 3 outside
+    inMod57EightClasses satisfies 31 <= cumNu2 y 19 (via Theorem 115a), discharging h_ext31! -/
+theorem theorem_122a_mod57_ext31_tree_soundness
+    (h_cert : verifyMod57Ext31Tree 56 1 1 = true) :
+    ∀ y : ℕ, 3 ≤ y → Odd y → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19 := by
+  suffices h_tree : ∀ (fuel B r : ℕ),
+      1 ≤ B → B + fuel = 57 → r < 2 ^ B → Odd r →
+      verifyMod57Ext31Tree fuel B r = true →
+      ∀ y : ℕ, y % 2 ^ B = r → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19 by
+    intro y hy3 hodd h_not57
+    have h_mod1 : y % 2 ^ 1 = 1 := by
+      obtain ⟨k, rfl⟩ := hodd
+      omega
+    exact h_tree 56 1 1 (le_refl 1) rfl (by decide) ⟨0, rfl⟩ h_cert y h_mod1 h_not57
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro B r _hB hsum hr_lt hr_odd h_ver y h_mod h_not57
+    simp only [verifyMod57Ext31Tree, Bool.and_eq_true, decide_eq_true_eq] at h_ver
+    split_ifs at h_ver with h_pruned h_ge57
+    · have h_dvd : 2 ^ (1 + cumNu2 r 19) ∣ 2 ^ B := pow_dvd_pow 2 h_pruned.2
+      have h_c : y % 2 ^ (1 + cumNu2 r 19) = r % 2 ^ (1 + cumNu2 r 19) :=
+        Nat.ModEq.of_dvd h_dvd (by rw [h_mod, Nat.mod_eq_of_lt hr_lt])
+      have h_eq := (theorem_115a_cumNu2_congr_two_pow y r 19 hr_odd h_c).1
+      rw [h_eq]; exact h_pruned.1
+    · have h57_eq : B = 57 := by omega
+      subst h57_eq
+      rw [Nat.mod_eq_of_lt hr_lt] at h_mod
+      exfalso
+      apply h_not57
+      unfold inMod57EightClasses at h_ver ⊢
+      rw [h_mod]
+      exact h_ver
+    · omega
+  | succ fuel ih =>
+    intro B r hB hsum hr_lt hr_odd h_ver y h_mod h_not57
+    simp only [verifyMod57Ext31Tree, Bool.and_eq_true, decide_eq_true_eq] at h_ver
+    split_ifs at h_ver with h_pruned h_ge57
+    · have h_dvd : 2 ^ (1 + cumNu2 r 19) ∣ 2 ^ B := pow_dvd_pow 2 h_pruned.2
+      have h_c : y % 2 ^ (1 + cumNu2 r 19) = r % 2 ^ (1 + cumNu2 r 19) :=
+        Nat.ModEq.of_dvd h_dvd (by rw [h_mod, Nat.mod_eq_of_lt hr_lt])
+      have h_eq := (theorem_115a_cumNu2_congr_two_pow y r 19 hr_odd h_c).1
+      rw [h_eq]; exact h_pruned.1
+    · omega
+    · rcases mod_two_pow_succ_cases y B r hr_lt h_mod with h_left | h_right
+      · have hr_lt1 : r < 2 ^ (B + 1) := by
+          have : 2 ^ B ≤ 2 ^ (B + 1) := Nat.pow_le_pow_right (by decide) (by omega)
+          omega
+        rw [Nat.mod_eq_of_lt hr_lt1] at h_left
+        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd h_ver.1 y h_left h_not57
+      · have hr_lt2 : r + 2 ^ B < 2 ^ (B + 1) := by rw [pow_succ']; omega
+        rw [Nat.mod_eq_of_lt hr_lt2] at h_right
+        have hr2_odd : Odd (r + 2 ^ B) := by
+          obtain ⟨q, rfl⟩ := hr_odd
+          have h2_even : Even (2 ^ B) := even_two_pow.mpr (by omega)
+          obtain ⟨p, hp⟩ := h2_even
+          exact ⟨q + p, by omega⟩
+        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 y h_right h_not57
+
+/-- 122b. Kernel-Verified Exterior 31-Halving Certificate & Complete Stay-Outside Closure:
+    Evaluates verifyMod57Ext31Tree 56 1 1 = true via purist kernel decide and wires
+    Theorem 122a into Theorem 121b, proving Lemma A, Lemma B, and global 1 -> infinity
+    Collatz convergence solely from h_zero_cliff_stay_outside! -/
+set_option maxHeartbeats 1600000 in
+theorem theorem_122b_ext31_tree_certificate :
+    verifyMod57Ext31Tree 56 1 1 = true := by
+  decide
+
+theorem theorem_122c_beale_complete_collatz_from_stay_outside_only
+    (h_zero_cliff_stay_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+        (∀ j < 7, ∀ i < k,
+          ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+            (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
+    (theorem_122a_mod57_ext31_tree_soundness theorem_122b_ext31_tree_certificate)
+    h_zero_cliff_stay_outside
