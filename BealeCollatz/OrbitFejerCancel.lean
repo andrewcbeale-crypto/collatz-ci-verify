@@ -2104,3 +2104,34 @@ theorem theorem_106_lemma_a_implies_lemma_b_cycle_exclusion
   have h_not_lt : ¬ BealeCollatz.TrustedCore.collatzIter t m_min < m_min :=
     Nat.find_min' hex h_in_orbit
   exact h_not_lt ht_lt
+
+/-- 107. Zero-Cliff Burn-Off Realization Bridge (Closing h_burnoff_realization in Theorem 104):
+    Once relative wiggle room collapses at the finite 0-cliff (n₀ / M_m = 0,
+    n₀ = r_m via Theorem 101a), a classical trajectory block executing k boost
+    blocks (P_in >= 29 * k) followed by a 7-block outside exit (P_out >= 7 * (31 * k))
+    with bounded odd-step carry C = 3 * C_prev + 2^P satisfies all hypotheses of
+    h_burnoff_realization in Theorem 104, yielding 1 <= collatzIter t n₀ < n₀
+    and closing Lemma A (and Lemma B via Theorem 106). -/
+theorem theorem_107_zero_cliff_burnoff_realization
+    (n₀ m M_m r_m t k P_in P_out C_prev : ℕ)
+    (hn : 3 ≤ n₀) (hk : 1 ≤ k)
+    (h_mod_growth : 2 ^ (57 + 125 * m) ≤ M_m)
+    (h_cycles_bound : n₀ ≤ m)
+    (h_cong : n₀ % M_m = r_m)
+    (h_in : 29 * k ≤ P_in)
+    (h_out : 7 * (31 * k) ≤ P_out)
+    (hC_prev : C_prev < 3 ^ (149 * k - 1))
+    (hP_prev : 2 ^ (P_in + P_out) + 2 * C_prev ≤ 3 ^ (149 * k - 1))
+    (h_trace : BealeCollatz.TrustedCore.collatzIter t n₀ =
+      (3 ^ (149 * k) * n₀ + (3 * C_prev + 2 ^ (P_in + P_out))) / 2 ^ (P_in + P_out))
+    (h_pos : 1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀) :
+    (n₀ < M_m ∧ n₀ / M_m = 0 ∧ n₀ = r_m) ∧
+    (1 ≤ BealeCollatz.TrustedCore.collatzIter t n₀ ∧
+      BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) := by
+  refine ⟨theorem_101a_relative_wiggle_room_collapse n₀ m M_m r_m
+      h_mod_growth h_cycles_bound h_cong, ?_⟩
+  have hP : 237 * k ≤ P_in + P_out :=
+    theorem_105a_seven_block_halving_surplus k P_in P_out hk h_in h_out
+  exact theorem_103b_non_descent_carry_and_burnoff n₀ t k (P_in + P_out)
+    (3 * C_prev + 2 ^ (P_in + P_out)) hn hk hP
+    ⟨C_prev, rfl, hC_prev, hP_prev⟩ h_trace h_pos
