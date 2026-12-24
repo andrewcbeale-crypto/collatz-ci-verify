@@ -1472,4 +1472,18 @@ theorem theorem_83_explicit_crt_step_bound (B0 M n : ℕ)
 
 #print axioms theorem_83_explicit_crt_step_bound
 
+
+/-- 84. Exact Integer Cushion Burn-Off Ratio: 7 Outside Blocks Wipe Out 1 Inside Block (3^149 < 2^237) -/
+theorem theorem_84_exact_cushion_burnoff_ratio (k : ℕ) (hk : 1 ≤ k) :
+    (3 ^ 16) ^ k * (3 ^ 19) ^ (7 * k) < (2 ^ 20) ^ k * (2 ^ 31) ^ (7 * k) := by
+  have hbase : 3 ^ 149 < 2 ^ 237 := by norm_num
+  have hpow : (3 ^ 149) ^ k < (2 ^ 237) ^ k :=
+    Nat.pow_lt_pow_left hbase (by omega)
+  have hlhs : (3 ^ 16) ^ k * (3 ^ 19) ^ (7 * k) = (3 ^ 149) ^ k := by ring
+  have hrhs : (2 ^ 20) ^ k * (2 ^ 31) ^ (7 * k) = (2 ^ 237) ^ k := by ring
+  rw [hlhs, hrhs]
+  exact hpow
+
+#print axioms theorem_84_exact_cushion_burnoff_ratio
+
 end BealeCollatz.Theorems54to74
