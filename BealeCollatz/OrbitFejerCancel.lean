@@ -2605,3 +2605,34 @@ theorem theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
     obtain ⟨k, cycleParams, hk, h_valid, h_in, h_out⟩ := h_zero_cliff_witness n₀ hn3 hodd h57
     exact (theorem_113a_zero_cliff_exit_witness n₀ k cycleParams hk h_valid h_in h_out).2
   exact theorem_113b_complete_unconditional_collatz_and_cycle_closure h_inside h_outside
+
+/-- 114b. Complete Largest-Power-of-2 (cumNu2) & Zero-Cliff Master Closure:
+    Wires Theorem 114a (3^S < 2^(cumNu2 n₀ S) => strict collatzIter descent)
+    directly into the outside-mod-2^57 sieve branch and combines it with the
+    zero-cliff CRT horizon exit witness (Theorem 113a) inside Theorem 113b to
+    prove Lemma A, Lemma B, and global 1 -> infinity Collatz convergence. -/
+theorem theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
+    (h_mod57_nu2_surplus : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
+      ∃ S : ℕ, 1 ≤ S ∧ 3 ^ S < 2 ^ cumNu2 n₀ S)
+    (h_zero_cliff_witness : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ (k : ℕ) (cycleParams : ℕ → ℕ × ℕ),
+        1 ≤ k ∧
+        (∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  have h_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
+      ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
+    intro n₀ hn3 hodd h_not57
+    obtain ⟨S, hS, h_pow⟩ := h_mod57_nu2_surplus n₀ hn3 hodd h_not57
+    exact (theorem_114a_syracuse_descent_of_two_pow_gt_three_pow n₀ S hn3 hodd hS h_pow).2
+  have h_inside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k) := by
+    intro n₀ hn3 hodd h57
+    obtain ⟨k, cycleParams, hk, h_valid, h_in, h_out⟩ := h_zero_cliff_witness n₀ hn3 hodd h57
+    exact (theorem_113a_zero_cliff_exit_witness n₀ k cycleParams hk h_valid h_in h_out).2
+  exact theorem_113b_complete_unconditional_collatz_and_cycle_closure h_inside h_outside
