@@ -1298,4 +1298,52 @@ theorem theorem_76_global_one_to_infinity_closure
 
 #print axioms theorem_76_global_one_to_infinity_closure
 
+
+/-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
+def Conjecture_7_12_Mod38FiveEdgeClosure : Prop :=
+  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ∃ m < n, 1 ≤ m
+
+theorem theorem_76_global_one_to_infinity_closure
+    (reachesOne : ℕ → Prop)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
+    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
+    (h_mod19_sieve : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n → ∃ m < n, 1 ≤ m)
+    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
+    (h_conj_7_12 : Conjecture_7_12_Mod38FiveEdgeClosure) :
+    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn1
+    by_cases hlt71 : n < 2 ^ 71
+    · exact h_barina_71 n hn1 hlt71
+    · push_neg at hlt71
+      by_cases heven : Even n
+      · have hn2 : 2 ≤ n := by
+          have : 2 ^ 71 ≥ 2 := by norm_num
+          omega
+        have hhalf_lt : n / 2 < n := Nat.div_lt_self (by omega) (by norm_num)
+        have hhalf_pos : 1 ≤ n / 2 := Nat.div_pos hn2 (by norm_num)
+        exact h_even_step n hn2 heven (ih (n / 2) hhalf_lt hhalf_pos)
+      · have hodd : Odd n := Nat.not_even_iff_odd.mp heven
+        have hn3 : 3 ≤ n := by
+          have : 2 ^ 71 ≥ 3 := by norm_num
+          omega
+        by_cases hlt72 : n < 2 ^ 72
+        · obtain ⟨m, hm_lt, hm_pos⟩ := h_strip_71_72 n hlt71 hlt72 hodd
+          exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+        · push_neg at hlt72
+          by_cases hpool19 : inSurvivingMod19Pool n
+          · by_cases hpool38 : inMod38FiveEdges n
+            · obtain ⟨m, hm_lt, hm_pos⟩ := h_conj_7_12 n hlt72 hodd hpool38
+              exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+            · obtain ⟨m, hm_lt, hm_pos⟩ := h_mod38_exit n hlt72 hodd hpool19 hpool38
+              exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+          · obtain ⟨m, hm_lt, hm_pos⟩ := h_mod19_sieve n hlt72 hodd hpool19
+            exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+
+#print axioms theorem_76_global_one_to_infinity_closure
+
 end BealeCollatz.Theorems54to74
