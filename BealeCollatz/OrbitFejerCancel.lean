@@ -2012,7 +2012,8 @@ theorem theorem_104_beale_paper2_master_closure
       h_one h_even_step h_odd_descent h_outside_mod57_all
       theorem_101c_discharge_conjecture_7_16
 
-#print axioms theorem_104_beale_paper2_master_closure
+#print axioms theorem_118_beale_exact_152k_master_closure
+#print axioms theorem_115c_mod57_tree_certificate
 
 /-- 105a. 7-Block Outside Exit Halving Surplus (246k >= 237k):
     Combining minimum inside boost halvings (29 * k) with 7 outside blocks
