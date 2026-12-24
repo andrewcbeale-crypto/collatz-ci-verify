@@ -126,3 +126,5 @@ By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 conv
 - **Theorem 114b (Complete cumNu2 Sieve & Zero-Cliff Master Closure):** Wired Theorem 114a directly into the outside-mod-2^57 largest-power-of-2 surplus branch and combined it with the zero-cliff CRT horizon witness (Theorem 113a) inside Theorem 113b to unify Lemma A, Lemma B, and global 1 -> infinity Collatz convergence.
 
 - **Theorem 114b (Complete cumNu2 Sieve & Zero-Cliff Master Closure):** Wired Theorem 114a directly into the outside-mod-2^57 largest-power-of-2 surplus branch and combined it with the zero-cliff CRT horizon witness (Theorem 113a) inside Theorem 113b to unify Lemma A, Lemma B, and global 1 -> infinity Collatz convergence.
+
+- **Theorem 115a (2-Adic Modular Invariance of cumNu2):** Proved unconditionally (0 sorrys) that n_0 = r (mod 2^(1 + cumNu2 r S)) implies cumNu2 n_0 S = cumNu2 r S identically for all n_0 >= 3, lifting finite mod 2^57 residue checks directly to all integers.
