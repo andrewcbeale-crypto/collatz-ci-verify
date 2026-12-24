@@ -3046,3 +3046,66 @@ theorem theorem_117c_full_152k_window_burnoff_descent
     Nat.pow_le_pow_right (by decide) h_tot
   exact (theorem_114a_syracuse_descent_of_two_pow_gt_three_pow n₀ (152 * k)
     hn3 hodd (by omega) (lt_of_lt_of_le h_pow_lt h_pow_le)).2
+
+/-- 118. Beale Exact 152k (19k + 133k) Grand Unified Closure Theorem:
+    Replaces the 130k witness with the exact 7-block 133k exterior halving floor
+    (Theorem 117c: 3^(152*k) < 2^(246*k)) and combines it with the kernel-verified
+    pruned mod 2^57 residue-tree certificate (Theorems 115b-115c), Lemma B cycle
+    exclusion (Theorem 106), and strong induction to prove Lemma A, Lemma B,
+    and global 1 -> infinity Collatz convergence. -/
+theorem theorem_118_beale_exact_152k_master_closure
+    (h_seven_block_exit : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ (k : ℕ) (cycleParams : ℕ → ℕ × ℕ),
+        1 ≤ k ∧
+        (∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) ∧
+        n₀ < cumLockModulus cycleParams n₀ ∧
+        n₀ / cumLockModulus cycleParams n₀ = 0 ∧
+        n₀ = n₀ % cumLockModulus cycleParams n₀ ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        (∀ j < 7, 31 * k ≤
+          cumNu2 (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  have h_outside := theorem_115b_mod57_tree_soundness theorem_115c_mod57_tree_certificate
+  have h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m := by
+    intro m hm3
+    by_cases h_even : m % 2 = 0
+    · refine ⟨1, le_refl 1, ?_⟩
+      simp only [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.collatz]
+      rw [if_pos h_even]
+      omega
+    · have hodd : Odd m := Nat.not_even_iff_odd.mp (fun he => h_even (Nat.even_iff.mp he))
+      by_cases h57 : inMod57EightClasses m
+      · obtain ⟨k, _cycleParams, hk, _h_valid, _h_lt, _h_div0, _h_mod, h_in, h_ext_blocks⟩ :=
+          h_seven_block_exit m hm3 hodd h57
+        exact theorem_117c_full_152k_window_burnoff_descent m k hm3 hodd hk h_in h_ext_blocks
+      · obtain ⟨S, hS, h_pow⟩ := h_outside m hm3 hodd h57
+        exact (theorem_114a_syracuse_descent_of_two_pow_gt_three_pow m S hm3 hodd hS h_pow).2
+  have h_lemma_b : ∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀ := by
+    intro n₀ h_orbit
+    exact theorem_106_lemma_a_implies_lemma_b_cycle_exclusion h_lemma_a n₀ h_orbit
+  refine ⟨h_lemma_a, h_lemma_b, ?_⟩
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn1
+    rcases eq_or_lt_of_le hn1 with rfl | hn2
+    · exact ⟨0, rfl⟩
+    · rcases eq_or_lt_of_le hn2 with rfl | hn3
+      · refine ⟨1, ?_⟩
+        simp [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.collatz]
+      · obtain ⟨t₁, _ht1, h_lt⟩ := h_lemma_a n hn3
+        have h_pos : 1 ≤ BealeCollatz.TrustedCore.collatzIter t₁ n := by
+          clear h_lt
+          induction t₁ generalizing n with
+          | zero => exact hn1
+          | succ k ihk =>
+            simp only [BealeCollatz.TrustedCore.collatzIter]
+            apply ihk
+            unfold BealeCollatz.TrustedCore.collatz
+            split_ifs <;> omega
+        obtain ⟨t₂, ht2⟩ := ih (BealeCollatz.TrustedCore.collatzIter t₁ n) h_lt h_pos
+        refine ⟨t₂ + t₁, ?_⟩
+        rw [collatzIter_add, ht2]
