@@ -1,4 +1,4 @@
-﻿import BealeCollatz.TrustedCore
+import BealeCollatz.TrustedCore
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Nat.GCD.Basic
