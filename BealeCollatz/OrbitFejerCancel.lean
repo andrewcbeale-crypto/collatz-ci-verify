@@ -2313,3 +2313,45 @@ theorem theorem_109b_syracuse_burnoff_descent
   refine ⟨h_lt, ?_⟩
   rw [theorem_109a_syracuse_to_collatz_iter n₀ (149 * k) hodd]
   exact h_lt
+
+/-- Cumulative 6-adic CRT lock modulus across m short-fall cycles (k_i, L_i). -/
+def cumLockModulus (cycleParams : ℕ → ℕ × ℕ) : ℕ → ℕ
+  | 0 => 2 ^ 57
+  | m + 1 =>
+    let (k, L) := cycleParams m
+    (2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L)) * cumLockModulus cycleParams m
+
+/-- 110a. Unconditional Inductive Wiggle-Room Lock Growth & Collapse:
+    For any n₀ and any sequence of m < 7k short-fall cycles (1 <= k_i, 1 <= L_i),
+    the explicit cumulative 6-adic lock modulus M_m := cumLockModulus cycleParams m
+    satisfies 2^(57 + 125 * m) <= M_m, and at m = n₀ forces n₀ < M_{n₀},
+    n₀ / M_{n₀} = 0, and n₀ = n₀ % M_{n₀} with zero external modulus hypotheses. -/
+theorem theorem_110a_inductive_wiggle_room_pullback
+    (n₀ : ℕ) (cycleParams : ℕ → ℕ × ℕ)
+    (h_valid : ∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) :
+    (∀ m : ℕ, 2 ^ (57 + 125 * m) ≤ cumLockModulus cycleParams m) ∧
+    (n₀ < cumLockModulus cycleParams n₀ ∧
+     n₀ / cumLockModulus cycleParams n₀ = 0 ∧
+     n₀ = n₀ % cumLockModulus cycleParams n₀) := by
+  have h_growth : ∀ m : ℕ, 2 ^ (57 + 125 * m) ≤ cumLockModulus cycleParams m := by
+    intro m
+    induction m with
+    | zero => simp [cumLockModulus]
+    | succ m ih =>
+      obtain ⟨hk, hL⟩ := h_valid m
+      have h_step := theorem_101b_cycle_modulus_step_multiplier
+        (cumLockModulus cycleParams m) (cycleParams m).1 (cycleParams m).2 hk hL
+      have h_mul : 2 ^ 125 * 2 ^ (57 + 125 * m) ≤
+          2 ^ 125 * cumLockModulus cycleParams m :=
+        Nat.mul_le_mul_left (2 ^ 125) ih
+      have h_exp : 2 ^ (57 + 125 * (m + 1)) = 2 ^ 125 * 2 ^ (57 + 125 * m) := by
+        rw [← pow_add]
+        congr 1
+        omega
+      simp only [cumLockModulus]
+      rw [h_exp]
+      exact le_trans h_mul h_step
+  refine ⟨h_growth, ?_⟩
+  exact theorem_101a_relative_wiggle_room_collapse n₀ n₀
+    (cumLockModulus cycleParams n₀) (n₀ % cumLockModulus cycleParams n₀)
+    (h_growth n₀) (le_refl n₀) rfl
