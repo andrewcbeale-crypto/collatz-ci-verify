@@ -2013,3 +2013,31 @@ theorem theorem_104_beale_paper2_master_closure
       theorem_101c_discharge_conjecture_7_16
 
 #print axioms theorem_104_beale_paper2_master_closure
+
+/-- 105a. 7-Block Outside Exit Halving Surplus (246k >= 237k):
+    Combining minimum inside boost halvings (29 * k) with 7 outside blocks
+    each contributing >= 31 halvings (Theorem 79) yields 246 * k >= 237 * k
+    halvings, beating the Theorem 85 burn-off threshold with a +9k cushion. -/
+theorem theorem_105a_seven_block_halving_surplus
+    (k P_in P_out : ℕ) (hk : 1 ≤ k)
+    (h_in : 29 * k ≤ P_in) (h_out : 7 * (31 * k) ≤ P_out) :
+    237 * k ≤ P_in + P_out := by
+  omega
+
+/-- 105b. Non-Descending Climb Halving Ceiling (2^P <= 3^S):
+    Along any classical trajectory prefix where n₀ <= collatzIter t n₀
+    with 2 <= n₀ and C < 3^S, the affine trace 2^P * collatzIter t n₀ = 3^S * n₀ + C
+    forces 2^P <= 3^S automatically. -/
+theorem theorem_105b_non_descending_halving_ceiling
+    (n₀ x S P C : ℕ)
+    (hn : 2 ≤ n₀) (hx : n₀ ≤ x) (hC : C < 3 ^ S)
+    (h_trace : 2 ^ P * x = 3 ^ S * n₀ + C) :
+    2 ^ P ≤ 3 ^ S := by
+  have h1 : 2 ^ P * n₀ ≤ 2 ^ P * x := Nat.mul_le_mul_left (2 ^ P) hx
+  have h2 : 3 ^ S * n₀ + C < 3 ^ S * n₀ + 3 ^ S := Nat.add_lt_add_left hC (3 ^ S * n₀)
+  have h3 : 2 ^ P * n₀ < 3 ^ S * n₀ + 3 ^ S := by omega
+  by_contra h_not
+  push_neg at h_not
+  have h4 : (3 ^ S + 1) * n₀ ≤ 2 ^ P * n₀ := Nat.mul_le_mul_right n₀ h_not
+  have h5 : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
+  omega
