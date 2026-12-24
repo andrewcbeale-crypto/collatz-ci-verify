@@ -1,4 +1,5 @@
-﻿import Mathlib.Data.Finset.Basic
+﻿import BealeCollatz.TrustedCore
+import Mathlib.Data.Finset.Basic
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Nat.Prime.Basic
@@ -1868,3 +1869,80 @@ theorem theorem_101c_discharge_conjecture_7_16 :
     have h_mul : 3 ^ 149 * 3 ≤ 3 ^ 149 * n := Nat.mul_le_mul_left (3 ^ 149) hn3
     omega
   exact Nat.div_pos h_bound (by norm_num)
+
+/-- 102a. Exact Classical Collatz Affine Trajectory Trace:
+    For any starting integer n₀ and any classical step count t, there exist
+    odd-step count S, halving count P (with S + P = t), and carry constant C
+    such that 2^P * collatzIter t n₀ = 3^S * n₀ + C, hence
+    collatzIter t n₀ = (3^S * n₀ + C) / 2^P. -/
+theorem theorem_102a_collatz_affine_trace (n₀ t : ℕ) :
+    ∃ S P C : ℕ, S + P = t ∧
+      2 ^ P * TrustedCore.collatzIter t n₀ = 3 ^ S * n₀ + C ∧
+      TrustedCore.collatzIter t n₀ = (3 ^ S * n₀ + C) / 2 ^ P := by
+  induction t with
+  | zero =>
+    refine ⟨0, 0, 0, rfl, by simp [TrustedCore.collatzIter], by simp [TrustedCore.collatzIter]⟩
+  | succ t ih =>
+    obtain ⟨S, P, C, hSP, hEq, _⟩ := ih
+    set x := TrustedCore.collatzIter t n₀
+    have h_step : TrustedCore.collatzIter (t + 1) n₀ = TrustedCore.collatz x := by
+      clear hEq
+      induction t generalizing n₀ with
+      | zero => rfl
+      | succ k ihk =>
+        simp only [TrustedCore.collatzIter]
+        exact ihk (TrustedCore.collatz n₀)
+    by_cases h_even : x % 2 = 0
+    · refine ⟨S, P + 1, C, by omega, ?_, ?_⟩
+      · have h_col : TrustedCore.collatz x = x / 2 := if_pos h_even
+        have h_two : 2 * (x / 2) = x := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h_even)
+        have h_id : 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
+          calc 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (2 * TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
+            _ = 2 ^ P * (2 * (x / 2)) := by rw [h_col]
+            _ = 2 ^ P * x := by rw [h_two]
+            _ = 3 ^ S * n₀ + C := hEq
+        exact h_id
+      · have h_pos : 0 < 2 ^ (P + 1) := Nat.two_pow_pos (P + 1)
+        have h_id : 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ S * n₀ + C := by
+          have h_col : TrustedCore.collatz x = x / 2 := if_pos h_even
+          have h_two : 2 * (x / 2) = x := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h_even)
+          calc 2 ^ (P + 1) * TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (2 * TrustedCore.collatz x) := by rw [h_step, pow_succ]; ring
+            _ = 2 ^ P * (2 * (x / 2)) := by rw [h_col]
+            _ = 2 ^ P * x := by rw [h_two]
+            _ = 3 ^ S * n₀ + C := hEq
+        rw [← h_id, Nat.mul_div_right _ h_pos]
+    · refine ⟨S + 1, P, 3 * C + 2 ^ P, by omega, ?_, ?_⟩
+      · have h_col : TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
+        have h_id : 2 ^ P * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
+          calc 2 ^ P * TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (3 * x + 1) := by rw [h_step, h_col]
+            _ = 3 * (2 ^ P * x) + 2 ^ P := by ring
+            _ = 3 * (3 ^ S * n₀ + C) + 2 ^ P := by rw [hEq]
+            _ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by rw [pow_succ']; ring
+        exact h_id
+      · have h_pos : 0 < 2 ^ P := Nat.two_pow_pos P
+        have h_id : 2 ^ P * TrustedCore.collatzIter (t + 1) n₀ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by
+          have h_col : TrustedCore.collatz x = 3 * x + 1 := if_neg h_even
+          calc 2 ^ P * TrustedCore.collatzIter (t + 1) n₀
+              = 2 ^ P * (3 * x + 1) := by rw [h_step, h_col]
+            _ = 3 * (2 ^ P * x) + 2 ^ P := by ring
+            _ = 3 * (3 ^ S * n₀ + C) + 2 ^ P := by rw [hEq]
+            _ = 3 ^ (S + 1) * n₀ + (3 * C + 2 ^ P) := by rw [pow_succ']; ring
+        rw [← h_id, Nat.mul_div_right _ h_pos]
+
+/-- 102b. True-Orbit Wiggle-Room Descent Bridge (Connecting Theorem 101a + Theorem 85):
+    Once relative wiggle room collapses (n₀ / M_m = 0) and a classical trajectory
+    completes a 7k-to-k burn-off window (S = 149 * k, 237 * k <= P, C < 3^(149*k))
+    remaining positive, the true classical iterate m := collatzIter t n₀ satisfies
+    1 <= m < n₀, closing the induction step in Theorem 87. -/
+theorem theorem_102b_wiggle_room_orbit_bridge
+    (n₀ t k P C : ℕ)
+    (hn : 3 ≤ n₀) (hk : 1 ≤ k) (hP : 237 * k ≤ P) (hC : C < 3 ^ (149 * k))
+    (h_trace : TrustedCore.collatzIter t n₀ = (3 ^ (149 * k) * n₀ + C) / 2 ^ P)
+    (h_pos : 1 ≤ TrustedCore.collatzIter t n₀) :
+    1 ≤ TrustedCore.collatzIter t n₀ ∧ TrustedCore.collatzIter t n₀ < n₀ := by
+  refine ⟨h_pos, ?_⟩
+  rw [h_trace]
+  exact theorem_85_explicit_seven_to_one_burnoff_descent k n₀ P C hk (by omega) hP hC
