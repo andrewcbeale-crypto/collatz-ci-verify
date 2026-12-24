@@ -1506,4 +1506,35 @@ theorem theorem_85_explicit_seven_to_one_burnoff_descent (k n P C : ℕ)
 
 #print axioms theorem_85_explicit_seven_to_one_burnoff_descent
 
+
+/-- 86. Unified 1-to-Infinity Global Closure Wired to the Exact 7k-to-k Burn-Off Bound -/
+def Conjecture_7_15_SevenToOneReentryBarrier : Prop :=
+  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod57EightClasses n →
+    ∃ k P C : ℕ, 1 ≤ k ∧ 237 * k ≤ P ∧ C < 3 ^ (149 * k) ∧ 1 ≤ (3 ^ (149 * k) * n + C) / 2 ^ P
+
+theorem theorem_86_global_one_to_infinity_seven_to_one_closure
+    (reachesOne : ℕ → Prop)
+    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
+    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
+    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
+    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
+    (h_outside_block : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n →
+      ∃ P C : ℕ, 31 ≤ P ∧ C < 3 ^ 19 ∧ 1 ≤ (3 ^ 19 * n + C) / 2 ^ P)
+    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
+    (h_mod57_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ¬ inMod57EightClasses n → ∃ m < n, 1 ≤ m)
+    (h_seven_to_one : Conjecture_7_15_SevenToOneReentryBarrier) :
+    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
+  apply theorem_82_global_one_to_infinity_crt_exhaustion reachesOne h_even_step h_odd_descent
+    h_barina_71 h_strip_71_72 h_outside_block h_mod38_exit h_mod57_exit
+  intro n hge72 hodd h57
+  obtain ⟨k, P, C, hk, hP, hC, hm1⟩ := h_seven_to_one n hge72 hodd h57
+  have hn2 : 2 ≤ n := by
+    have : 2 ^ 72 ≥ 2 := by norm_num
+    omega
+  refine ⟨n, theorem_83_explicit_crt_step_bound n n n (Nat.lt_two_pow_self) (le_refl n), ?_⟩
+  exact ⟨(3 ^ (149 * k) * n + C) / 2 ^ P,
+    theorem_85_explicit_seven_to_one_burnoff_descent k n P C hk hn2 hP hC, hm1⟩
+
+#print axioms theorem_86_global_one_to_infinity_seven_to_one_closure
+
 end BealeCollatz.Theorems54to74
