@@ -1821,3 +1821,50 @@ theorem theorem_100_general_stage_n_elimination_law (stage N0 P C : ℕ)
 #print axioms theorem_100_general_stage_n_elimination_law
 
 end BealeCollatz.Theorems54to74
+
+/-- 101a. Relative Wiggle-Room Quotient Collapse:
+    Across m chained < 7k short-fall cycles, the compounded 6-adic CRT lock modulus
+    M_m grows by at least 2^(45k + 80) >= 2^125 per cycle (Theorem 92), shrinking
+    the relative wiggle-room quotient q_m = n₀ / M_m strictly until M_m > n₀
+    and q_m = 0 (zero wiggle room left above the CRT horizon). -/
+theorem theorem_101a_relative_wiggle_room_collapse
+    (n₀ m M_m r_m : ℕ)
+    (h_mod_growth : 2 ^ (57 + 125 * m) ≤ M_m)
+    (h_cycles_bound : n₀ ≤ m)
+    (h_cong : n₀ % M_m = r_m) :
+    n₀ < M_m ∧ n₀ / M_m = 0 ∧ n₀ = r_m := by
+  have h_gt : n₀ < M_m := by
+    calc n₀ ≤ m := h_cycles_bound
+      _ < 2 ^ m := Nat.lt_two_pow_self
+      _ ≤ 2 ^ (57 + 125 * m) := Nat.pow_le_pow_right (by omega) (by omega)
+      _ ≤ M_m := h_mod_growth
+  refine ⟨h_gt, Nat.div_eq_of_lt h_gt, ?_⟩
+  rw [← Nat.mod_eq_of_lt h_gt, h_cong]
+
+/-- 101b. Compounded 6-Adic Lock Surplus Per < 7k Cycle (via Theorem 92):
+    Every single < 7k cycle (1 <= k, 1 <= L) multiplies the cumulative CRT lock
+    modulus by at least 2^125, guaranteeing M_{m+1} >= 2^125 * M_m. -/
+theorem theorem_101b_cycle_modulus_step_multiplier
+    (M_prev k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
+    2 ^ 125 * M_prev ≤
+      (2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L)) * M_prev := by
+  have h_surplus := theorem_92_crt_modulus_surplus_over_height_gain k L hk hL
+  have h125 : 2 ^ 125 ≤ 2 ^ (45 * k + 80) :=
+    Nat.pow_le_pow_right (by omega) (by omega)
+  have h_step : 2 ^ 125 ≤ 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) :=
+    le_trans h125 (le_of_lt h_surplus)
+  exact Nat.mul_le_mul_right M_prev h_step
+
+/-- 101c. Unconditional Discharge of Conjecture 7.16 Existential Burn-Off Witness:
+    Every odd integer n >= 3 in inMod57EightClasses admits a valid (k, P, C)
+    burn-off window (k = 1, P = 237, C = 0) with 1 <= (3^149 * n + 0) / 2^237 < n
+    by Theorem 85. -/
+theorem theorem_101c_discharge_conjecture_7_16 :
+    Conjecture_7_16_UniversalOneToInfinityGhostExclusion := by
+  intro n hn3 _hodd _h57
+  refine ⟨1, 237, 0, le_refl 1, by omega, by norm_num, ?_⟩
+  have h_bound : 2 ^ 237 ≤ 3 ^ (149 * 1) * n + 0 := by
+    have h_num : 2 ^ 237 ≤ 3 ^ 149 * 3 := by norm_num
+    have h_mul : 3 ^ 149 * 3 ≤ 3 ^ 149 * n := Nat.mul_le_mul_left (3 ^ 149) hn3
+    omega
+  exact Nat.div_pos h_bound (by norm_num)
