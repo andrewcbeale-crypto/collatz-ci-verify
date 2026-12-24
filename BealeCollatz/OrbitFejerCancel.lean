@@ -2775,3 +2775,131 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
       exact h_syr_step
+
+/-- Computable search for S in [1, maxS] with 3^S < 2^(cumNu2 r S) and 1 + cumNu2 r S <= B. -/
+def hasCertifiedNu2Surplus (B r : ℕ) : ℕ → Bool
+  | 0 => false
+  | maxS + 1 =>
+    let S := maxS + 1
+    let P := cumNu2 r S
+    if (3 ^ S < 2 ^ P) && (1 + P ≤ B) then true
+    else hasCertifiedNu2Surplus B r maxS
+
+/-- Soundness of hasCertifiedNu2Surplus: extracts the concrete witness S >= 1. -/
+theorem hasCertifiedNu2Surplus_sound (B r maxS : ℕ)
+    (h : hasCertifiedNu2Surplus B r maxS = true) :
+    ∃ S : ℕ, 1 ≤ S ∧ 3 ^ S < 2 ^ cumNu2 r S ∧ 1 + cumNu2 r S ≤ B := by
+  induction maxS with
+  | zero => simp [hasCertifiedNu2Surplus] at h
+  | succ maxS ih =>
+    simp only [hasCertifiedNu2Surplus, Bool.and_eq_true, decide_eq_true_eq] at h
+    split_ifs at h with hcond
+    · exact ⟨maxS + 1, by omega, hcond.1, hcond.2⟩
+    · exact ih h
+
+/-- Pruned 2-adic residue-tree verifier from bit width B up to 57:
+    Prunes any branch (B, r) where hasCertifiedNu2Surplus B r 57 = true,
+    and requires every unpruned leaf at B = 57 to satisfy inMod57EightClasses r. -/
+def verifyMod57SieveTree : ℕ → ℕ → Bool
+  | fuel, B => fun r =>
+    if hasCertifiedNu2Surplus B r 57 then true
+    else if 57 ≤ B then decide (inMod57EightClasses r)
+    else match fuel with
+      | 0 => false
+      | fuel' + 1 =>
+        verifyMod57SieveTree fuel' (B + 1) r &&
+        verifyMod57SieveTree fuel' (B + 1) (r + 2 ^ B)
+
+/-- Helper: Splitting a congruence mod 2^(B+1) into the two child branches r and r + 2^B mod 2^(B+1). -/
+theorem mod_two_pow_succ_cases (n₀ B r : ℕ) (hr : r < 2 ^ B)
+    (h_mod : n₀ % 2 ^ B = r) :
+    (n₀ % 2 ^ (B + 1) = r % 2 ^ (B + 1)) ∨
+    (n₀ % 2 ^ (B + 1) = (r + 2 ^ B) % 2 ^ (B + 1)) := by
+  have h_div : n₀ = 2 ^ B * (n₀ / 2 ^ B) + r := by
+    have h0 := Nat.div_add_mod n₀ (2 ^ B)
+    omega
+  have h_r_lt1 : r < 2 ^ (B + 1) := by
+    have : 2 ^ B ≤ 2 ^ (B + 1) := Nat.pow_le_pow_right (by decide) (by omega)
+    omega
+  have h_r_lt2 : r + 2 ^ B < 2 ^ (B + 1) := by
+    rw [pow_succ']; omega
+  rw [Nat.mod_eq_of_lt h_r_lt1, Nat.mod_eq_of_lt h_r_lt2]
+  rcases Nat.even_or_odd (n₀ / 2 ^ B) with ⟨q, hq⟩ | ⟨q, hq⟩
+  · left
+    have h_eq : n₀ = 2 ^ (B + 1) * q + r := by
+      rw [h_div, hq, pow_succ']; ring
+    rw [h_eq, Nat.mul_add_mod, Nat.mod_eq_of_lt h_r_lt1]
+  · right
+    have h_eq : n₀ = 2 ^ (B + 1) * q + (r + 2 ^ B) := by
+      rw [h_div, hq, pow_succ']; ring
+    rw [h_eq, Nat.mul_add_mod, Nat.mod_eq_of_lt h_r_lt2]
+
+/-- 115b. Soundness of Pruned 2-Adic Residue-Tree Verifier (Discharging h_mod57_nu2_surplus):
+    If verifyMod57SieveTree 56 1 1 = true (verified via kernel decide), then EVERY
+    odd integer n₀ >= 3 outside inMod57EightClasses admits S >= 1 with
+    3^S < 2^(cumNu2 n₀ S), discharging h_mod57_nu2_surplus in Theorem 114b! -/
+theorem theorem_115b_mod57_tree_soundness
+    (h_cert : verifyMod57SieveTree 56 1 1 = true) :
+    ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
+      ∃ S : ℕ, 1 ≤ S ∧ 3 ^ S < 2 ^ cumNu2 n₀ S := by
+  suffices h_tree : ∀ (fuel B r : ℕ),
+      1 ≤ B → B + fuel = 57 → r < 2 ^ B → Odd r →
+      verifyMod57SieveTree fuel B r = true →
+      ∀ n₀ : ℕ, n₀ % 2 ^ B = r → ¬ inMod57EightClasses n₀ →
+        ∃ S : ℕ, 1 ≤ S ∧ 3 ^ S < 2 ^ cumNu2 n₀ S by
+    intro n₀ hn3 hodd h_not57
+    have h_mod1 : n₀ % 2 ^ 1 = 1 := by
+      obtain ⟨k, rfl⟩ := hodd
+      omega
+    exact h_tree 56 1 1 (le_refl 1) rfl (by decide) ⟨0, rfl⟩ h_cert n₀ h_mod1 h_not57
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro B r _hB hsum hr_lt hr_odd h_ver n₀ h_mod h_not57
+    simp only [verifyMod57SieveTree] at h_ver
+    split_ifs at h_ver with h_pruned h_ge57
+    · obtain ⟨S, hS, h_pow, h_bit⟩ := hasCertifiedNu2Surplus_sound B r 57 h_pruned
+      have h_sub : 1 + cumNu2 r S ≤ B := h_bit
+      have h_dvd : 2 ^ (1 + cumNu2 r S) ∣ 2 ^ B := pow_dvd_pow 2 h_sub
+      have h_c : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S) :=
+        Nat.ModEq.of_dvd h_dvd (by rw [h_mod, Nat.mod_eq_of_lt hr_lt])
+      have h_eq := (theorem_115a_cumNu2_congr_two_pow n₀ r S hr_odd h_c).1
+      refine ⟨S, hS, ?_⟩
+      rw [h_eq]; exact h_pow
+    · have h57_eq : B = 57 := by omega
+      subst h57_eq
+      rw [Nat.mod_eq_of_lt hr_lt] at h_mod
+      rw [decide_eq_true_eq] at h_ver
+      exfalso
+      apply h_not57
+      unfold inMod57EightClasses at h_ver ⊢
+      rw [h_mod]
+      exact h_ver
+    · omega
+  | succ fuel ih =>
+    intro B r hB hsum hr_lt hr_odd h_ver n₀ h_mod h_not57
+    simp only [verifyMod57SieveTree] at h_ver
+    split_ifs at h_ver with h_pruned h_ge57
+    · obtain ⟨S, hS, h_pow, h_bit⟩ := hasCertifiedNu2Surplus_sound B r 57 h_pruned
+      have h_dvd : 2 ^ (1 + cumNu2 r S) ∣ 2 ^ B := pow_dvd_pow 2 h_bit
+      have h_c : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S) :=
+        Nat.ModEq.of_dvd h_dvd (by rw [h_mod, Nat.mod_eq_of_lt hr_lt])
+      have h_eq := (theorem_115a_cumNu2_congr_two_pow n₀ r S hr_odd h_c).1
+      refine ⟨S, hS, ?_⟩
+      rw [h_eq]; exact h_pow
+    · omega
+    · simp only [Bool.and_eq_true] at h_ver
+      rcases mod_two_pow_succ_cases n₀ B r hr_lt h_mod with h_left | h_right
+      · have hr_lt1 : r < 2 ^ (B + 1) := by
+          have : 2 ^ B ≤ 2 ^ (B + 1) := Nat.pow_le_pow_right (by decide) (by omega)
+          omega
+        rw [Nat.mod_eq_of_lt hr_lt1] at h_left
+        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd h_ver.1 n₀ h_left h_not57
+      · have hr_lt2 : r + 2 ^ B < 2 ^ (B + 1) := by rw [pow_succ']; omega
+        rw [Nat.mod_eq_of_lt hr_lt2] at h_right
+        have hr2_odd : Odd (r + 2 ^ B) := by
+          obtain ⟨q, rfl⟩ := hr_odd
+          have h2_even : Even (2 ^ B) := even_two_pow.mpr (by omega)
+          obtain ⟨p, hp⟩ := h2_even
+          exact ⟨q + p, by omega⟩
+        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 n₀ h_right h_not57
