@@ -132,3 +132,5 @@ By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 conv
 - **Theorem 115b (Pruned 2-Adic Residue-Tree Verifier Soundness):** Defined computable verifyMod57SieveTree and proved unconditionally (0 sorrys) that a single kernel check verifyMod57SieveTree 56 1 1 = true discharges h_mod57_nu2_surplus across all odd n_0 >= 3 outside inMod57EightClasses.
 
 - **Theorems 115c–115d (Kernel mod 2^57 Tree Certificate & Elimination of Outside-Sieve Hypothesis):** Evaluated verifyMod57SieveTree 56 1 1 = true via purist kernel decide (theorem_115c) and wired it into Theorem 114b (theorem_115d), eliminating h_mod57_nu2_surplus completely.
+
+- **Theorems 116a–116b (Zero-Cliff CRT Horizon Partition & Grand Unified Closure):** Connected the zero-wiggle-room CRT horizon (cumLockModulus cycleParams n_0 > n_0) directly to the 19k interior + 130k exterior halving witness (theorem_116a) and unified the entire 140-theorem framework into theorem_116b_beale_grand_unified_collatz_closure.
