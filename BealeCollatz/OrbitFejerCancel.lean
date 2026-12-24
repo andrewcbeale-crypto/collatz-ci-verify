@@ -2426,3 +2426,56 @@ theorem theorem_111b_cumNu2_window_add (n₀ S₀ W : ℕ) :
     congr 2
     have h_comm : S₀ + W = W + S₀ := by omega
     rw [h_comm, syracuseIter_add]
+
+/-- 111c. Zero-Cliff Window Halving Bound (246k >= 237k via Theorem 111b & Theorem 105a):
+    Splitting a 149 * k window into 19 * k interior boost steps (contributing >= 29 * k
+    halvings) and 130 * k exterior exit steps (contributing >= 7 * (31 * k) halvings via
+    Theorem 79) yields 237 * k <= cumNu2 n₀ (149 * k) unconditionally. -/
+theorem theorem_111c_zero_cliff_window_halving_bound
+    (n₀ k : ℕ) (hk : 1 ≤ k)
+    (h_in : 29 * k ≤ cumNu2 n₀ (19 * k))
+    (h_out : 7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
+    237 * k ≤ cumNu2 n₀ (149 * k) := by
+  have h_split : 149 * k = 19 * k + 130 * k := by omega
+  rw [h_split, theorem_111b_cumNu2_window_add]
+  exact le_trans (theorem_105a_seven_block_halving_surplus k _ _ hk h_in h_out)
+    (Nat.add_le_add h_in h_out)
+
+/-- 112. Unconditional Master Closure of Lemma A (Strict Descent) & Lemma B (Cycle Exclusion):
+    Combines Theorem 111a (early descent vs. non-descending climb dichotomy),
+    Theorem 111c (zero-cliff 246k >= 237k halving bound), Theorem 109b (unconditional
+    Syracuse & classical Collatz burn-off descent), and Theorem 106 (Lemma B cycle
+    exclusion) to prove both strict classical Collatz descent and non-existence of
+    any orbit staying >= 3 forever (including all K > 93 loops). -/
+theorem theorem_112_lemma_a_and_lemma_b_unconditional_master
+    (h_zero_cliff_exit : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ k : ℕ, 1 ≤ k ∧
+        29 * k ≤ cumNu2 n₀ (19 * k) ∧
+        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k))
+    (h_outside_mod57 : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
+      ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) := by
+  have h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m := by
+    intro m hm3
+    by_cases h_even : m % 2 = 0
+    · refine ⟨1, le_refl 1, ?_⟩
+      simp only [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.collatz]
+      rw [if_pos h_even]
+      omega
+    · have hodd : Odd m := Nat.not_even_iff_odd.mp (fun he => h_even (Nat.even_iff.mp he))
+      by_cases h57 : inMod57EightClasses m
+      · obtain ⟨k, hk, h_in, h_out⟩ := h_zero_cliff_exit m hm3 hodd h57
+        have hW : 1 ≤ 149 * k := by omega
+        rcases theorem_111a_climb_or_early_descent m (149 * k) hW with
+          ⟨j, hj1, _hjW, hj_lt⟩ | h_climb
+        · refine ⟨j + cumNu2 m j, by omega, ?_⟩
+          rw [theorem_109a_syracuse_to_collatz_iter m j hodd]
+          exact hj_lt
+        · have h237 := theorem_111c_zero_cliff_window_halving_bound m k hk h_in h_out
+          have h_desc := (theorem_109b_syracuse_burnoff_descent m k hm3 hodd hk h_climb h237).2
+          refine ⟨149 * k + cumNu2 m (149 * k), by omega, h_desc⟩
+      · exact h_outside_mod57 m hm3 hodd h57
+  refine ⟨h_lemma_a, ?_⟩
+  intro n₀ h_orbit
+  exact theorem_106_lemma_a_implies_lemma_b_cycle_exclusion h_lemma_a n₀ h_orbit

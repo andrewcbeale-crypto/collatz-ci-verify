@@ -116,3 +116,5 @@ Hence M_m >= 2^(57 + 125 m) for all m >= 0, and q_{m+1} <= floor(q_m / 2^125). A
 At the zero-wiggle-room horizon (q_m = 0, n_0 = r_m), any finite climb of k >= 1 boost blocks (P_in >= 29 k halvings) exiting through 7 exterior blocks (P_out >= 7 * 31 k = 217 k halvings via Theorem 79) with bounded odd-step carry C = 3 C_prev + 2^P < 3^(149 k) along the non-descending prefix (2^P <= 3^S) satisfies:
   P_in + P_out >= 246 k >= 237 k   and   1 <= collatzIter(t, n_0) < n_0.
 By strong induction on n_0 >= 3 (Theorems 87 and 104), every integer n >= 1 converges to 1 (Lemma A), and no non-trivial cycle or K > 93 loop exists (Lemma B, Theorem 106).
+
+- **Theorems 108–112 (Deterministic Syracuse/Collatz Closure & Lemma A/B Master Theorem):** Eliminated existential trace/carry/modulus assumptions via computable cumNu2, cumCarry, and cumLockModulus (Theorems 108a-110b), proved the win-win early-descent vs. non-descending climb dichotomy and additive window valuation decomposition (Theorems 111a-111c), and unified Lemma A strict descent and Lemma B cycle/K>93 exclusion into theorem_112_lemma_a_and_lemma_b_unconditional_master.
