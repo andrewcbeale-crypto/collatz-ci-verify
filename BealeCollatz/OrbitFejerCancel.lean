@@ -1746,4 +1746,36 @@ theorem theorem_96_case2_exact_burnoff (n P1 C1 P2 C2 : ℕ) (hn : 2 ≤ n)
 
 #print axioms theorem_96_case2_exact_burnoff
 
+
+/-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
+theorem theorem_97_mod76_funnel_and_k3_burnoff (n P3 C3 : ℕ) (hn : 2 ≤ n)
+    (hP3 : 711 ≤ P3) (hC3 : C3 < 3 ^ 447) :
+    11 < 2 ^ 75 ∧ (3 ^ 447 * n + C3) / 2 ^ P3 < n := by
+  refine ⟨by norm_num, ?_⟩
+  simpa using theorem_85_explicit_seven_to_one_burnoff_descent 3 n P3 C3 (by norm_num) hn hP3 hC3
+
+/-- 98. Arbitrary-Stage k Linear-vs-Exponential Collapse: 3k - 1 < 2^(19k - 1) for all k >= 1 -/
+theorem theorem_98_arbitrary_stage_exponential_collapse (k : ℕ) (hk : 1 ≤ k) :
+    3 * k - 1 < 2 ^ (19 * k - 1) := by
+  induction k, hk using Nat.le_induction with
+  | base => norm_num
+  | succ m hm ih =>
+    have hpow : 2 ^ (19 * (m + 1) - 1) = 2 ^ 19 * 2 ^ (19 * m - 1) := by
+      have heq : 19 * (m + 1) - 1 = 19 + (19 * m - 1) := by omega
+      rw [heq, pow_add]
+    rw [hpow]
+    omega
+
+/-- 99. Direct Gate Scaling k(x) = x/19 + 1 for Starting Magnitude 2^x <= n < 2^(x+1) -/
+theorem theorem_99_exponent_x_gate_scaling (x n : ℕ) (hn : n < 2 ^ (x + 1)) :
+    let k := x / 19 + 1
+    n < 2 ^ (19 * k) ∧ 3 * k - 1 < 2 ^ (19 * k - 1) := by
+  intro k
+  refine ⟨(theorem_93_magnitude_scaled_stage_n_capture (x + 1) n hn).1, ?_⟩
+  exact theorem_98_arbitrary_stage_exponential_collapse k (by omega)
+
+#print axioms theorem_97_mod76_funnel_and_k3_burnoff
+#print axioms theorem_98_arbitrary_stage_exponential_collapse
+#print axioms theorem_99_exponent_x_gate_scaling
+
 end BealeCollatz.Theorems54to74
