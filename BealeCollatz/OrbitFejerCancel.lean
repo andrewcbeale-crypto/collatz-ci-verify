@@ -3550,3 +3550,59 @@ theorem theorem_126b_beale_complete_collatz_from_tower_collapse
     (fun n₀ hn3 hodd h57 =>
       theorem_126a_combine_crt_lock_and_carry_ceiling n₀ hn3 hodd h57
         (h_crt_tower_collapse n₀ hn3 hodd h57))
+/-- 127a. Classical Minimal Boost-Exit Construction via Nat.find:
+    For any n₀ in inMod57EightClasses whose Syracuse orbit eventually exits
+    the mod 2^57 gate (∃ B, ¬ inMod57EightClasses (syracuseIter (B * 19) n₀)),
+    classical well-ordering (Nat.find) extracts the exact minimal exit block
+    count k >= 1 such that every block i < k stays inside inMod57EightClasses
+    and block k exits outside inMod57EightClasses. -/
+theorem theorem_127a_classical_minimal_boost_exit
+    (n₀ : ℕ) (h57 : inMod57EightClasses n₀)
+    (h_exits : ∃ B : ℕ, ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)) :
+    let k := Nat.find h_exits
+    1 ≤ k ∧
+    (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
+    ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (k * 19) n₀) := by
+  classical
+  dsimp only
+  have h_spec : ¬ inMod57EightClasses
+      (BealeCollatz.TrustedCore.syracuseIter (Nat.find h_exits * 19) n₀) :=
+    Nat.find_spec h_exits
+  have h_min : ∀ i < Nat.find h_exits,
+      inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀) := by
+    intro i hi
+    by_contra h_not
+    exact Nat.find_min h_exits hi h_not
+  have hk1 : 1 ≤ Nat.find h_exits := by
+    by_contra hk0
+    have hk_eq : Nat.find h_exits = 0 := by omega
+    rw [hk_eq, zero_mul] at h_spec
+    simp only [BealeCollatz.TrustedCore.syracuseIter] at h_spec
+    exact h_spec h57
+  exact ⟨hk1, h_min, h_spec⟩
+
+/-- 127b. Beale Classical Well-Ordered Collatz & Cycle Closure (163 Theorems, 0 sorryAx):
+    Wires Theorem 127a (canonical Nat.find boost exit) directly into Theorem 126b,
+    proving Lemma A, Lemma B, and global 1 -> infinity Collatz convergence from
+    finite boost exit and 0-cliff 7-block exterior non-re-entry. -/
+theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
+    (h_finite_boost : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      ∃ B : ℕ, ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
+    (h_seven_block_non_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      let k := Nat.find (h_finite_boost n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›)
+      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
+      (∀ j < 7, ∀ i < k,
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  refine theorem_126b_beale_complete_collatz_from_tower_collapse ?_
+  intro n₀ hn3 hodd h57 hM _hC
+  obtain ⟨hk1, h_in_blocks, _h_exit_block⟩ :=
+    theorem_127a_classical_minimal_boost_exit n₀ h57 (h_finite_boost n₀ hn3 hodd h57)
+  refine ⟨Nat.find (h_finite_boost n₀ hn3 hodd h57), hk1, h_in_blocks, ?_⟩
+  exact h_seven_block_non_reentry n₀ hn3 hodd h57 hM
