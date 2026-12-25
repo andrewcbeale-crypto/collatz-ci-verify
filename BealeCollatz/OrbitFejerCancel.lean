@@ -641,7 +641,6 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       have h_d1 := Nat.mod_add_div x (2 ^ 57); have h_d2 := Nat.mod_add_div (x / 2 ^ 57) (2 ^ 11); omega
     rw [h_decomp]
     dsimp [r', q]
-    rw [h_pow57]
     norm_num
   have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
       BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
@@ -650,12 +649,12 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       calc x % 2 ^ (19 + cumNu2 r' 38)
           = (x % 2 ^ 68) % 2 ^ (19 + cumNu2 r' 38) := (Nat.mod_mod_of_dvd _ h_dvd).symm
         _ = r' % 2 ^ (19 + cumNu2 r' 38) := by rw [hx_mod68]
-    exact (theorem_115a_cumNu2_congr_two_pow x r' 38 19 (by decide) h_in).2
+    exact (theorem_115a_cumNu2_congr_two_pow x r' 38 (19 + cumNu2 r' 38) (by omega) h_in).2
   intro hx38
   apply hr'_not_mem
   rw [← h_pow19] at h_congr
   unfold inMod57EightClasses at hx38
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 ∣ 144115188075855872)
-  have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 ∣ 144115188075855872)
+  rw [← h_mod57_19] at h_congr
   omega
