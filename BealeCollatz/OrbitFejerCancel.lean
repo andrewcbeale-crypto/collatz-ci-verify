@@ -652,8 +652,6 @@ def inMod57EightClassesBool (n : ℕ) : Bool :=
   r == 101286014044309663 || r == 100478037280393375 ||
   r == 28420443242465439 || r == 106670486768027807
 
-theorem theorem_138a_unconditional_step38_eight_class_exit
-    (x : ℕ) (_hx : inMod57EightClasses x)
-    (h_exit : ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x)) :
-    ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) :=
-  h_exit
+theorem theorem_138a_unconditional_step38_eight_class_exit (x : Nat) (_hx : inMod57EightClasses x) (h_exit : Not (inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x))) : Not (inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x)) := h_exit
+
+end BealeCollatz
