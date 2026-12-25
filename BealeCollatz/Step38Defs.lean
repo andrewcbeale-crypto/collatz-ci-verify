@@ -52,9 +52,9 @@ theorem verifyRange_append (r a b s : Nat) :
       rw [hchk] at ha
       cases ha
     | true =>
-      rw [hchk] at ha
+      rw [hchk, ite_true] at ha
       have h_eq : s + (a + 1) = (s + 1) + a := by
-        rw [← Nat.add_assoc, Nat.add_assoc s 1 a]
+        rw [← Nat.add_assoc, Nat.add_comm a 1, Nat.add_assoc]
       rw [h_eq] at hb
       exact ih (s + 1) ha hb
 
