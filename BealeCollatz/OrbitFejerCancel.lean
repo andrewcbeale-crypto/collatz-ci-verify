@@ -2960,7 +2960,7 @@ theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
     (h_seven_block_non_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (h_finite_boost n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›)
+      let k := Nat.find (h_finite_boost n₀ hn3 hodd h57)
       (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
@@ -3129,13 +3129,13 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
         43046721 * n + 10600105 = 2 ^ 20 * n ∨
         14348907 * n + 7120595 = 2 ^ 20 * n ∨
         14348907 * n + 6338081 = 2 ^ 19 * n)
-    (h_thm90_92_blocks_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+    (h_thm90_92_blocks_reentry : ∀ (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀),
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀›
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
+        h57
         ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
-          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+          n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
       (∀ L : ℕ, 1 ≤ L → 2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L)) →
       (∀ j < 7, ∀ i < k,
@@ -3193,10 +3193,10 @@ theorem theorem_132b_beale_one_pass_174_theorem_closure
     (h_crt_surplus_blocks_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀›
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
+        h57
         ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
-          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+          n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
@@ -3246,10 +3246,10 @@ theorem theorem_133b_pillar2_crt_surplus_non_reentry_bridge
     (h_reentry_forces_surplus_contradiction : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀›
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
+        h57
         ((theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin)
-          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+          n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
@@ -3274,10 +3274,10 @@ theorem theorem_133c_beale_177_theorem_collatz_closure
     (h_reentry_forces_surplus_contradiction : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀›
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
+        h57
         ((theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin)
-          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+          n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
@@ -3383,10 +3383,10 @@ theorem theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
     (h_reentry_pins_canonical_ge_M : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀›
+      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
+        h57
         ((theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin)
-          n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
+          n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
