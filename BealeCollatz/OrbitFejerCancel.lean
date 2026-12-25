@@ -701,7 +701,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have hdiv : (3 * z + 1) / 2 ^ v = c := by
       rw [hc]
       exact Nat.mul_div_cancel_left c (by positivity)
-    rw [hdiv]
+    rw [if_neg hne, hdiv]
     rw [Nat.odd_iff]
     by_contra h_not_odd
     have hc_even : 2 ∣ c := by omega
