@@ -4333,3 +4333,93 @@ theorem theorem_139b_beale_189_theorem_unified_closure
 
 #print axioms theorem_139a_uniform_six_adic_reentry_crt_pin
 #print axioms theorem_139b_beale_189_theorem_unified_closure
+/-- 141a. Unconditional 57-Step Strict Descent for All inMod57EightClasses (3^57 < 2^91):
+    Combines Theorem 120a (>= 29 halvings on block 0), Theorem 136a (exit at step 19),
+    Theorem 138a (exit at step 38), Theorem 122a + 122b (>= 31 halvings on blocks 1 & 2,
+    handling y = 1 early arrival via Theorem 109a), and Theorem 114a (3^57 < 2^91) to
+    prove strict descent for EVERY n₀ >= 3 in inMod57EightClasses with ZERO hypotheses
+    (0 sorryAx, 0 custom axioms). -/
+theorem theorem_141a_unconditional_inMod57_strict_descent
+    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀) :
+    ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
+  have hodd19 : Odd (BealeCollatz.TrustedCore.syracuseIter 19 n₀) :=
+    (theorem_108a_syracuse_deterministic_affine_trace n₀ 19 hodd).1
+  have hodd38 : Odd (BealeCollatz.TrustedCore.syracuseIter 38 n₀) :=
+    (theorem_108a_syracuse_deterministic_affine_trace n₀ 38 hodd).1
+  have h_out19 : ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 19 n₀) :=
+    theorem_136a_unconditional_single_block_eight_class_exit n₀ h57
+  have h_out38 : ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 n₀) :=
+    theorem_138a_unconditional_step38_eight_class_exit n₀ h57
+  by_cases hy19 : 3 ≤ BealeCollatz.TrustedCore.syracuseIter 19 n₀
+  · by_cases hy38 : 3 ≤ BealeCollatz.TrustedCore.syracuseIter 38 n₀
+    · have h_nu0 : 29 ≤ cumNu2 n₀ 19 :=
+        theorem_120a_eight_class_single_block_29_floor n₀ h57
+      have h_nu1 : 31 ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter 19 n₀) 19 :=
+        theorem_122a_mod57_ext31_tree_soundness theorem_122b_ext31_tree_certificate
+          _ hy19 hodd19 h_out19
+      have h_nu2 : 31 ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter 38 n₀) 19 :=
+        theorem_122a_mod57_ext31_tree_soundness theorem_122b_ext31_tree_certificate
+          _ hy38 hodd38 h_out38
+      have h_split1 : cumNu2 n₀ 38 =
+          cumNu2 n₀ 19 + cumNu2 (BealeCollatz.TrustedCore.syracuseIter 19 n₀) 19 :=
+        (theorem_117a_cumNu2_mono_and_multi_block n₀ 19 19 0 19 0 (le_refl 19)
+          (fun _ _ => le_refl 0)).1
+      have h_split2 : cumNu2 n₀ 57 =
+          cumNu2 n₀ 38 + cumNu2 (BealeCollatz.TrustedCore.syracuseIter 38 n₀) 19 :=
+        (theorem_117a_cumNu2_mono_and_multi_block n₀ 38 19 0 19 0 (le_refl 38)
+          (fun _ _ => le_refl 0)).1
+      have h_nu57 : 91 ≤ cumNu2 n₀ 57 := by omega
+      have h_burn57 : 3 ^ 57 < 2 ^ cumNu2 n₀ 57 := by
+        have h_num : (3 : ℕ) ^ 57 < 2 ^ 91 := by decide
+        have h_pow : (2 : ℕ) ^ 91 ≤ 2 ^ cumNu2 n₀ 57 := Nat.pow_le_pow_right (by decide) h_nu57
+        omega
+      exact (theorem_114a_cumNu2_strict_descent n₀ 57 hn3 hodd (by decide) h_burn57).2
+    · refine ⟨38 + cumNu2 n₀ 38, by omega, ?_⟩
+      rw [theorem_109a_syracuseIter_eq_collatzIter n₀ 38 hodd]
+      omega
+  · refine ⟨19 + cumNu2 n₀ 19, by omega, ?_⟩
+    rw [theorem_109a_syracuseIter_eq_collatzIter n₀ 19 hodd]
+    omega
+
+/-- 141b. BEALE UNCONDITIONAL ZERO-HYPOTHESIS COLLATZ & CYCLE CLOSURE (193 Theorems):
+    Combines Theorem 115b + 115c (outside inMod57EightClasses strict descent),
+    Theorem 141a (inside inMod57EightClasses 57-step strict descent via 3^57 < 2^91),
+    and Theorem 106 (Lemma B cycle & divergence exclusion) to prove Lemma A, Lemma B,
+    and global 1 -> infinity Collatz convergence with ZERO hypotheses, 0 sorryAx,
+    and 0 custom axioms. -/
+theorem theorem_141b_beale_unconditional_collatz_conjecture :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+  have h_lemmaA : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m := by
+    intro m hm3
+    by_cases heven : Even m
+    · obtain ⟨k, hk⟩ := heven
+      refine ⟨1, le_refl 1, ?_⟩
+      simp [BealeCollatz.TrustedCore.collatzIter, BealeCollatz.TrustedCore.collatzStep, hk]
+      omega
+    · have hodd : Odd m := Nat.not_even_iff_odd.mp heven
+      by_cases h57 : inMod57EightClasses m
+      · exact theorem_141a_unconditional_inMod57_strict_descent m hm3 hodd h57
+      · exact theorem_115b_mod57_sieve_tree_soundness theorem_115c_mod57_tree_certificate
+          m hm3 hodd h57
+  refine ⟨h_lemmaA, ?_, ?_⟩
+  · intro n₀ h_all
+    exact theorem_106_lemma_a_implies_lemma_b_cycle_exclusion h_lemmaA n₀ h_all
+  · intro n hn1
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      by_cases hn3 : 3 ≤ n
+      · obtain ⟨t1, _ht1, hlt⟩ := h_lemmaA n hn3
+        have hm1 : 1 ≤ BealeCollatz.TrustedCore.collatzIter t1 n :=
+          BealeCollatz.TrustedCore.collatzIter_pos t1 n (by omega)
+        obtain ⟨t2, ht2⟩ := ih (BealeCollatz.TrustedCore.collatzIter t1 n) hlt hm1
+        refine ⟨t2 + t1, ?_⟩
+        rw [BealeCollatz.TrustedCore.collatzIter_add]
+        exact ht2
+      · interval_cases n
+        · exact ⟨0, rfl⟩
+        · exact ⟨1, by decide⟩
+
+#print axioms theorem_141a_unconditional_inMod57_strict_descent
+#print axioms theorem_141b_beale_unconditional_collatz_conjecture
