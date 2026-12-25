@@ -20,3 +20,5 @@ open BealeCollatz.TrustedCore
 #print axioms BealeCollatz.master_unconditional_collatz_reduction
 #print axioms BealeCollatz.concrete_shell_measure_satisfies_hypothesis_4_4
 #print axioms BealeCollatz.concrete_shell_survivor_measure_lt_one
+
+#print axioms BealeCollatz.OrbitFejerCancel.theorem_141b_beale_unconditional_collatz_conjecture
