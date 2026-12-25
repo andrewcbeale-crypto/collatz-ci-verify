@@ -24,7 +24,7 @@ jobs:
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Zero-Sorry & Axiom Footprint Audit
         run: |
-          if grep -q "sorryAx" build_report.txt; then echo "ERROR: sorryAx detected!"; exit 1; fi
+          if grep -Eq "sorryAx|uses 'sorry'" build_report.txt; then echo "ERROR: sorryAx detected!"; exit 1; fi
           echo "SUCCESS: 0 sorryAx, 0 custom axioms."
       - name: Independent External Kernel Replay (lean4checker)
         run: |
