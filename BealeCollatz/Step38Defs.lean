@@ -54,7 +54,7 @@ theorem verifyRange_append (r a b s : Nat) :
     | true =>
       simp [hchk] at ha ⊢
       have h_eq : s + (a + 1) = (s + 1) + a := by
-        rw [← Nat.add_assoc, Nat.add_comm a 1, Nat.add_assoc]
+        exact Nat.add_right_comm s a 1
       rw [h_eq] at hb
       exact ih (s + 1) ha hb
 
