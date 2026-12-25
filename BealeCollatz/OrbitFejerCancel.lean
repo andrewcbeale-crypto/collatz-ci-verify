@@ -1855,7 +1855,14 @@ def inMod57EightClasses (n : ℕ) : Prop :=
   r = 101286014044309663 ∨ r = 100478037280393375 ∨
   r = 28420443242465439 ∨ r = 106670486768027807
 
-instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
+def inMod57EightClassesBool (n : ℕ) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
+  r == 101286014044309663 || r == 100478037280393375 ||
+  r == 28420443242465439 || r == 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => decidable_of_iff (inMod57EightClassesBool n = true) (by unfold inMod57EightClassesBool inMod57EightClasses; simp [beq_iff_eq, or_assoc])
 
 /-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
 def inMod57EightClasses (n : ℕ) : Prop :=
@@ -1865,12 +1872,19 @@ def inMod57EightClasses (n : ℕ) : Prop :=
   r = 101286014044309663 ∨ r = 100478037280393375 ∨
   r = 28420443242465439 ∨ r = 106670486768027807
 
-instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
+def inMod57EightClassesBool (n : ℕ) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
+  r == 101286014044309663 || r == 100478037280393375 ||
+  r == 28420443242465439 || r == 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => decidable_of_iff (inMod57EightClassesBool n = true) (by unfold inMod57EightClassesBool inMod57EightClasses; simp [beq_iff_eq, or_assoc])
 
 def verifyMod57SieveTree : ℕ → ℕ → Bool
   | fuel, B => fun r =>
     if hasCertifiedNu2Surplus B r 57 then true
-    else if 57 ≤ B then decide (inMod57EightClasses r)
+    else if 57 ≤ B then inMod57EightClassesBool r
     else match fuel with
       | 0 => false
       | fuel' + 1 =>
@@ -1993,7 +2007,7 @@ theorem theorem_115d_complete_closure_from_zero_cliff_witness
         7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
     (theorem_115b_mod57_tree_soundness theorem_115c_mod57_tree_certificate)
     h_zero_cliff_witness
@@ -2006,7 +2020,14 @@ def inMod57EightClasses (n : ℕ) : Prop :=
   r = 101286014044309663 ∨ r = 100478037280393375 ∨
   r = 28420443242465439 ∨ r = 106670486768027807
 
-instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
+def inMod57EightClassesBool (n : ℕ) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
+  r == 101286014044309663 || r == 100478037280393375 ||
+  r == 28420443242465439 || r == 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => decidable_of_iff (inMod57EightClassesBool n = true) (by unfold inMod57EightClassesBool inMod57EightClasses; simp [beq_iff_eq, or_assoc])
 
 /-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
 def inMod57EightClasses (n : ℕ) : Prop :=
@@ -2016,7 +2037,14 @@ def inMod57EightClasses (n : ℕ) : Prop :=
   r = 101286014044309663 ∨ r = 100478037280393375 ∨
   r = 28420443242465439 ∨ r = 106670486768027807
 
-instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
+def inMod57EightClassesBool (n : ℕ) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
+  r == 101286014044309663 || r == 100478037280393375 ||
+  r == 28420443242465439 || r == 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => decidable_of_iff (inMod57EightClassesBool n = true) (by unfold inMod57EightClassesBool inMod57EightClasses; simp [beq_iff_eq, or_assoc])
 
 /-- 116a. Zero-Cliff CRT Horizon Partition & Exit Witness (Discharging h_zero_cliff_witness):
     At the zero-wiggle-room CRT horizon (cumLockModulus cycleParams n₀ > n₀ via
@@ -2061,7 +2089,7 @@ theorem theorem_116b_beale_grand_unified_collatz_closure
         7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_115d_complete_closure_from_zero_cliff_witness
     (fun n₀ hn3 hodd h57 =>
       theorem_116a_zero_cliff_crt_exit_partition n₀ hn3 hodd h57
@@ -2240,7 +2268,7 @@ theorem theorem_119b_beale_complete_collatz_from_block_quotas
             (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_118_beale_exact_152k_master_closure
     (fun n₀ hn3 hodd h57 =>
       theorem_119a_zero_cliff_block_halving_synthesis n₀ hn3 hodd h57
@@ -2330,7 +2358,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
@@ -2377,7 +2405,7 @@ def verifyMod57Ext31Tree : ℕ → ℕ → ℕ → Bool
   | fuel, B, r =>
     let P := cumNu2 r 19
     if (31 ≤ P) && (1 + P ≤ B) then true
-    else if 57 ≤ B then decide (inMod57EightClasses r)
+    else if 57 ≤ B then inMod57EightClassesBool r
     else match fuel with
       | 0 => false
       | fuel' + 1 =>
@@ -2442,7 +2470,7 @@ theorem theorem_122a_mod57_ext31_tree_soundness
           have h2_even : Even (2 ^ B) := even_two_pow.mpr (by omega)
           obtain ⟨p, hp⟩ := h2_even
           exact ⟨q + p, by omega⟩
-        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 y h_right h_not57
+        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 y h_right h_not57)
 
 /-- 122b. Kernel-Verified Exterior 31-Halving Certificate & Complete Stay-Outside Closure:
     Evaluates verifyMod57Ext31Tree 56 1 1 = true via purist kernel decide and wires
@@ -2460,10 +2488,10 @@ theorem theorem_122c_beale_complete_collatz_from_stay_outside_only
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
     (theorem_122a_mod57_ext31_tree_soundness theorem_122b_ext31_tree_certificate)
     h_zero_cliff_stay_outside
@@ -2482,13 +2510,13 @@ theorem theorem_123a_zero_cliff_horizon_stay_outside_witness
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ∃ k : ℕ, 1 ≤ k ∧
       (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) := by
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) := by
   have h_valid : ∀ i : ℕ, 1 ≤ ((fun _ : ℕ => (1, 1)) i).1 ∧ 1 ≤ ((fun _ : ℕ => (1, 1)) i).2 :=
     fun _ => ⟨le_refl 1, le_refl 1⟩
   exact h_horizon_exit (theorem_110a_inductive_wiggle_room_pullback n₀ (fun _ => (1, 1)) h_valid).2
@@ -2509,10 +2537,10 @@ theorem theorem_123b_beale_grand_unified_154_theorem_closure
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_122c_beale_complete_collatz_from_stay_outside_only
     (fun n₀ hn3 hodd h57 =>
       theorem_123a_zero_cliff_horizon_stay_outside_witness n₀ hn3 hodd h57
@@ -2536,7 +2564,7 @@ theorem theorem_124a_zero_cliff_carry_ceiling_bridge
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M →
     ∃ k : ℕ, 1 ≤ k ∧
@@ -2544,7 +2572,7 @@ theorem theorem_124a_zero_cliff_carry_ceiling_bridge
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) := by
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) := by
   intro hM
   refine h_carry_horizon hM ?_
   intro k h_climb
@@ -2565,10 +2593,10 @@ theorem theorem_124b_beale_complete_collatz_from_carry_horizon
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_123b_beale_grand_unified_154_theorem_closure
     (fun n₀ hn3 hodd h57 =>
       theorem_124a_zero_cliff_carry_ceiling_bridge n₀ hn3 hodd h57
@@ -2590,7 +2618,7 @@ theorem theorem_125a_zero_cliff_no_reentry_from_carry_ceiling
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
     (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
@@ -2600,7 +2628,7 @@ theorem theorem_125a_zero_cliff_no_reentry_from_carry_ceiling
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :=
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :=
   h_no_shortfall_reentry
 
 /-- 125b. Beale Grand Unified 159-Theorem Collatz & Cycle Closure Theorem:
@@ -2620,10 +2648,10 @@ theorem theorem_125b_beale_grand_unified_159_theorem_closure
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_124b_beale_complete_collatz_from_carry_horizon
     (fun n₀ hn3 hodd h57 =>
       theorem_125a_zero_cliff_no_reentry_from_carry_ceiling n₀ hn3 hodd h57
@@ -2646,7 +2674,7 @@ theorem theorem_126a_combine_crt_lock_and_carry_ceiling
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
     (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
@@ -2656,7 +2684,7 @@ theorem theorem_126a_combine_crt_lock_and_carry_ceiling
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) := by
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) := by
   intro hM hC
   have h_mult : 2 ^ 125 * cumLockModulus (fun _ => (1, 1)) n₀ ≤
       cumLockModulus (fun _ => (1, 1)) (n₀ + 1) := by
@@ -2681,10 +2709,10 @@ theorem theorem_126b_beale_complete_collatz_from_tower_collapse
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_125b_beale_grand_unified_159_theorem_closure
     (fun n₀ hn3 hodd h57 =>
       theorem_126a_combine_crt_lock_and_carry_ceiling n₀ hn3 hodd h57
@@ -2735,7 +2763,7 @@ theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
@@ -2819,7 +2847,7 @@ theorem theorem_129b_beale_three_pillar_unconditional_master_theorem
     (h_P2 : ThreePillar_P2_Nested6AdicCRTLock h_P1) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry h_P1 h_P2
 
 #print axioms theorem_129b_beale_three_pillar_unconditional_master_theorem
@@ -2855,7 +2883,7 @@ theorem theorem_130b_beale_complete_three_pillar_closure
       (theorem_130a_pillar1_from_negative_fixed_points h_no_pos_attractor)) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_129b_beale_three_pillar_unconditional_master_theorem
     (theorem_130a_pillar1_from_negative_fixed_points h_no_pos_attractor)
     h_P2
@@ -2909,7 +2937,7 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
@@ -2965,7 +2993,7 @@ theorem theorem_132b_beale_one_pass_174_theorem_closure
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
@@ -3017,7 +3045,7 @@ theorem theorem_133b_pillar2_crt_surplus_non_reentry_bridge
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ThreePillar_P2_Nested6AdicCRTLock
       (theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin) := by
   intro n₀ hn3 hodd h57 hM
@@ -3044,10 +3072,10 @@ theorem theorem_133c_beale_177_theorem_collatz_closure
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_129b_beale_three_pillar_unconditional_master_theorem
     (theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin)
     (theorem_133b_pillar2_crt_surplus_non_reentry_bridge
@@ -3152,7 +3180,7 @@ theorem theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ThreePillar_P2_Nested6AdicCRTLock
       (theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin) :=
   theorem_133b_pillar2_crt_surplus_non_reentry_bridge
@@ -3442,7 +3470,7 @@ theorem theorem_139b_beale_189_theorem_unified_closure
           (BealeCollatz.TrustedCore.syracuseIter 19 n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) :=
   theorem_129b_beale_three_pillar_unconditional_master_theorem
     theorem_136b_unconditional_pillar1_closure
     (theorem_138b_pillar2_five_block_reduction h_crt_non_degeneracy_j2_to_6)
