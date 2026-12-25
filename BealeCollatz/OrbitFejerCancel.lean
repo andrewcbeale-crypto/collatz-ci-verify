@@ -1857,6 +1857,16 @@ def inMod57EightClasses (n : ℕ) : Prop :=
 
 instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
 
+/-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
+def inMod57EightClasses (n : ℕ) : Prop :=
+  let r := n % 144115188075855872
+  r = 5715553502935199 ∨ r = 66130386803486879 ∨
+  r = 90900184754024607 ∨ r = 1080922335316127 ∨
+  r = 101286014044309663 ∨ r = 100478037280393375 ∨
+  r = 28420443242465439 ∨ r = 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
+
 def verifyMod57SieveTree : ℕ → ℕ → Bool
   | fuel, B => fun r =>
     if hasCertifiedNu2Surplus B r 57 then true
@@ -1987,6 +1997,16 @@ theorem theorem_115d_complete_closure_from_zero_cliff_witness
   theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
     (theorem_115b_mod57_tree_soundness theorem_115c_mod57_tree_certificate)
     h_zero_cliff_witness
+
+/-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
+def inMod57EightClasses (n : ℕ) : Prop :=
+  let r := n % 144115188075855872
+  r = 5715553502935199 ∨ r = 66130386803486879 ∨
+  r = 90900184754024607 ∨ r = 1080922335316127 ∨
+  r = 101286014044309663 ∨ r = 100478037280393375 ∨
+  r = 28420443242465439 ∨ r = 106670486768027807
+
+instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
 
 /-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
 def inMod57EightClasses (n : ℕ) : Prop :=
