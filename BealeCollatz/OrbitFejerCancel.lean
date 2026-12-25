@@ -1,11 +1,11 @@
-import BealeCollatz.Step38Cert0
-import BealeCollatz.Step38Cert1
-import BealeCollatz.Step38Cert2
-import BealeCollatz.Step38Cert3
-import BealeCollatz.Step38Cert4
-import BealeCollatz.Step38Cert5
-import BealeCollatz.Step38Cert6
-import BealeCollatz.Step38Cert7
+import _root_.BealeCollatz.Step38Cert0
+import _root_.BealeCollatz.Step38Cert1
+import _root_.BealeCollatz.Step38Cert2
+import _root_.BealeCollatz.Step38Cert3
+import _root_.BealeCollatz.Step38Cert4
+import _root_.BealeCollatz.Step38Cert5
+import _root_.BealeCollatz.Step38Cert6
+import _root_.BealeCollatz.Step38Cert7
 import BealeCollatz.TrustedCore
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.List.Basic
@@ -652,7 +652,7 @@ def inMod57EightClassesBool (n : ℕ) : Bool :=
   r == 101286014044309663 || r == 100478037280393375 ||
   r == 28420443242465439 || r == 106670486768027807
 
-open BealeCollatz.Step38
+open _root_.BealeCollatz.Step38
 
 theorem padicValNat_two_pow_mul (k c : ℕ) (hc : c ≠ 0) :
     padicValNat 2 (2 ^ k * c) = k + padicValNat 2 c := by
@@ -770,15 +770,15 @@ theorem verifyRange_eq_true (r k start : ℕ) :
 def verifyMod68Step38Exit : Bool :=
   ([57155533502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
-    28420443242465439, 106670486768027807] : List ℕ).all BealeCollatz.Step38.verifyClassStep38Exit
+    28420443242465439, 106670486768027807] : List ℕ).all _root_.BealeCollatz.Step38.verifyClassStep38Exit
 
 theorem theorem_138a_unconditional_step38_eight_class_exit
     (x : ℕ) (hx : inMod57EightClasses x) :
     ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
   have hcert : verifyMod68Step38Exit = true := by
     simp only [verifyMod68Step38Exit, List.all_cons, List.all_nil, Bool.and_true,
-      BealeCollatz.Step38.cert_class_0, BealeCollatz.Step38.cert_class_1, BealeCollatz.Step38.cert_class_2, BealeCollatz.Step38.cert_class_3,
-      BealeCollatz.Step38.cert_class_4, BealeCollatz.Step38.cert_class_5, BealeCollatz.Step38.cert_class_6, BealeCollatz.Step38.cert_class_7]
+      _root_.BealeCollatz.Step38.cert_class_0, _root_.BealeCollatz.Step38.cert_class_1, _root_.BealeCollatz.Step38.cert_class_2, _root_.BealeCollatz.Step38.cert_class_3,
+      _root_.BealeCollatz.Step38.cert_class_4, _root_.BealeCollatz.Step38.cert_class_5, _root_.BealeCollatz.Step38.cert_class_6, _root_.BealeCollatz.Step38.cert_class_7]
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
   have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
   have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
@@ -807,7 +807,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h_mod_lt : x % 2 ^ 57 < 2 ^ 57 := Nat.mod_lt _ (by positivity)
     have hq_lt : q < 2048 := Nat.mod_lt _ (by decide)
     have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
-    dsimp [r']; rw [← h_pow57] at h_mod_lt; nlinarith
+    dsimp [r']; rw [← h_pow57] at h_mod_lt; have h_ub : 144115188075855872 + 2047 * 144115188075855872 < 2 ^ 68 := by norm_num; nlinarith
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
     set v := padicValNat 2 (3 * z + 1)
@@ -837,9 +837,9 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
-  have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold BealeCollatz.Step38.verifyClassStep38Exit at hq_all
-  have hr'_bool := BealeCollatz.Step38.verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
-  unfold BealeCollatz.Step38.checkSingleLift at hr'_bool
+  have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold _root_.BealeCollatz.Step38.verifyClassStep38Exit at hq_all
+  have hr'_bool := _root_.BealeCollatz.Step38.verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
+  unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩⟩ := hr'_bool
   obtain ⟨h_it_eq, h_cum_eq, _⟩ := syracuseComp_eq_bridge r' hr'_odd hr'_lt 38 (le_refl 38)
