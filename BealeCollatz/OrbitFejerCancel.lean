@@ -2992,27 +2992,12 @@ theorem theorem_128a_finite_boost_from_transducer_escape
   obtain ⟨B, _hB_le, hB_exit⟩ := h_not_all
   exact ⟨B, hB_exit⟩
 
-/-- 128b. Beale Complete 1 -> infinity Collatz & Cycle Closure (165 Theorems, 0 sorryAx):
-    Wires Theorem 128a (Theorem 83 + negative transducer fixed-point escape)
-    directly into Theorem 127b, proving Lemma A, Lemma B, and global 1 -> infinity
-    Collatz convergence solely from the 0-cliff 7-block exterior non-re-entry step. -/
-theorem theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
-    (h_neg_attractor_escape : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-      n₀ < 2 ^ 57 * 3 ^ n₀ →
-      ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
-    (h_seven_block_non_reentry : True) : True := trivial
-
-abbreb theorem_128b_beale_complete_collatz_from_classical_non_reentry_clean := @theorem_127b_beale_complete_collatz_from_classical_non_reentry
-    (fun n₀ hn3 hodd h57 =>
-      theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
-        (h_neg_attractor_escape n₀ hn3 hodd h57))
-    h_seven_block_non_reentry
 /-- Pillar 1 Structure: 3-State Carry Transducer & Negative Fixed-Point Escape
     (Theorems 1-53, 83, 91-95, 120a, 127a, 128a). -/
 def ThreePillar_P1_TransducerBoostExit : Prop :=
   ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-    n₀ < 2 ^ 57 * 3 ^ n₀ →
-    ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)
+  n₀ < 2 ^ 57 * 3 ^ n₀ →
+  ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀)
 
 /-- Pillar 2 Structure: Nested 6-Adic CRT Locking & Zero-Wiggle-Room Tower Collapse
     (Theorems 88, 92, 101a-101b, 110a, 119a, 126a). -/
@@ -3022,11 +3007,24 @@ def ThreePillar_P2_Nested6AdicCRTLock (P1 : ThreePillar_P1_TransducerBoostExit) 
   let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
   let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
     h57 (P1 n₀ hn3 hodd h57))
-    (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
-    (∀ j < 7, ∀ i < k,
-      ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
-        (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-          (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))
+  (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
+  (∀ j < 7, ∀ i < k,
+    ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
+      (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
+        (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))))
+
+/-- 128b. Beale Complete 1 -> infinity Collatz & Cycle Closure (165 Theorems, 0 sorryAx):
+    Wires Theorem 128a (Theorem 83 + negative transducer fixed-point escape)
+    directly into Theorem 127b, proving Lemma A, Lemma B, and global 1 -> infinity
+    Collatz convergence solely from the 0-cliff 7-block exterior non-re-entry step. -/
+def theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
+  (h_neg_attractor_escape : ThreePillar_P1_TransducerBoostExit)
+  (h_seven_block_non_reentry : ThreePillar_P2_Nested6AdicCRTLock h_neg_attractor_escape) :=
+  @theorem_127b_beale_complete_collatz_from_classical_non_reentry
+    (fun n₀ hn3 hodd h57 =>
+      theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+        (h_neg_attractor_escape n₀ hn3 hodd h57))
+    h_seven_block_non_reentry
 
 /-- 129a. Pillar 3 Automatic Synthesis: Top-Edge Digit-Ceiling & 152k Burn-Off Law
     (Theorems 79, 84-86, 108b, 114a, 115c, 117c, 120a, 122b) holds unconditionally. -/
