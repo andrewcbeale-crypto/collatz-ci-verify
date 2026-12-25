@@ -657,4 +657,5 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 ∣ 144115188075855872)
   rw [← h_mod57_19] at h_congr
-  omega
+  rw [h_congr] at hx
+  exact hr'_not_mem hx
