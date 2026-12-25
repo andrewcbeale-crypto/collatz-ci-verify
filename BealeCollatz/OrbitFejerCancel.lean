@@ -584,13 +584,12 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
         BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
     simpa using h_gen 1 (le_refl 1) h_cong
-  induction S with
+  intro A hA h_c
+  induction S generalizing A with
   | zero =>
-    intro A _hA h_c
     simp only [cumNu2, add_zero] at h_c ⊢
     exact ⟨rfl, trivial⟩
   | succ S ih =>
-    intro A hA h_c
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
       simp only [cumNu2]; omega
@@ -655,6 +654,7 @@ def verifyMod68Step38Exit : Bool :=
         BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ∉ ([258207, 520351, 231583] : List ℕ))
 
 set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
 /-- 138a. Unconditional Two-Block Exterior Exit (Priority 1 / j = 1 / S = 38 Closure):
     Certifies via Lean 4 kernel decide on all 16,384 mod-2^68 lifts + Theorem 115a
     that ¬ inMod57EightClasses (syracuseIter 38 x) holds unconditionally for EVERY
@@ -698,8 +698,10 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have hndvd : ¬ 2 ^ (v + 1) ∣ 3 * z + 1 := by
       intro h; have := (padicValNat_dvd_iff_le hne).mp h; omega
     obtain ⟨c, hc⟩ := hdvd
-    conv_lhs => rw [hc]
-    rw [Nat.mul_div_cancel_left c (by positivity)]
+    have hdiv : (3 * z + 1) / 2 ^ v = c := by
+      rw [hc]
+      exact Nat.mul_div_cancel_left c (by positivity)
+    rw [hdiv]
     rw [Nat.odd_iff]
     by_contra h_not_odd
     have hc_even : 2 ∣ c := by omega
