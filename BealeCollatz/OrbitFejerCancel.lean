@@ -770,15 +770,15 @@ theorem verifyRange_eq_true (r k start : ℕ) :
 def verifyMod68Step38Exit : Bool :=
   ([57155533502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
-    28420443242465439, 106670486768027807] : List ℕ).all verifyClassStep38Exit
+    28420443242465439, 106670486768027807] : List ℕ).all BealeCollatz.Step38.verifyClassStep38Exit
 
 theorem theorem_138a_unconditional_step38_eight_class_exit
     (x : ℕ) (hx : inMod57EightClasses x) :
     ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
   have hcert : verifyMod68Step38Exit = true := by
     simp only [verifyMod68Step38Exit, List.all_cons, List.all_nil, Bool.and_true,
-      cert_class_0, cert_class_1, cert_class_2, cert_class_3,
-      cert_class_4, cert_class_5, cert_class_6, cert_class_7]
+      BealeCollatz.Step38.cert_class_0, BealeCollatz.Step38.cert_class_1, BealeCollatz.Step38.cert_class_2, BealeCollatz.Step38.cert_class_3,
+      BealeCollatz.Step38.cert_class_4, BealeCollatz.Step38.cert_class_5, BealeCollatz.Step38.cert_class_6, BealeCollatz.Step38.cert_class_7]
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
   have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
   have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
@@ -806,7 +806,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hr'_lt : r' < 2 ^ 68 := by
     have h_mod_lt : x % 2 ^ 57 < 2 ^ 57 := Nat.mod_lt _ (by positivity)
     have hq_lt : q < 2048 := Nat.mod_lt _ (by decide)
-    have h68_val : (2 ^ 68 : ℕ) = 2 ^ 57 * 2048 := by norm_num
+    have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
     dsimp [r']; nlinarith
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
