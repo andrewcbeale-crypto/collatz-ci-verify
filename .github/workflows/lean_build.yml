@@ -1,4 +1,4 @@
-name: Lean 4 Build & Purist Kernel Audit
+﻿name: Lean 4 Build & Purist Kernel Audit
 
 on:
   push:
@@ -17,6 +17,7 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build: false
+          update-manifest: true
 
       - name: Build Lean 4 Project
         run: |
