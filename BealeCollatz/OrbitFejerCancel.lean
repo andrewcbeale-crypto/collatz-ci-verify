@@ -642,7 +642,7 @@ def inMod57EightClassesBool (n : ℕ) : Bool :=
   r == 28420443242465439 || r == 106670486768027807
 
 def verifyMod68Step38Exit : Bool :=
-  ([57155533502935199, 66130386803486879, 90900184754024607,
+  ([5715553502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
     28420443242465439, 106670486768027807] : List ℕ).all fun r =>
     (List.range 2048).all fun q =>
@@ -661,7 +661,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hcert : verifyMod68Step38Exit = true := by decide +kernel
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
   have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
-  have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+  have h_mem_r : x % 2 ^ 57 ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
                                 1080922335316127, 101286014044309663, 100478037280393375,
                                 28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
@@ -672,7 +672,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hq : q ∈ List.range 2048 := List.mem_range.mpr (Nat.mod_lt _ (by decide))
   set r' := x % 2 ^ 57 + q * 144115188075855872
   have hx_odd : Odd x := by
-    have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+    have h8_odd : ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
                           28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
@@ -680,7 +680,90 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h_pow_val : 2 ^ 57 = 2 * 72057594037927936 := by norm_num
     exact ⟨72057594037927936 * (x / 2 ^ 57) + m, by omega⟩
   have hr'_odd : Odd r' := by
-    have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+    have h8_odd : ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
+                          1080922335316127, 101286014044309663, 100478037280393375,
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
+    obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
+    exact ⟨m + q * 72057594037927936, by dsimp [r']; omega⟩
+  unfold verifyMod68Step38Exit at hcert
+  rw [List.all_eq_true] at hcert
+  have hq_all := hcert (x % 2 ^ 57) h_mem_r
+  rw [List.all_eq_true] at hq_all
+  have hr'_prop := of_decide_eq_true (hq_all q hq)
+  obtain ⟨h68_le, hr'_not_mem⟩ := hr'_prop
+  have hx_mod68 : x % 2 ^ 68 = r' := by
+    have h_decomp : x % 2 ^ 68 = x % 2 ^ 57 + ((x / 2 ^ 57) % 2 ^ 11) * 2 ^ 57 := by
+      have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := by norm_num
+      have h_d1 := Nat.mod_add_div x (2 ^ 57); have h_d2 := Nat.mod_add_div (x / 2 ^ 57) (2 ^ 11); omega
+    rw [h_decomp]
+    dsimp [r', q]
+    norm_num
+  have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
+      BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
+    have h_in : x % 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38) =
+        r' % 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38) := by
+      have h_dvd : 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38) ∣ 2 ^ 68 :=
+        Nat.pow_dvd_pow 2 h68_le
+      calc x % 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38)
+          = (x % 2 ^ 68) % 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38) :=
+              (Nat.mod_mod_of_dvd _ h_dvd).symm
+        _ = r' % 2 ^ (19 + BealeCollatz.Theorems54to74.cumNu2 r' 38) := by rw [hx_mod68]
+    have h_syr_succ : ∀ (k z : ℕ), Odd z →
+        BealeCollatz.TrustedCore.syracuseIter (k + 1) z =
+        BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
+      intro k
+      induction k with
+      | zero => intro z _; rfl
+      | succ k ihk =>
+        intro z hz
+        simp only [BealeCollatz.TrustedCore.syracuseIter]
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd z)
+          (BealeCollatz.Theorems54to74.syracuseOdd_spec z hz).1
+    have h_ind : ∀ S : ℕ, ∀ B : ℕ, 1 ≤ B →
+        x % 2 ^ (B + BealeCollatz.Theorems54to74.cumNu2 r' S) =
+          r' % 2 ^ (B + BealeCollatz.Theorems54to74.cumNu2 r' S) →
+        BealeCollatz.TrustedCore.syracuseIter S x % 2 ^ B =
+          BealeCollatz.TrustedCore.syracuseIter S r' % 2 ^ B := by
+      intro S
+      induction S with
+      | zero =>
+        intro B _hB h_c0
+        simpa [BealeCollatz.TrustedCore.syracuseIter, BealeCollatz.Theorems54to74.cumNu2] using h_c0
+      | succ S ihS =>
+        intro B hB h_cS
+        set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1)
+        have h_exp : B + BealeCollatz.Theorems54to74.cumNu2 r' (S + 1) =
+            (B + v) + BealeCollatz.Theorems54to74.cumNu2 r' S := by
+          simp only [BealeCollatz.Theorems54to74.cumNu2]; omega
+        rw [h_exp] at h_cS
+        have h_prev := ihS (B + v) (by omega) h_cS
+        have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r') :=
+          (BealeCollatz.Theorems54to74.theorem_108a_syracuse_deterministic_affine_trace r' S hr'_odd).1
+        have h_step := (syracuseOdd_congr_two_pow
+          (BealeCollatz.TrustedCore.syracuseIter S x)
+          (BealeCollatz.TrustedCore.syracuseIter S r') B hr_S_odd hB h_prev).2
+        rw [h_syr_succ S x hx_odd, h_syr_succ S r' hr'_odd]
+        exact h_step
+    exact h_ind 38 19 (by omega) h_in
+  intro hx38
+  rw [← h_pow19] at h_congr
+  unfold inMod57EightClasses at hx38
+  have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x)
+    (by norm_num : 524288 ∣ 144115188075855872)
+  rw [← h_mod57_19] at h_congr
+  rcases hx38 with h | h | h | h | h | h | h | h <;>
+    (rw [h] at h_congr; rw [← h_congr] at hr'_not_mem; exact hr'_not_mem (by decide))
+  set r' := x % 2 ^ 57 + q * 144115188075855872
+  have hx_odd : Odd x := by
+    have h8_odd : ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
+                          1080922335316127, 101286014044309663, 100478037280393375,
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
+    obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
+    have h_div_mod := Nat.div_add_mod x (2 ^ 57)
+    have h_pow_val : 2 ^ 57 = 2 * 72057594037927936 := by norm_num
+    exact ⟨72057594037927936 * (x / 2 ^ 57) + m, by omega⟩
+  have hr'_odd : Odd r' := by
+    have h8_odd : ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
                           28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
