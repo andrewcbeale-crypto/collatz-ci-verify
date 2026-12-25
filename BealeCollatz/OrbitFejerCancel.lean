@@ -470,11 +470,11 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
       (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))
   have hy_odd : Odd y := by
     have h1 : Odd (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) :=
-      (theorem_108a_syracuse_deterministic_affine_trace n₀ (19 * k) hodd).1
+      (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace n₀ (19 * k) hodd).1
     have h2 : Odd (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
         (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) :=
-      (theorem_108a_syracuse_deterministic_affine_trace _ (j * (19 * k)) h1).1
-    exact (theorem_108a_syracuse_deterministic_affine_trace _ (i * 19) h2).1
+      (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace _ (j * (19 * k)) h1).1
+    exact (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace _ (i * 19) h2).1
   have hy3 : 3 ≤ y := by
     obtain ⟨q, hq⟩ := hy_odd
     by_contra hy_lt3
@@ -597,7 +597,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     rw [h_exp] at h_c
     obtain ⟨h_nu_S, h_iter_S⟩ := ih (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
-      (theorem_108a_syracuse_deterministic_affine_trace r S hr).1
+      (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace r S hr).1
     obtain ⟨hv_step, h_syr_step⟩ :=
       syracuseOdd_congr_two_pow (BealeCollatz.TrustedCore.syracuseIter S n₀)
         (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
@@ -615,7 +615,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       | zero => rfl
       | succ k ihk =>
         simp only [BealeCollatz.TrustedCore.syracuseIter]
-        exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (syracuseOdd_spec n₀ hn_odd).1
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (BealeCollatz.syracuseOdd_spec n₀ hn_odd).1
     have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r =
         BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r) := by
       clear ih h_nu_S h_iter_S hv_step h_syr_step h_c
@@ -623,7 +623,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       | zero => rfl
       | succ k ihk =>
         simp only [BealeCollatz.TrustedCore.syracuseIter]
-        exact ihk (BealeCollatz.TrustedCore.syracuseOdd r) (syracuseOdd_spec r hr).1
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd r) (BealeCollatz.syracuseOdd_spec r hr).1
     refine ⟨?_, ?_⟩
     · simp only [cumNu2]
       rw [h_nu_S, hv_step]
@@ -721,7 +721,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
         intro z hz
         simp only [BealeCollatz.TrustedCore.syracuseIter]
         exact ihk (BealeCollatz.TrustedCore.syracuseOdd z)
-          (syracuseOdd_spec z hz).1
+          (BealeCollatz.syracuseOdd_spec z hz).1
     have h_ind : ∀ S : ℕ, ∀ B : ℕ, 1 ≤ B →
         x % 2 ^ (B + cumNu2 r' S) =
           r' % 2 ^ (B + cumNu2 r' S) →
@@ -741,7 +741,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
         rw [h_exp] at h_cS
         have h_prev := ihS (B + v) (by omega) h_cS
         have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r') :=
-          (theorem_108a_syracuse_deterministic_affine_trace r' S hr'_odd).1
+          (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace r' S hr'_odd).1
         have h_step := (syracuseOdd_congr_two_pow
           (BealeCollatz.TrustedCore.syracuseIter S x)
           (BealeCollatz.TrustedCore.syracuseIter S r') B hr_S_odd hB h_prev).2
@@ -755,7 +755,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     (by norm_num : 524288 ∣ 144115188075855872)
   rw [← h_mod57_19] at h_congr
   dsimp [r'] at hr'_not_mem h_congr
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
+  simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hr'_not_mem
   rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; omega)
   set r' := x % 2 ^ 57 + q * 144115188075855872
   have hx_odd : Odd x := by
@@ -808,7 +808,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
         rw [h_exp] at h_cS
         have h_prev := ihS (B + v) (by omega) h_cS
         have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r') :=
-          (theorem_108a_syracuse_deterministic_affine_trace r' S hr'_odd).1
+          (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace r' S hr'_odd).1
         have h_step := (syracuseOdd_congr_two_pow
           (BealeCollatz.TrustedCore.syracuseIter S x)
           (BealeCollatz.TrustedCore.syracuseIter S r') B hr_S_odd hB h_prev).2
@@ -819,7 +819,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
           | zero => rfl
           | succ k ihk =>
             simp only [BealeCollatz.TrustedCore.syracuseIter]
-            exact ihk (BealeCollatz.TrustedCore.syracuseOdd x) (syracuseOdd_spec x hx_odd).1
+            exact ihk (BealeCollatz.TrustedCore.syracuseOdd x) (BealeCollatz.syracuseOdd_spec x hx_odd).1
         have h_it_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r' =
             BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
           clear ihS h_prev h_step h_cS
@@ -827,7 +827,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
           | zero => rfl
           | succ k ihk =>
             simp only [BealeCollatz.TrustedCore.syracuseIter]
-            exact ihk (BealeCollatz.TrustedCore.syracuseOdd r') (syracuseOdd_spec r' hr'_odd).1
+            exact ihk (BealeCollatz.TrustedCore.syracuseOdd r') (BealeCollatz.syracuseOdd_spec r' hr'_odd).1
         rw [h_it_x, h_it_r]
         exact h_step
     exact h_ind 38 19 (by omega) h_in
