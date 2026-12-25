@@ -698,8 +698,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have hndvd : ¬ 2 ^ (v + 1) ∣ 3 * z + 1 := by
       intro h; have := (padicValNat_dvd_iff_le hne).mp h; omega
     obtain ⟨c, hc⟩ := hdvd
-    have hq_eq : (3 * z + 1) / 2 ^ v = c := Nat.mul_div_cancel_left c (by positivity)
-    rw [hq_eq]
+    rw [hc, Nat.mul_div_cancel_left c (by positivity)]
     rw [Nat.odd_iff]
     by_contra h_not_odd
     have hc_even : 2 ∣ c := by omega
@@ -774,4 +773,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     (by norm_num : 524288 ∣ 144115188075855872)
   rw [← h_mod57_19] at h_congr
   rcases hx38 with h | h | h | h | h | h | h | h <;>
-    (rw [h] at h_congr; rw [← h_congr] at hr'_not_mem; exact hr'_not_mem (by decide))
+    (rw [h] at h_congr; rw [← h_congr] at hr'_not_mem; simp at hr'_not_mem)
