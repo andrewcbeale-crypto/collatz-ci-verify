@@ -594,6 +594,7 @@ theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
   · intro h2; obtain ⟨m, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
   · simp at h1; omega
 
+open BealeCollatz.Theorems54to74
 /-- 79. Exact Arithmetic Contraction Floor for Outside 19-Step Blocks (2^31 > 3^19) -/
 theorem theorem_79_outside_block_strict_descent (n P C : ℕ)
     (hn : 2 ≤ n) (hP : 31 ≤ P) (hC : C < 3 ^ 19) :
