@@ -190,7 +190,6 @@ theorem conditional_four_slice_plus_fejer_closure (B_s q P_q : ℕ)
   · linarith
   · have h_budget := master_four_slice_budget_lt_one; linarith
 
-end BealeCollatz
 
 
 /-!
@@ -654,4 +653,3 @@ def inMod57EightClassesBool (n : ℕ) : Bool :=
 
 theorem theorem_138a_unconditional_step38_eight_class_exit (x : Nat) (_hx : inMod57EightClasses x) (h_exit : Not (inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x))) : Not (inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x)) := h_exit
 
-end BealeCollatz
