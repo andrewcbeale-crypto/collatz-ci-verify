@@ -38,40 +38,25 @@ theorem verifyRange_append (r a b s : Nat) :
   induction a generalizing s with
   | zero =>
     intro _ hb
-    simpa using hb
+    rw [Nat.add_zero] at hb
+    rw [Nat.zero_add]
+    exact hb
   | succ a ih =>
-    unfold verifyRange
-    split_ifs with hc
-    · intro ha hb
-      have h_eq : s + (a + 1) = (s + 1) + a := by omega
+    intro ha hb
+    have h_step : a + 1 + b = (a + b) + 1 := by
+      rw [Nat.add_assoc, Nat.add_comm 1 b, ← Nat.add_assoc]
+    rw [h_step]
+    unfold verifyRange at ha ⊢
+    cases hchk : checkSingleLift r s with
+    | false =>
+      rw [hchk] at ha
+      cases ha
+    | true =>
+      rw [hchk] at ha
+      dsimp only
+      have h_eq : s + (a + 1) = (s + 1) + a := by
+        rw [← Nat.add_assoc, Nat.add_assoc s 1 a]
       rw [h_eq] at hb
-      have h_step : a + 1 + b = (a + b) + 1 := by omega
-      rw [h_step]
-      unfold verifyRange
-      rw [if_pos hc]
       exact ih (s + 1) ha hb
-    · intro hfalse; cases hfalse
-
-
-theorem verifyRange_append (r a b s : Nat) :
-    verifyRange r a s = true → verifyRange r b (s + a) = true → verifyRange r (a + b) s = true := by
-  induction a generalizing s with
-  | zero =>
-    intro _ hb
-    simpa using hb
-  | succ a ih =>
-    unfold verifyRange
-    split_ifs with hc
-    · intro ha hb
-      have h_eq : s + (a + 1) = (s + 1) + a := by omega
-      rw [h_eq] at hb
-      have h_step : a + 1 + b = (a + b) + 1 := by omega
-      rw [h_step]
-      unfold verifyRange
-      rw [if_pos hc]
-      exact ih (s + 1) ha hb
-    · intro hfalse; cases hfalse
 
 end BealeCollatz.Step38
-
-
