@@ -649,7 +649,7 @@ def nu2Comp : ℕ → ℕ → ℕ
   | fuel + 1, m => if m % 2 = 0 then 1 + nu2Comp fuel (m / 2) else 0
 
 def syracuseOddComp (z : ℕ) : ℕ :=
-  (3 * z + 1) / 2 ^ nu2Comp 200 (3 * z + 1)
+  (3 * z + 1) / 2 ^ nu2Comp 145 (3 * z + 1)
 
 def syracuseIterComp : ℕ → ℕ → ℕ
   | 0, z => z
@@ -657,7 +657,7 @@ def syracuseIterComp : ℕ → ℕ → ℕ
 
 def cumNu2Comp (n : ℕ) : ℕ → ℕ
   | 0 => 0
-  | S + 1 => cumNu2Comp n S + nu2Comp 200 (3 * syracuseIterComp S n + 1)
+  | S + 1 => cumNu2Comp n S + nu2Comp 145 (3 * syracuseIterComp S n + 1)
 
 theorem nu2Comp_eq_nu2 (fuel m : ℕ) (hm : m ≠ 0) (hlt : m < 2 ^ fuel) :
     nu2Comp fuel m = BealeCollatz.TrustedCore.nu2 m := by
@@ -725,12 +725,12 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (by omega)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := by omega
-    have h_m_lt200 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ 200 := by
-      have h_pow_le : 2 ^ (68 + 2 * S + 2) ≤ 2 ^ 200 := Nat.pow_le_pow_right (by decide) (by omega)
+    have h_m_lt200 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ 145 := by
+      have h_pow_le : 2 ^ (68 + 2 * S + 2) ≤ 2 ^ 145 := Nat.pow_le_pow_right (by decide) (by omega)
       have h_4 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 4 * 2 ^ (68 + 2 * S) := by omega
       have h_eq4 : 4 * 2 ^ (68 + 2 * S) = 2 ^ (68 + 2 * S + 2) := by rw [pow_add]; norm_num; ring
       omega
-    have h_nu_eq : nu2Comp 200 (3 * syracuseIterComp S r' + 1) =
+    have h_nu_eq : nu2Comp 145 (3 * syracuseIterComp S r' + 1) =
         BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
       rw [h_it]; exact nu2Comp_eq_nu2 200 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) h_m_ne h_m_lt200
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') =
@@ -748,23 +748,50 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         rw [this, pow_add]; norm_num; ring
       omega
 
-def verifyMod68Step38Exit : Bool :=
-  ([57155533502935199, 66130386803486879, 90900184754024607,
-    1080922335316127, 101286014044309663, 100478037280393375,
-    28420443242465439, 106670486768027807] : List ℕ).all fun r =>
-    (List.range 2048).all fun q =>
-      let r' := r + q * 144115188075855872
-      (19 + cumNu2Comp r' 38 ≤ 68) &&
-        (syracuseIterComp 38 r' % 524288 != 258207 &&
-         syracuseIterComp 38 r' % 524288 != 520351 &&
-         syracuseIterComp 38 r' % 524288 != 231583)
+def verifyClassStep38Exit (r : ℕ) : Bool :=
+  (List.range 2048).all fun q =>
+    let r' := r + q * 144115188075855872
+    let rem := syracuseIterComp 38 r' % 524288
+    (19 + cumNu2Comp r' 38 ≤ 68) &&
+      (rem != 258207 && rem != 520351 && rem != 231583)
 
 set_option maxRecDepth 2000000 in
 set_option maxHeartbeats 0 in
+theorem cert_class_0 : verifyClassStep38Exit 57155533502935199 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_1 : verifyClassStep38Exit 66130386803486879 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_2 : verifyClassStep38Exit 90900184754024607 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_3 : verifyClassStep38Exit 1080922335316127 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_4 : verifyClassStep38Exit 101286014044309663 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_5 : verifyClassStep38Exit 100478037280393375 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_6 : verifyClassStep38Exit 28420443242465439 = true := by decide +kernel
+set_option maxRecDepth 2000000 in
+set_option maxHeartbeats 0 in
+theorem cert_class_7 : verifyClassStep38Exit 106670486768027807 = true := by decide +kernel
+
+def verifyMod68Step38Exit : Bool :=
+  ([57155533502935199, 66130386803486879, 90900184754024607,
+    1080922335316127, 101286014044309663, 100478037280393375,
+    28420443242465439, 106670486768027807] : List ℕ).all verifyClassStep38Exit
+
 theorem theorem_138a_unconditional_step38_eight_class_exit
     (x : ℕ) (hx : inMod57EightClasses x) :
     ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
-  have hcert : verifyMod68Step38Exit = true := by decide +kernel
+  have hcert : verifyMod68Step38Exit = true := by
+    simp only [verifyMod68Step38Exit, List.all_cons, List.all_nil, Bool.and_true,
+      cert_class_0, cert_class_1, cert_class_2, cert_class_3,
+      cert_class_4, cert_class_5, cert_class_6, cert_class_7]
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
   have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
   have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
@@ -823,7 +850,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
-  have hq_all := hcert (x % 2 ^ 57) h_mem_r; rw [List.all_eq_true] at hq_all
+  have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold verifyClassStep38Exit at hq_all; rw [List.all_eq_true] at hq_all
   have hr'_bool := hq_all q hq
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩⟩ := hr'_bool
