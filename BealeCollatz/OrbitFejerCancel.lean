@@ -3002,18 +3002,6 @@ theorem theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
       n₀ < 2 ^ 57 * 3 ^ n₀ →
       ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
     (h_seven_block_non_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-      let M := cumLockModulus (fun _ => (1, 1)) n₀
-      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-      let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ ‹3 ≤ n₀› ‹Odd n₀›
-        ‹inMod57EightClasses n₀› (h_neg_attractor_escape n₀ ‹3 ≤ n₀› ‹Odd n₀› ‹inMod57EightClasses n₀›))
-      (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
-      (∀ j < 7, ∀ i < k,
-        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
-          (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
-    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
-    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
   theorem_127b_beale_complete_collatz_from_classical_non_reentry
     (fun n₀ hn3 hodd h57 =>
       theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
