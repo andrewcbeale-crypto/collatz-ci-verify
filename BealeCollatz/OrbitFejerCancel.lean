@@ -369,12 +369,12 @@ theorem theorem_64_six_adic_congruence_lock (m P_m I_m x_0 C_m : ℕ)
   · rw [← h_traj]
     push_cast
     have h0 : ((2 : ZMod (2 ^ P_m)) ^ P_m) = 0 := by
-      rw [← Nat.cast_pow, ZMod.natCast_self]
+      positivity
     rw [h0, zero_mul]
   · rw [h_traj]
     push_cast
     have h0 : ((3 : ZMod (3 ^ m)) ^ m) = 0 := by
-      rw [← Nat.cast_pow, ZMod.natCast_self]
+      positivity
     rw [h0, zero_mul, zero_add]
   · exact Nat.Coprime.pow P_m m (by decide)
 
@@ -445,9 +445,9 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   unfold Nat.Coprime
   constructor
   · have h1 : 3 * x + 1 = 1 + x * 3 := by ring
-    rw [h1, Nat.gcd_add_mul_right_right 1 x 3, Nat.gcd_one_left]
+    rw [h1, Nat.gcd_comm, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
   · have h2 : 3 * x + 1 = 1 + 3 * x := by ring
-    rw [h2, Nat.gcd_add_mul_right_right 1 3 x, Nat.gcd_one_left]
+    rw [h2, Nat.gcd_comm, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
 
 theorem perturbation_ceiling_cleared (m C_m x_0 : ℕ)
     (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 ≤ x_0) :
@@ -501,7 +501,7 @@ theorem theorem_69_no_self_multiple_jumps (m P_m I_m x_0 C_m d : ℕ)
   have h_contra : 3 ^ m * x_0 ≤ C_m := by omega
   have h_ceiling : 2 ^ 69 * C_m < 3 ^ m * x_0 :=
     perturbation_ceiling_cleared m C_m x_0 hC hx
-  have h2_69 : 1 ≤ 2 ^ 69 := by positivity
+  have h2_69 : 1 ≤ 2 ^ 69 := by norm_num
   have hC_le : C_m ≤ 2 ^ 69 * C_m := Nat.le_mul_of_pos_left C_m h2_69
   omega
 
@@ -515,7 +515,7 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List ℕ) :
   constructor
   · simp [sumP]; ring
   · unfold C_poly
-    rw [List.append_assoc, List.append_assoc, foldState_append, foldState_append]
+    simp only [foldState, List.append_assoc, List.foldl_append]
     rw [foldState_append, foldState_append]
     have h12 : foldState (1 :: 2 :: []) = (5, 3) := by unfold foldState; decide
     have h21 : foldState (2 :: 1 :: []) = (7, 3) := by unfold foldState; decide
