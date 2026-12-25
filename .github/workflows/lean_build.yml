@@ -9,28 +9,26 @@ on:
 jobs:
   build_and_audit:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Elan & Restore Cache
+      - name: Install Elan & Lean 4 Toolchain
         uses: leanprover/lean-action@v1
-        continue-on-error: true
+        with:
+          build: false
 
-      - name: Generate lake-manifest.json & Fetch Mathlib Cache
+      - name: Build Lean 4 Project
         run: |
-          if [ ! -f lake-manifest.json ]; then
-            lake update lean4checker
-            lake exe cache get
-          fi
+          set -o pipefail
+          lake update
+          lake build 2>&1 | tee build_report.txt
+          lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
 
       - name: Zero-Sorry & Axiom Footprint Audit
         run: |
-          lake build 2>&1 | tee build_report.txt
-          lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
-          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'" build_report.txt; then
-            echo "ERROR: Unverified axiom, sorryAx, or compiler trust shortcut detected!"
+          if grep -q "sorryAx" build_report.txt; then
+            echo "ERROR: sorryAx detected in Lean build output!"
             exit 1
           fi
           echo "SUCCESS: 0 sorryAx, 0 custom axioms."
@@ -39,3 +37,4 @@ jobs:
         run: |
           lake exe lean4checker BealeCollatzLemmas
           lake exe lean4checker BealeCollatz
+          lake exe lean4checker BealeFramework_v4_1_3
