@@ -751,14 +751,21 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         rw [this, pow_add]; norm_num; ring
       omega
 
-theorem allBelow_eq_true (n : ℕ) (f : ℕ → Bool) : allBelow n f = true → ∀ q < n, f q = true := by
-  induction n with
-  | zero => intro _ q hq; omega
-  | succ n ih =>
-    simp only [allBelow, Bool.and_eq_true]; intro ⟨hfn, hrest⟩ q hq
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hq with hlt | rfl
-    · exact ih hrest q hlt
-    · exact hfn
+theorem verifyRange_eq_true (r k start : ℕ) :
+    verifyRange r k start = true → ∀ i < k, checkSingleLift r (start + i) = true := by
+  induction k generalizing start with
+  | zero => intro _ i hi; omega
+  | succ k ih =>
+    unfold verifyRange
+    split_ifs with hc
+    · intro hrest i hi
+      cases i with
+      | zero => simpa using hc
+      | succ i =>
+        have hstep := ih (start + 1) hrest i (by omega)
+        have hidx : start + 1 + i = start + (i + 1) := by omega
+        rwa [hidx] at hstep
+    · intro hfalse; cases hfalse
 
 def verifyMod68Step38Exit : Bool :=
   ([57155533502935199, 66130386803486879, 90900184754024607,
@@ -831,7 +838,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
   have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold verifyClassStep38Exit at hq_all
-  have hr'_bool := allBelow_eq_true 2048 _ hq_all q hq
+  have hr'_bool := verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
+  unfold checkSingleLift at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩⟩ := hr'_bool
   obtain ⟨h_it_eq, h_cum_eq, _⟩ := syracuseComp_eq_bridge r' hr'_odd hr'_lt 38 (le_refl 38)

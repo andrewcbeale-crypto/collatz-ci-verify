@@ -20,14 +20,16 @@ def cumNu2Comp (n : Nat) : Nat → Nat
   | 0 => 0
   | S + 1 => cumNu2Comp n S + nu2Fast 10 (3 * syracuseIterComp S n + 1)
 
-def allBelow : Nat → (Nat → Bool) → Bool
+def checkSingleLift (r q : Nat) : Bool :=
+  let r' := r + q * 144115188075855872
+  let rem := syracuseIterComp 38 r' % 524288
+  (19 + cumNu2Comp r' 38 ≤ 68) && (rem != 258207 && rem != 520351 && rem != 231583)
+
+def verifyRange (r : Nat) : Nat → Nat → Bool
   | 0, _ => true
-  | n + 1, f => f n && allBelow n f
+  | k + 1, q => if checkSingleLift r q then verifyRange r k (q + 1) else false
 
 def verifyClassStep38Exit (r : Nat) : Bool :=
-  allBelow 2048 fun q =>
-    let r' := r + q * 144115188075855872
-    let rem := syracuseIterComp 38 r' % 524288
-    (19 + cumNu2Comp r' 38 ≤ 68) && (rem != 258207 && rem != 520351 && rem != 231583)
+  verifyRange r 2048 0
 
 end BealeCollatz.Step38
