@@ -240,7 +240,7 @@ theorem theorem_54_exit_gate_shift (q : ℕ) :
   have hval : padicValNat 2 (3 * (16 * q + 5) + 1) = 4 + padicValNat 2 (3 * q + 1) := by
     rw [hlin, h16, padicValNat.mul (by positivity) hne, padicValNat.prime_pow]
   unfold T_odd
-  rw [hlin, hval, pow_add, h16]
+  rw [hval, hlin, pow_add, h16]
   exact Nat.mul_div_mul_left (3 * q + 1) _ (by positivity)
 
 /-- **Beale Theorem 55 (Carry-Step Bit Conservation)**:
@@ -276,7 +276,7 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
         rw [List.take_append_of_le_length (by omega), List.take_length]
       have hdrop : (p.take k ++ y :: x :: rest).drop k = y :: x :: rest := by
-        rw [List.drop_append_of_le_length (by omega), hlen, Nat.sub_self, List.drop_zero]
+        rw [List.drop_append_of_le_length (by omega), Nat.sub_self, List.drop_zero]
       simp [hdrop, htake, ← h, List.take_append_drop]
   · unfold swapAdjacent
     rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
@@ -298,10 +298,10 @@ theorem theorem_57_single_step_sheaf_law (Q K R p : ℕ) (hpK : p ≤ K) (hdiv :
     stepWith (Q * 2 ^ K + R) p = 3 * 2 ^ (K - p) * Q + stepWith R p := by
   unfold stepWith
   have hK : K = (K - p) + p := (Nat.sub_add_cancel hpK).symm
-  have hpow : 2 ^ K = 2 ^ (K - p) * 2 ^ p := by rw [hK, pow_add]
+  have hpow : 2 ^ K = 2 ^ (K - p) * 2 ^ p := by rw [← pow_add, ← hK]
   have hlin : 3 * (Q * 2 ^ K + R) + 1 = (3 * 2 ^ (K - p) * Q) * 2 ^ p + (3 * R + 1) := by
     rw [hpow]; ring
-  rw [hlin, Nat.add_mul_div_right _ _ (by positivity)]
+  rw [hlin, mul_comm _ (2 ^ p), Nat.mul_add_div (by positivity)]
   ring
 
 /-- **Beale Theorem 58 (Cylinder Descent Criterion)**:
@@ -347,7 +347,7 @@ theorem theorem_61_tribinic_unique (x : ℕ) :
 theorem theorem_62_tribinic_carry_free (q d_0 : ℕ) (hd : d_0 < 3) :
     toTriBinic (3 * fromTriBinic (q, d_0) + 1) = (3 * q + d_0, 1) := by
   unfold toTriBinic fromTriBinic
-  constructor <;> omega
+  Prod.ext <;> omega
 
 /-- **Beale Theorem 63 (Law of Compressed Odd Climb Lock)**:
     Under every compressed odd climb step `x = 2u + 1 ↦ (3x + 1) / 2`,
@@ -357,7 +357,7 @@ theorem theorem_63_tribinic_climb_lock (u : ℕ) :
   unfold toTriBinic
   have hstep : (3 * (2 * u + 1) + 1) / 2 = 3 * u + 2 := by omega
   rw [hstep]
-  constructor <;> omega
+  Prod.ext <;> omega
 
 /-- **Beale Theorem 64 (Joint 6-Adic `ℤ_2 × ℤ_3` Congruence Lock)**:
     Simultaneously locks `x_0 (mod 2^{P_m})` and `I_m (mod 3^m)` with `gcd(2^{P_m}, 3^m) = 1`. -/
