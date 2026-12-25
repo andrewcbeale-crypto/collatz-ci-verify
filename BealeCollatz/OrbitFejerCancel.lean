@@ -274,9 +274,9 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
         rw [List.length_drop] at this
         omega
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
-        rw [List.take_append_of_le_length (by omega), List.take_length]
+        simp [List.take_append_of_le_length (by omega), List.take_take]
       have hdrop : (p.take k ++ y :: x :: rest).drop k = y :: x :: rest := by
-        rw [List.drop_append_of_le_length (by omega), Nat.sub_self, List.drop_zero]
+        simp [List.drop_append_of_le_length (by omega), hlen]
       simp [hdrop, htake, ← h, List.take_append_drop]
   · unfold swapAdjacent
     rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
