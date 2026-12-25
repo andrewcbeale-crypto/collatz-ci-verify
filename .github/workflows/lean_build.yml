@@ -1,4 +1,4 @@
-﻿name: Lean 4 Build & Purist Kernel Audit
+name: Lean 4 Build & Purist Kernel Audit
 
 on:
   push:
@@ -17,11 +17,12 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build: false
-          update-manifest: true
+          auto-config: false
 
       - name: Build Lean 4 Project
         run: |
           set -o pipefail
+          lake update
           lake update
           lake build 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
