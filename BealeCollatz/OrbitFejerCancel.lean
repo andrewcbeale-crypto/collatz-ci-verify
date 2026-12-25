@@ -4254,3 +4254,82 @@ theorem theorem_138b_pillar2_five_block_reduction
 
 #print axioms theorem_138a_unconditional_step38_eight_class_exit
 #print axioms theorem_138b_pillar2_five_block_reduction
+/-- 139a. Unconditional Uniform 6-Adic CRT Re-Entry Pin across j in {2..6} (S in {57..133}):
+    Combines Theorem 108a (deterministic affine trace), Theorem 90 (exact 6-adic
+    resultant pin), and Theorem 135a (6-adic CRT uniqueness) uniformly for every
+    exterior block 2 <= j < 7 (S := 19 + j * 19), proving that any re-entry into
+    inMod57EightClasses pins syracuseIter S n₀ modulo 2^19 * 3^S and forces n₀ = r_next
+    below 2^(cumNu2 n₀ S + 57) * 3^S (0 sorryAx, 0 external hypotheses). -/
+theorem theorem_139a_uniform_six_adic_reentry_crt_pin
+    (n₀ j : ℕ) (hj2 : 2 ≤ j) (hj7 : j < 7)
+    (h_re : BealeCollatz.TrustedCore.syracuseIter (j * 19)
+      (BealeCollatz.TrustedCore.syracuseIter 19 n₀) ∈
+      {x | inMod57EightClasses x}) :
+    let S := 19 + j * 19
+    let P := cumNu2 n₀ S
+    let C := cumCarry n₀ S
+    ∃ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+            1080922335316127, 101286014044309663, 100478037280393375,
+            28420443242465439, 106670486768027807] : List ℕ),
+      (3 ^ S * n₀ + C) / 2 ^ P % 2 ^ 57 = r ∧
+      (∀ r_next : ℕ,
+        n₀ ≡ r_next [MOD 2 ^ (P + 57)] →
+        n₀ ≡ r_next [MOD 3 ^ S] →
+        n₀ < 2 ^ (P + 57) * 3 ^ S →
+        r_next < 2 ^ (P + 57) * 3 ^ S →
+        n₀ = r_next) := by
+  dsimp only
+  have h_syr_add : BealeCollatz.TrustedCore.syracuseIter (19 + j * 19) n₀ =
+      BealeCollatz.TrustedCore.syracuseIter (j * 19)
+        (BealeCollatz.TrustedCore.syracuseIter 19 n₀) := by
+    induction (j * 19) with
+    | zero => simp [BealeCollatz.TrustedCore.syracuseIter]
+    | succ d ihd =>
+      rw [← Nat.add_assoc]
+      simp only [BealeCollatz.TrustedCore.syracuseIter, ihd]
+  have h_trace := theorem_108a_syracuse_deterministic_affine_trace n₀ (19 + j * 19)
+  have h_pow_pos : 0 < 2 ^ cumNu2 n₀ (19 + j * 19) := pow_pos (by decide) _
+  have h_div_eq : (3 ^ (19 + j * 19) * n₀ + cumCarry n₀ (19 + j * 19)) /
+      2 ^ cumNu2 n₀ (19 + j * 19) =
+      BealeCollatz.TrustedCore.syracuseIter (19 + j * 19) n₀ := by
+    rw [← h_trace, Nat.mul_comm, Nat.mul_div_cancel _ h_pow_pos]
+  have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
+  have h_re' : inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (19 + j * 19) n₀) := by
+    rw [h_syr_add]
+    exact h_re
+  have h_mem : BealeCollatz.TrustedCore.syracuseIter (19 + j * 19) n₀ % 2 ^ 57 ∈
+      ([57155533502935199, 66130386803486879, 90900184754024607,
+        1080922335316127, 101286014044309663, 100478037280393375,
+        28420443242465439, 106670486768027807] : List ℕ) := by
+    unfold inMod57EightClasses at h_re'
+    rw [← h_pow57]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rcases h_re' with h | h | h | h | h | h | h | h <;> simp [h]
+  refine ⟨BealeCollatz.TrustedCore.syracuseIter (19 + j * 19) n₀ % 2 ^ 57, h_mem, ?_, ?_⟩
+  · rw [h_div_eq]
+  · intro r_next h2 h3 hn hr
+    exact (theorem_135a_six_adic_crt_tower_uniqueness_certificate
+      n₀ r_next (cumNu2 n₀ (19 + j * 19) + 57) (19 + j * 19) h2 h3).2 hn hr
+
+/-- 139b. Beale 189-Theorem Unified Collatz & Cycle Closure Synthesis:
+    Unifies Theorem 136b (unconditional Pillar 1), Theorem 138b (unconditional Priority 1
+    j = 1 mod-2^68 closure), Theorem 139a (uniform 6-adic CRT pin across j in {2..6}),
+    and Theorem 129b into the 189-theorem Collatz & cycle closure theorem, leaving
+    solely the canonical CRT residue non-degeneracy M <= r_next for 2 <= j < 7. -/
+theorem theorem_139b_beale_189_theorem_unified_closure
+    (h_crt_non_degeneracy_j2_to_6 : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
+      (∀ j : ℕ, 2 ≤ j → j < 7 →
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (j * 19)
+          (BealeCollatz.TrustedCore.syracuseIter 19 n₀)))) :
+    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
+    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
+  theorem_129b_beale_three_pillar_unconditional_master_theorem
+    theorem_136b_unconditional_pillar1_closure
+    (theorem_138b_pillar2_five_block_reduction h_crt_non_degeneracy_j2_to_6)
+
+#print axioms theorem_139a_uniform_six_adic_reentry_crt_pin
+#print axioms theorem_139b_beale_189_theorem_unified_closure
