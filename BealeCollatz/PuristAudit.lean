@@ -1,5 +1,3 @@
 import BealeCollatz.OrbitFejerCancel
 
-#print axioms theorem_115b_mod57_sieve_tree_soundness
-#print axioms theorem_115c_mod57_tree_certificate
 #print axioms theorem_138a_unconditional_step38_eight_class_exit
