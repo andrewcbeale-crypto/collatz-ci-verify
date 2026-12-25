@@ -445,7 +445,7 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   unfold Nat.Coprime
   constructor
   · have h1 : 3 * x + 1 = 1 + x * 3 := by ring
-  rw [Nat.gcd_comm, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
+  rw [Nat.add_comm (3 * x) 1, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
   · have h2 : 3 * x + 1 = 1 + 3 * x := by ring
   rw [Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
 
@@ -515,7 +515,6 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List ℕ) :
   constructor
   · simp [sumP]; ring
   simp only [foldState, List.append_assoc, List.foldl_append]
-    simp only [foldState, List.append_assoc, List.foldl_append]
     /-- Single compressed upward step `C_up(x) = (3x + 1) / 2`. -/
 def climbStep (x : ℕ) : ℕ :=
   (3 * x + 1) / 2
@@ -584,6 +583,7 @@ def nextBlockMod19 (r q : ℕ) : ℕ :=
   else if r = 520351 then ((14348907 * q) / 2 + 7120595) % 524288
   else (14348907 * q + 6338081) % 524288
 
+set_option maxHeartbeats 800000 in
 theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
     (q % 2 = 0 → inSurvivingMod19Pool (nextBlockMod19 258207 q) → inMod38FiveEdges (q * 524288 + 258207)) ∧
     (q % 2 = 0 → inSurvivingMod19Pool (nextBlockMod19 520351 q) → inMod38FiveEdges (q * 524288 + 520351)) ∧
