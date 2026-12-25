@@ -1975,15 +1975,15 @@ theorem theorem_115b_mod57_tree_soundness
           have : 2 ^ B ≤ 2 ^ (B + 1) := Nat.pow_le_pow_right (by decide) (by omega)
           omega
         rw [Nat.mod_eq_of_lt hr_lt1] at h_left
-        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd h_ver.1 n₀ h_left h_not57
+        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd ((Bool.and_eq_true _ _).mp h_ver).1 n₀ h_left h_not57
       · have hr_lt2 : r + 2 ^ B < 2 ^ (B + 1) := by rw [pow_succ']; omega
         rw [Nat.mod_eq_of_lt hr_lt2] at h_right
         have hr2_odd : Odd (r + 2 ^ B) := by
           obtain ⟨q, rfl⟩ := hr_odd
-          have h2_even : Even (2 ^ B) := even_two_pow.mpr (by omega)
+          have h2_even : Even (2 ^ B) := Nat.even_pow.mpr ⟨even_two, by omega⟩
           obtain ⟨p, hp⟩ := h2_even
           exact ⟨q + p, by omega⟩
-        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 n₀ h_right h_not57
+        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd ((Bool.and_eq_true _ _).mp h_ver).2 n₀ h_right h_not57
 
 /-- 115c. Kernel-Verified Pruned mod 2^57 Residue-Tree Certificate (Purist decide):
     Evaluates the pruned 2-adic residue tree up to depth 57 via standard Lean
@@ -2462,15 +2462,15 @@ theorem theorem_122a_mod57_ext31_tree_soundness
           have : 2 ^ B ≤ 2 ^ (B + 1) := Nat.pow_le_pow_right (by decide) (by omega)
           omega
         rw [Nat.mod_eq_of_lt hr_lt1] at h_left
-        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd h_ver.1 y h_left h_not57
+        exact ih (B + 1) r (by omega) (by omega) hr_lt1 hr_odd ((Bool.and_eq_true _ _).mp h_ver).1 y h_left h_not57
       · have hr_lt2 : r + 2 ^ B < 2 ^ (B + 1) := by rw [pow_succ']; omega
         rw [Nat.mod_eq_of_lt hr_lt2] at h_right
         have hr2_odd : Odd (r + 2 ^ B) := by
           obtain ⟨q, rfl⟩ := hr_odd
-          have h2_even : Even (2 ^ B) := even_two_pow.mpr (by omega)
+          have h2_even : Even (2 ^ B) := Nat.even_pow.mpr ⟨even_two, by omega⟩
           obtain ⟨p, hp⟩ := h2_even
           exact ⟨q + p, by omega⟩
-        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd h_ver.2 y h_right h_not57)
+        exact ih (B + 1) (r + 2 ^ B) (by omega) (by omega) hr_lt2 hr2_odd ((Bool.and_eq_true _ _).mp h_ver).2 y h_right h_not57
 
 /-- 122b. Kernel-Verified Exterior 31-Halving Certificate & Complete Stay-Outside Closure:
     Evaluates verifyMod57Ext31Tree 56 1 1 = true via purist kernel decide and wires
