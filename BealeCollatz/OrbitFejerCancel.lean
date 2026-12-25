@@ -369,12 +369,12 @@ theorem theorem_64_six_adic_congruence_lock (m P_m I_m x_0 C_m : ℕ)
   · rw [← h_traj]
     push_cast
     have h0 : ((2 : ZMod (2 ^ P_m)) ^ P_m) = 0 := by
-      positivity
+    norm_cast; exact ZMod.natCast_self (2 ^ P_m)
     rw [h0, zero_mul]
   · rw [h_traj]
     push_cast
     have h0 : ((3 : ZMod (3 ^ m)) ^ m) = 0 := by
-  exact pow_ne_zero m (by norm_num)
+    norm_cast; exact ZMod.natCast_self (3 ^ m)
     rw [h0, zero_mul, zero_add]
   · exact Nat.Coprime.pow P_m m (by decide)
 
@@ -445,9 +445,9 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   unfold Nat.Coprime
   constructor
   · have h1 : 3 * x + 1 = 1 + x * 3 := by ring
-  rw [Nat.gcd_comm, Nat.add_comm 1, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
+  rw [Nat.gcd_comm, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
   · have h2 : 3 * x + 1 = 1 + 3 * x := by ring
-  rw [Nat.gcd_comm, Nat.add_comm 1, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
+  rw [Nat.gcd_comm, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
 
 theorem perturbation_ceiling_cleared (m C_m x_0 : ℕ)
     (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 ≤ x_0) :
@@ -516,14 +516,6 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List ℕ) :
   · simp [sumP]; ring
   · unfold C_poly
     simp only [foldState, List.append_assoc, List.foldl_append]
-  simp only [foldState, List.append_assoc, List.foldl_append]
-    have h12 : foldState (1 :: 2 :: []) = (5, 3) := by unfold foldState; decide
-    have h21 : foldState (2 :: 1 :: []) = (7, 3) := by unfold foldState; decide
-    rw [h12, h21, foldState_snd]
-    simp only [List.length_cons, List.length_nil]
-    have h_pow : 2 ^ (sumP pref + 1) = 2 ^ sumP pref * 2 := by ring
-    rw [h_pow]
-    ring
     /-- Single compressed upward step `C_up(x) = (3x + 1) / 2`. -/
 def climbStep (x : ℕ) : ℕ :=
   (3 * x + 1) / 2
@@ -545,7 +537,8 @@ theorem climbStep_mersenne_block (M k : ℕ) (hM : 1 ≤ M) :
       have : 1 ≤ 2 ^ k := Nat.one_le_pow k 2 (by decide)
       nlinarith
     zify [h_pos, h_m3]
-  simp only [h_pow, Nat.cast_mul, Nat.cast_ofNat]
+  have h_pow_z : ((2 : ℤ) ^ (k + 1)) = (2 : ℤ) ^ k * 2 := by exact_mod_cast h_pow
+  rw [h_pow_z]
   ring
   rw [h_lin]
   omega
@@ -597,8 +590,8 @@ theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
     (inSurvivingMod19Pool (nextBlockMod19 231583 q) → inMod38FiveEdges (q * 524288 + 231583)) := by
   unfold inSurvivingMod19Pool nextBlockMod19 inMod38FiveEdges
   refine ⟨?_, ?_, ?_⟩ <;> intro h1
-  · intro h2; simp at h2; omega
-  · intro h2; simp at h2; omega
+  · intro h2; simp at h2; split_ifs at h2 <;> omega
+  · intro h2; simp at h2; split_ifs at h2 <;> omega
   · simp at h1; omega
 
 
