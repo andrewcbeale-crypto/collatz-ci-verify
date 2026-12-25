@@ -360,6 +360,8 @@ theorem theorem_63_tribinic_climb_lock (u : ℕ) :
 
 /-- **Beale Theorem 64 (Joint 6-Adic `ℤ_2 × ℤ_3` Congruence Lock)**:
     Simultaneously locks `x_0 (mod 2^{P_m})` and `I_m (mod 3^m)` with `gcd(2^{P_m}, 3^m) = 1`. -/
+abbrev reachesOne (n : ℕ) : Prop := ∃ k : ℕ, collatzIter k n = 1
+
 theorem theorem_64_six_adic_congruence_lock (m P_m I_m x_0 C_m : ℕ)
     (h_traj : 2 ^ P_m * I_m = 3 ^ m * x_0 + C_m) :
     (((3 ^ m * x_0 + C_m : ℕ) : ZMod (2 ^ P_m)) = 0) ∧
@@ -368,13 +370,11 @@ theorem theorem_64_six_adic_congruence_lock (m P_m I_m x_0 C_m : ℕ)
   refine ⟨?_, ?_, ?_⟩
   · rw [← h_traj]
     push_cast
-    have h0 : ((2 : ZMod (2 ^ P_m)) ^ P_m) = 0 := by
-    norm_cast; exact ZMod.natCast_self (2 ^ P_m)
+    have h0 : ((2 : ZMod (2 ^ P_m)) ^ P_m) = 0 := by norm_cast; exact ZMod.natCast_self (2 ^ P_m)
     rw [h0, zero_mul]
   · rw [h_traj]
     push_cast
-    have h0 : ((3 : ZMod (3 ^ m)) ^ m) = 0 := by
-    norm_cast; exact ZMod.natCast_self (3 ^ m)
+    have h0 : ((3 : ZMod (3 ^ m)) ^ m) = 0 := by norm_cast; exact ZMod.natCast_self (3 ^ m)
     rw [h0, zero_mul, zero_add]
   · exact Nat.Coprime.pow P_m m (by decide)
 
@@ -447,7 +447,7 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   · have h1 : 3 * x + 1 = 1 + x * 3 := by ring
   rw [Nat.gcd_comm, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
   · have h2 : 3 * x + 1 = 1 + 3 * x := by ring
-  rw [Nat.gcd_comm, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
+  simp [Nat.gcd_add_mul_right_right]
 
 theorem perturbation_ceiling_cleared (m C_m x_0 : ℕ)
     (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 ≤ x_0) :
@@ -590,8 +590,8 @@ theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
     (inSurvivingMod19Pool (nextBlockMod19 231583 q) → inMod38FiveEdges (q * 524288 + 231583)) := by
   unfold inSurvivingMod19Pool nextBlockMod19 inMod38FiveEdges
   refine ⟨?_, ?_, ?_⟩ <;> intro h1
-  · intro h2; simp at h2; split_ifs at h2 <;> omega
-  · intro h2; simp at h2; split_ifs at h2 <;> omega
+  · intro h2; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
+  · intro h2; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
   · simp at h1; omega
 
 
