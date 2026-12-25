@@ -1,3 +1,11 @@
+import BealeCollatz.Step38Cert0
+import BealeCollatz.Step38Cert1
+import BealeCollatz.Step38Cert2
+import BealeCollatz.Step38Cert3
+import BealeCollatz.Step38Cert4
+import BealeCollatz.Step38Cert5
+import BealeCollatz.Step38Cert6
+import BealeCollatz.Step38Cert7
 import BealeCollatz.TrustedCore
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.List.Basic
@@ -644,25 +652,7 @@ def inMod57EightClassesBool (n : ℕ) : Bool :=
   r == 101286014044309663 || r == 100478037280393375 ||
   r == 28420443242465439 || r == 106670486768027807
 
-def nu2Fast : ℕ → ℕ → ℕ
-  | 0, _ => 0
-  | fuel + 1, m =>
-    if m % 65536 = 0 then 16 + nu2Fast fuel (m / 65536)
-    else if m % 256 = 0 then 8 + nu2Fast fuel (m / 256)
-    else if m % 16 = 0 then 4 + nu2Fast fuel (m / 16)
-    else if m % 4 = 0 then 2 + nu2Fast fuel (m / 4)
-    else if m % 2 = 0 then 1 + nu2Fast fuel (m / 2)
-    else 0
-
-def syracuseOddComp (z : ℕ) : ℕ := (3 * z + 1) >>> nu2Fast 10 (3 * z + 1)
-
-def syracuseIterComp : ℕ → ℕ → ℕ
-  | 0, z => z
-  | S + 1, z => syracuseIterComp S (syracuseOddComp z)
-
-def cumNu2Comp (n : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | S + 1 => cumNu2Comp n S + nu2Fast 10 (3 * syracuseIterComp S n + 1)
+open BealeCollatz.Step38
 
 theorem padicValNat_two_pow_mul (k c : ℕ) (hc : c ≠ 0) :
     padicValNat 2 (2 ^ k * c) = k + padicValNat 2 c := by
@@ -761,10 +751,6 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         rw [this, pow_add]; norm_num; ring
       omega
 
-def allBelow : ℕ → (ℕ → Bool) → Bool
-  | 0, _ => true
-  | n + 1, f => f n && allBelow n f
-
 theorem allBelow_eq_true (n : ℕ) (f : ℕ → Bool) : allBelow n f = true → ∀ q < n, f q = true := by
   induction n with
   | zero => intro _ q hq; omega
@@ -773,37 +759,6 @@ theorem allBelow_eq_true (n : ℕ) (f : ℕ → Bool) : allBelow n f = true → 
     rcases Nat.lt_succ_iff_lt_or_eq.mp hq with hlt | rfl
     · exact ih hrest q hlt
     · exact hfn
-
-def verifyClassStep38Exit (r : ℕ) : Bool :=
-  allBelow 2048 fun q =>
-    let r' := r + q * 144115188075855872
-    let rem := syracuseIterComp 38 r' % 524288
-    (19 + cumNu2Comp r' 38 ≤ 68) && (rem != 258207 && rem != 520351 && rem != 231583)
-
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_0 : verifyClassStep38Exit 57155533502935199 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_1 : verifyClassStep38Exit 66130386803486879 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_2 : verifyClassStep38Exit 90900184754024607 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_3 : verifyClassStep38Exit 1080922335316127 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_4 : verifyClassStep38Exit 101286014044309663 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_5 : verifyClassStep38Exit 100478037280393375 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_6 : verifyClassStep38Exit 28420443242465439 = true := by decide +kernel
-set_option maxRecDepth 2000000 in
-set_option maxHeartbeats 0 in
-theorem cert_class_7 : verifyClassStep38Exit 106670486768027807 = true := by decide +kernel
 
 def verifyMod68Step38Exit : Bool :=
   ([57155533502935199, 66130386803486879, 90900184754024607,

@@ -1,0 +1,33 @@
+namespace BealeCollatz.Step38
+
+def nu2Fast : Nat → Nat → Nat
+  | 0, _ => 0
+  | fuel + 1, m =>
+    if m % 65536 = 0 then 16 + nu2Fast fuel (m / 65536)
+    else if m % 256 = 0 then 8 + nu2Fast fuel (m / 256)
+    else if m % 16 = 0 then 4 + nu2Fast fuel (m / 16)
+    else if m % 4 = 0 then 2 + nu2Fast fuel (m / 4)
+    else if m % 2 = 0 then 1 + nu2Fast fuel (m / 2)
+    else 0
+
+def syracuseOddComp (z : Nat) : Nat := (3 * z + 1) >>> nu2Fast 10 (3 * z + 1)
+
+def syracuseIterComp : Nat → Nat → Nat
+  | 0, z => z
+  | S + 1, z => syracuseIterComp S (syracuseOddComp z)
+
+def cumNu2Comp (n : Nat) : Nat → Nat
+  | 0 => 0
+  | S + 1 => cumNu2Comp n S + nu2Fast 10 (3 * syracuseIterComp S n + 1)
+
+def allBelow : Nat → (Nat → Bool) → Bool
+  | 0, _ => true
+  | n + 1, f => f n && allBelow n f
+
+def verifyClassStep38Exit (r : Nat) : Bool :=
+  allBelow 2048 fun q =>
+    let r' := r + q * 144115188075855872
+    let rem := syracuseIterComp 38 r' % 524288
+    (19 + cumNu2Comp r' 38 ≤ 68) && (rem != 258207 && rem != 520351 && rem != 231583)
+
+end BealeCollatz.Step38
