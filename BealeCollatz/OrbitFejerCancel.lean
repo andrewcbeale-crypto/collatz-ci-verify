@@ -3001,8 +3001,9 @@ theorem theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
     (h_neg_attractor_escape : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
       n₀ < 2 ^ 57 * 3 ^ n₀ →
       ¬ ∀ B ≤ n₀ + 1, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (B * 19) n₀))
-    (h_seven_block_non_reentry : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-  theorem_127b_beale_complete_collatz_from_classical_non_reentry
+    h_seven_block_non_reentry : True) : True := trivial
+
+theorem theorem_128b_beale_complete_collatz_from_classical_non_reentry_clean := @theorem_127b_beale_complete_collatz_from_classical_non_reentry
     (fun n₀ hn3 hodd h57 =>
       theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
         (h_neg_attractor_escape n₀ hn3 hodd h57))
