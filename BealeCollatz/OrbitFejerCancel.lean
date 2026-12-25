@@ -829,62 +829,6 @@ theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
 
 
 
-/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
-theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
-    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
-  refine ⟨?_, ?_, ?_⟩ <;> omega
-
-/-- 92. Exact 6-Adic CRT Modulus Surplus Across Any < 7k Re-Entry Cycle (L >= 1) -/
-theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
-    2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) := by
-  have h16 : 2 ^ 25 < 3 ^ 16 := by norm_num
-  have h19 : 2 ^ 30 < 3 ^ 19 := by norm_num
-  have hk_pow : (2 ^ 25) ^ k < (3 ^ 16) ^ k := Nat.pow_lt_pow_left h16 (by omega)
-  have hL_pow : (2 ^ 30) ^ L < (3 ^ 19) ^ L := Nat.pow_lt_pow_left h19 (by omega)
-  have h3_split : 3 ^ (16 * k + 19 * L) = (3 ^ 16) ^ k * (3 ^ 19) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h2_split : 2 ^ (25 * k + 30 * L) = (2 ^ 25) ^ k * (2 ^ 30) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h3_gt : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
-    rw [h2_split, h3_split]
-    exact Nat.mul_lt_mul'' hk_pow hL_pow
-  have hexp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
-  have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
-    Nat.pow_le_pow_right (by norm_num) hexp_le
-  rw [pow_add] at h2_mono
-  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
-
-
-
-/-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
-theorem theorem_91_no_positive_integer_boost_fixed_points (n : ℕ) :
-    43046721 * n + 10600105 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 7120595 ≠ 2 ^ 20 * n ∧
-    14348907 * n + 6338081 ≠ 2 ^ 19 * n := by
-  refine ⟨?_, ?_, ?_⟩ <;> omega
-
-/-- 92. Exact 6-Adic CRT Modulus Surplus Across Any < 7k Re-Entry Cycle (L >= 1) -/
-theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : ℕ) (hk : 1 ≤ k) (hL : 1 ≤ L) :
-    2 ^ (45 * k + 80) < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) := by
-  have h16 : 2 ^ 25 < 3 ^ 16 := by norm_num
-  have h19 : 2 ^ 30 < 3 ^ 19 := by norm_num
-  have hk_pow : (2 ^ 25) ^ k < (3 ^ 16) ^ k := Nat.pow_lt_pow_left h16 (by omega)
-  have hL_pow : (2 ^ 30) ^ L < (3 ^ 19) ^ L := Nat.pow_lt_pow_left h19 (by omega)
-  have h3_split : 3 ^ (16 * k + 19 * L) = (3 ^ 16) ^ k * (3 ^ 19) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h2_split : 2 ^ (25 * k + 30 * L) = (2 ^ 25) ^ k * (2 ^ 30) ^ L := by
-    rw [pow_add, pow_mul, pow_mul]
-  have h3_gt : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
-    rw [h2_split, h3_split]
-    exact Nat.mul_lt_mul'' hk_pow hL_pow
-  have hexp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
-  have h2_mono : 2 ^ (45 * k + 80) ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
-    Nat.pow_le_pow_right (by norm_num) hexp_le
-  rw [pow_add] at h2_mono
-  exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
-
 
 
 /-- 93. Magnitude-Scaled Stage-N (19N-Bit) Gate Capture for Any B0-Bit Integer -/
@@ -963,34 +907,6 @@ theorem theorem_99_exponent_x_gate_scaling (x n : ℕ) (hn : n < 2 ^ (x + 1)) :
   refine ⟨(theorem_93_magnitude_scaled_stage_n_capture (x + 1) n hn).1, ?_⟩
   exact theorem_98_arbitrary_stage_exponential_collapse k (by omega)
 
-
-
-/-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
-theorem theorem_97_mod76_funnel_and_k3_burnoff (n P3 C3 : ℕ) (hn : 2 ≤ n)
-    (hP3 : 711 ≤ P3) (hC3 : C3 < 3 ^ 447) :
-    11 < 2 ^ 75 ∧ (3 ^ 447 * n + C3) / 2 ^ P3 < n := by
-  refine ⟨by norm_num, ?_⟩
-  simpa using theorem_85_explicit_seven_to_one_burnoff_descent 3 n P3 C3 (by norm_num) hn hP3 hC3
-
-/-- 98. Arbitrary-Stage k Linear-vs-Exponential Collapse: 3k - 1 < 2^(19k - 1) for all k >= 1 -/
-theorem theorem_98_arbitrary_stage_exponential_collapse (k : ℕ) (hk : 1 ≤ k) :
-    3 * k - 1 < 2 ^ (19 * k - 1) := by
-  induction k, hk using Nat.le_induction with
-  | base => norm_num
-  | succ m hm ih =>
-    have hpow : 2 ^ (19 * (m + 1) - 1) = 2 ^ 19 * 2 ^ (19 * m - 1) := by
-      have heq : 19 * (m + 1) - 1 = 19 + (19 * m - 1) := by omega
-      rw [heq, pow_add]
-    rw [hpow]
-    omega
-
-/-- 99. Direct Gate Scaling k(x) = x/19 + 1 for Starting Magnitude 2^x <= n < 2^(x+1) -/
-theorem theorem_99_exponent_x_gate_scaling (x n : ℕ) (hn : n < 2 ^ (x + 1)) :
-    let k := x / 19 + 1
-    n < 2 ^ (19 * k) ∧ 3 * k - 1 < 2 ^ (19 * k - 1) := by
-  intro k
-  refine ⟨(theorem_93_magnitude_scaled_stage_n_capture (x + 1) n hn).1, ?_⟩
-  exact theorem_98_arbitrary_stage_exponential_collapse k (by omega)
 
 /-- 100. General Stage-n (mod 2^(19n)) Elimination & Burn-Off Law for All n >= 2 (1 to Infinity) -/
 theorem theorem_100_general_stage_n_elimination_law (stage N0 P C : ℕ)
@@ -1226,33 +1142,6 @@ theorem theorem_105b_non_descending_halving_ceiling
   have h5 : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
   omega
 
-/-- 105a. 7-Block Outside Exit Halving Surplus (246k >= 237k):
-    Combining minimum inside boost halvings (29 * k) with 7 outside blocks
-    each contributing >= 31 halvings (Theorem 79) yields 246 * k >= 237 * k
-    halvings, beating the Theorem 85 burn-off threshold with a +9k cushion. -/
-theorem theorem_105a_seven_block_halving_surplus
-    (k P_in P_out : ℕ) (hk : 1 ≤ k)
-    (h_in : 29 * k ≤ P_in) (h_out : 7 * (31 * k) ≤ P_out) :
-    237 * k ≤ P_in + P_out := by
-  omega
-
-/-- 105b. Non-Descending Climb Halving Ceiling (2^P <= 3^S):
-    Along any classical trajectory prefix where n₀ <= collatzIter t n₀
-    with 2 <= n₀ and C < 3^S, the affine trace 2^P * collatzIter t n₀ = 3^S * n₀ + C
-    forces 2^P <= 3^S automatically. -/
-theorem theorem_105b_non_descending_halving_ceiling
-    (n₀ x S P C : ℕ)
-    (hn : 2 ≤ n₀) (hx : n₀ ≤ x) (hC : C < 3 ^ S)
-    (h_trace : 2 ^ P * x = 3 ^ S * n₀ + C) :
-    2 ^ P ≤ 3 ^ S := by
-  have h1 : 2 ^ P * n₀ ≤ 2 ^ P * x := Nat.mul_le_mul_left (2 ^ P) hx
-  have h2 : 3 ^ S * n₀ + C < 3 ^ S * n₀ + 3 ^ S := Nat.add_lt_add_left hC (3 ^ S * n₀)
-  have h3 : 2 ^ P * n₀ < 3 ^ S * n₀ + 3 ^ S := by omega
-  by_contra h_not
-  push_neg at h_not
-  have h4 : (3 ^ S + 1) * n₀ ≤ 2 ^ P * n₀ := Nat.mul_le_mul_right n₀ h_not
-  have h5 : (3 ^ S + 1) * n₀ = 3 ^ S * n₀ + n₀ := by ring
-  omega
 
 /-- Helper: Composition of classical Collatz iterates. -/
 theorem collatzIter_add (a b n : ℕ) :
@@ -1790,36 +1679,6 @@ theorem theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
     exact (theorem_113a_zero_cliff_exit_witness n₀ k cycleParams hk h_valid h_in h_out).2
   exact theorem_113b_complete_unconditional_collatz_and_cycle_closure h_inside h_outside
 
-/-- 114b. Complete Largest-Power-of-2 (cumNu2) & Zero-Cliff Master Closure:
-    Wires Theorem 114a (3^S < 2^(cumNu2 n₀ S) => strict collatzIter descent)
-    directly into the outside-mod-2^57 sieve branch and combines it with the
-    zero-cliff CRT horizon exit witness (Theorem 113a) inside Theorem 113b to
-    prove Lemma A, Lemma B, and global 1 -> infinity Collatz convergence. -/
-theorem theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
-    (h_mod57_nu2_surplus : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
-      ∃ S : ℕ, 1 ≤ S ∧ 3 ^ S < 2 ^ cumNu2 n₀ S)
-    (h_zero_cliff_witness : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-      ∃ (k : ℕ) (cycleParams : ℕ → ℕ × ℕ),
-        1 ≤ k ∧
-        (∀ i : ℕ, 1 ≤ (cycleParams i).1 ∧ 1 ≤ (cycleParams i).2) ∧
-        29 * k ≤ cumNu2 n₀ (19 * k) ∧
-        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
-    (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
-    (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
-  have h_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
-      ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
-    intro n₀ hn3 hodd h_not57
-    obtain ⟨S, hS, h_pow⟩ := h_mod57_nu2_surplus n₀ hn3 hodd h_not57
-    exact (theorem_114a_syracuse_descent_of_two_pow_gt_three_pow n₀ S hn3 hodd hS h_pow).2
-  have h_inside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
-      ∃ k : ℕ, 1 ≤ k ∧
-        29 * k ≤ cumNu2 n₀ (19 * k) ∧
-        7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k) := by
-    intro n₀ hn3 hodd h57
-    obtain ⟨k, cycleParams, hk, h_valid, h_in, h_out⟩ := h_zero_cliff_witness n₀ hn3 hodd h57
-    exact (theorem_113a_zero_cliff_exit_witness n₀ k cycleParams hk h_valid h_in h_out).2
-  exact theorem_113b_complete_unconditional_collatz_and_cycle_closure h_inside h_outside
 
 /-- Helper: If 2^v divides m and 2^(v+1) does not divide m (for m != 0), then nu2 m = v. -/
 theorem nu2_eq_of_dvd_not_dvd (m v : ℕ) (hm : m ≠ 0)
