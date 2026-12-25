@@ -754,6 +754,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x)
     (by norm_num : 524288 ∣ 144115188075855872)
   rw [← h_mod57_19] at h_congr
+  dsimp [r'] at hr'_not_mem h_congr
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
   rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; omega)
   set r' := x % 2 ^ 57 + q * 144115188075855872
