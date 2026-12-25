@@ -53,7 +53,6 @@ theorem verifyRange_append (r a b s : Nat) :
       cases ha
     | true =>
       rw [hchk] at ha
-      dsimp only
       have h_eq : s + (a + 1) = (s + 1) + a := by
         rw [← Nat.add_assoc, Nat.add_assoc s 1 a]
       rw [h_eq] at hb
