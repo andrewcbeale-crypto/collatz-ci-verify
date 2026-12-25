@@ -1770,6 +1770,8 @@ theorem theorem_100_general_stage_n_elimination_law (stage N0 P C : ℕ)
 
 end BealeCollatz.Theorems54to74
 
+open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74 BealeCollatz.Door4Closure
+
 /-- 101a. Relative Wiggle-Room Quotient Collapse:
     Across m chained < 7k short-fall cycles, the compounded 6-adic CRT lock modulus
     M_m grows by at least 2^(45k + 80) >= 2^125 per cycle (Theorem 92), shrinking
