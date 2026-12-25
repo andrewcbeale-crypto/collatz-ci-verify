@@ -1,1 +1,0 @@
-set_option maxRecDepth 2000000
