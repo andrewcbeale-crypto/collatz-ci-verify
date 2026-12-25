@@ -521,6 +521,10 @@ def cumNu2 (n : ℕ) : ℕ → ℕ
   | 0 => 0
   | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
 
+def cumNu2 (n : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
+
 theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     (h_cong : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) :
     cumNu2 n₀ S = cumNu2 r S ∧
@@ -602,6 +606,7 @@ def verifyMod68Step38Exit : Bool :=
       decide (19 + cumNu2 r' 38 ≤ 68 ∧
         BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ∉ ([258207, 520351, 231583] : List ℕ))
 
+set_option maxRecDepth 200000 in
 set_option maxRecDepth 200000 in
 set_option maxRecDepth 200000 in
 /-- 138a. Unconditional Two-Block Exterior Exit (Priority 1 / j = 1 / S = 38 Closure):
