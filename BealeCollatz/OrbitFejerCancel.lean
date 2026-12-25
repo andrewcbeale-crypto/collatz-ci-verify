@@ -513,6 +513,10 @@ open BealeCollatz.TrustedCore
     For any odd residue r and any step count S, if n₀ ≡ r (mod 2^(1 + cumNu2 r S))
     (in particular whenever n₀ ≡ r (mod 2^57) and cumNu2 r S <= 56), then
     cumNu2 n₀ S = cumNu2 r S holds identically for all n₀. -/
+def cumNu2 (n : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
+
 theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     (h_cong : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) :
     cumNu2 n₀ S = cumNu2 r S ∧
@@ -594,6 +598,7 @@ def verifyMod68Step38Exit : Bool :=
       decide (19 + cumNu2 r' 38 ≤ 68 ∧
         BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ∉ ([258207, 520351, 231583] : List ℕ))
 
+set_option maxRecDepth 200000 in
 /-- 138a. Unconditional Two-Block Exterior Exit (Priority 1 / j = 1 / S = 38 Closure):
     Certifies via Lean 4 kernel decide on all 16,384 mod-2^68 lifts + Theorem 115a
     that ¬ inMod57EightClasses (syracuseIter 38 x) holds unconditionally for EVERY
@@ -609,8 +614,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
                                 1080922335316127, 101286014044309663, 100478037280393375,
                                 28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
-    rw [← h_pow57]
-    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rw [← h_pow57] at hx; simp only [List.mem_cons, List.not_mem_nil, or_false]
     rcases hx with h | h | h | h | h | h | h | h <;> simp [h]
   set q := (x / 2 ^ 57) % 2048
   have hq : q ∈ List.range 2048 := List.mem_range.mpr (Nat.mod_lt _ (by decide))
