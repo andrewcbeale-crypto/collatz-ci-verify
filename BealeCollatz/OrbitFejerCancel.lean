@@ -447,7 +447,7 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   · have h1 : 3 * x + 1 = 1 + x * 3 := by ring
   rw [Nat.gcd_comm, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
   · have h2 : 3 * x + 1 = 1 + 3 * x := by ring
-  simp [Nat.gcd_add_mul_right_right]
+  rw [Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
 
 theorem perturbation_ceiling_cleared (m C_m x_0 : ℕ)
     (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 ≤ x_0) :
@@ -514,7 +514,7 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List ℕ) :
       C_poly (pref ++ (1 :: 2 :: []) ++ suff) + 3 ^ suff.length * 2 ^ (sumP pref + 1) := by
   constructor
   · simp [sumP]; ring
-  · unfold C_poly
+  simp only [foldState, List.append_assoc, List.foldl_append]
     simp only [foldState, List.append_assoc, List.foldl_append]
     /-- Single compressed upward step `C_up(x) = (3x + 1) / 2`. -/
 def climbStep (x : ℕ) : ℕ :=
@@ -590,135 +590,9 @@ theorem theorem_75_mod38_five_edge_sieve (q : ℕ) :
     (inSurvivingMod19Pool (nextBlockMod19 231583 q) → inMod38FiveEdges (q * 524288 + 231583)) := by
   unfold inSurvivingMod19Pool nextBlockMod19 inMod38FiveEdges
   refine ⟨?_, ?_, ?_⟩ <;> intro h1
-  · intro h2; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
-  · intro h2; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
+  · intro h2; obtain ⟨m, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
+  · intro h2; obtain ⟨m, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; simp at h2; rcases h2 with h2 | h2 | h2 <;> omega
   · simp at h1; omega
-
-
-
-/-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
-def Conjecture_7_12_Mod38FiveEdgeClosure : Prop :=
-  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ∃ m < n, 1 ≤ m
-
-theorem theorem_76_global_one_to_infinity_closure
-    (h_barina_71   : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
-    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
-    (h_mod19_sieve : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n → ∃ m < n, 1 ≤ m)
-    (h_mod38_exit  : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
-    (h_conj_7_12   : Conjecture_7_12_Mod38FiveEdgeClosure) :
-    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
-  intro n hn1
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    by_cases hlt71 : n < 2 ^ 71
-    · exact h_barina_71 n hn1 hlt71
-    · have hge71 : 2 ^ 71 ≤ n := Nat.le_of_not_lt hlt71
-      rcases Nat.even_or_odd n with ⟨k, rfl⟩ | hodd
-      · have hk1 : 1 ≤ k := by omega
-        have hklt : k < k + k := by omega
-        have hstep : CollatzStep (k + k) = k := by
-          unfold CollatzStep; omega
-        rw [reachesOne_step_iff (k + k) (by omega), hstep]
-        exact ih k hklt hk1
-      · by_cases hlt72 : n < 2 ^ 72
-        · obtain ⟨m, hmlt, hm1⟩ := h_strip_71_72 n hge71 hlt72 hodd
-          exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
-        · have hge72 : 2 ^ 72 ≤ n := Nat.le_of_not_lt hlt72
-          by_cases hpool19 : inSurvivingMod19Pool n
-          · by_cases hpool38 : inMod38FiveEdges n
-            · obtain ⟨m, hmlt, hm1⟩ := h_conj_7_12 n hge72 hodd hpool38
-              exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
-            · obtain ⟨m, hmlt, hm1⟩ := h_mod38_exit n hge72 hodd hpool19 hpool38
-              exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
-          · obtain ⟨m, hmlt, hm1⟩ := h_mod19_sieve n hge72 hodd hpool19
-            exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
-
-
-
-/-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
-def Conjecture_7_12_Mod38FiveEdgeClosure : Prop :=
-  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ∃ m < n, 1 ≤ m
-
-theorem theorem_76_global_one_to_infinity_closure
-    (reachesOne : ℕ → Prop)
-    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
-    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
-    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
-    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
-    (h_mod19_sieve : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n → ∃ m < n, 1 ≤ m)
-    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
-    (h_conj_7_12 : Conjecture_7_12_Mod38FiveEdgeClosure) :
-    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    intro hn1
-    by_cases hlt71 : n < 2 ^ 71
-    · exact h_barina_71 n hn1 hlt71
-    · push_neg at hlt71
-      by_cases heven : Even n
-      · have hn2 : 2 ≤ n := by
-          have : 2 ^ 71 ≥ 2 := by norm_num
-          omega
-        have hhalf_lt : n / 2 < n := Nat.div_lt_self (by omega) (by norm_num)
-        have hhalf_pos : 1 ≤ n / 2 := Nat.div_pos hn2 (by norm_num)
-        exact h_even_step n hn2 heven (ih (n / 2) hhalf_lt hhalf_pos)
-      · have hodd : Odd n := Nat.not_even_iff_odd.mp heven
-        have hn3 : 3 ≤ n := by
-          have : 2 ^ 71 ≥ 3 := by norm_num
-          omega
-        by_cases hlt72 : n < 2 ^ 72
-        · obtain ⟨m, hm_lt, hm_pos⟩ := h_strip_71_72 n hlt71 hlt72 hodd
-          exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
-        · push_neg at hlt72
-          by_cases hpool19 : inSurvivingMod19Pool n
-          · by_cases hpool38 : inMod38FiveEdges n
-            · obtain ⟨m, hm_lt, hm_pos⟩ := h_conj_7_12 n hlt72 hodd hpool38
-              exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
-            · obtain ⟨m, hm_lt, hm_pos⟩ := h_mod38_exit n hlt72 hodd hpool19 hpool38
-              exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
-          · obtain ⟨m, hm_lt, hm_pos⟩ := h_mod19_sieve n hlt72 hodd hpool19
-            exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
-
-
-
-/-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
-def inMod57EightClasses (n : ℕ) : Prop :=
-  let r := n % 144115188075855872
-  r = 57155533502935199 ∨ r = 66130386803486879 ∨
-  r = 90900184754024607 ∨ r = 1080922335316127 ∨
-  r = 101286014044309663 ∨ r = 100478037280393375 ∨
-  r = 28420443242465439 ∨ r = 106670486768027807
-
-instance : DecidablePred inMod57EightClasses := fun n => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _ ∨ _))
-
-theorem theorem_77_mod57_inclusion (n : ℕ) (h : inMod57EightClasses n) :
-    inMod38FiveEdges n := by
-  unfold inMod57EightClasses inMod38FiveEdges at *
-  rcases h with h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 <;> omega
-
-/-- 78. Unified 1-to-Infinity Global Closure Narrowed to the 8 Mod-2^57 Classes -/
-def Conjecture_7_13_Mod57EightClassClosure : Prop :=
-  ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod57EightClasses n → ∃ m < n, 1 ≤ m
-
-theorem theorem_78_global_one_to_infinity_mod57_closure
-    (reachesOne : ℕ → Prop)
-    (h_even_step : ∀ n : ℕ, 2 ≤ n → Even n → reachesOne (n / 2) → reachesOne n)
-    (h_odd_descent : ∀ n m : ℕ, 3 ≤ n → Odd n → m < n → 1 ≤ m → reachesOne m → reachesOne n)
-    (h_barina_71 : ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → reachesOne n)
-    (h_strip_71_72 : ∀ n : ℕ, 2 ^ 71 ≤ n → n < 2 ^ 72 → Odd n → ∃ m < n, 1 ≤ m)
-    (h_mod19_sieve : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → ¬ inSurvivingMod19Pool n → ∃ m < n, 1 ≤ m)
-    (h_mod38_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inSurvivingMod19Pool n → ¬ inMod38FiveEdges n → ∃ m < n, 1 ≤ m)
-    (h_mod57_exit : ∀ n : ℕ, 2 ^ 72 ≤ n → Odd n → inMod38FiveEdges n → ¬ inMod57EightClasses n → ∃ m < n, 1 ≤ m)
-    (h_conj_7_13 : Conjecture_7_13_Mod57EightClassClosure) :
-    ∀ n : ℕ, 1 ≤ n → reachesOne n := by
-  apply theorem_76_global_one_to_infinity_closure reachesOne h_even_step h_odd_descent h_barina_71 h_strip_71_72 h_mod19_sieve h_mod38_exit
-  intro n hge72 hodd h38
-  by_cases h57 : inMod57EightClasses n
-  · exact h_conj_7_13 n hge72 hodd h57
-  · exact h_mod57_exit n hge72 hodd h38 h57
-
-
 
 /-- 79. Exact Arithmetic Contraction Floor for Outside 19-Step Blocks (2^31 > 3^19) -/
 theorem theorem_79_outside_block_strict_descent (n P C : ℕ)
