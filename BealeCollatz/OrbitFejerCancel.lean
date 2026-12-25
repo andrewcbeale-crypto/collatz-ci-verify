@@ -807,7 +807,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h_mod_lt : x % 2 ^ 57 < 2 ^ 57 := Nat.mod_lt _ (by positivity)
     have hq_lt : q < 2048 := Nat.mod_lt _ (by decide)
     have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
-    dsimp [r']; nlinarith
+    dsimp [r']; rw [← h_pow57] at h_mod_lt; nlinarith
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
     set v := padicValNat 2 (3 * z + 1)
@@ -837,9 +837,9 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
-  have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold verifyClassStep38Exit at hq_all
-  have hr'_bool := verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
-  unfold checkSingleLift at hr'_bool
+  have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold BealeCollatz.Step38.verifyClassStep38Exit at hq_all
+  have hr'_bool := BealeCollatz.Step38.verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
+  unfold BealeCollatz.Step38.checkSingleLift at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩⟩ := hr'_bool
   obtain ⟨h_it_eq, h_cum_eq, _⟩ := syracuseComp_eq_bridge r' hr'_odd hr'_lt 38 (le_refl 38)
