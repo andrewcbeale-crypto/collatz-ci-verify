@@ -783,7 +783,6 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       have h_d1 := Nat.mod_add_div x (2 ^ 57); have h_d2 := Nat.mod_add_div (x / 2 ^ 57) (2 ^ 11); omega
     rw [h_decomp]
     dsimp [r', q]
-    norm_num
   have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
       BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
     have h_in : x % 2 ^ (19 + cumNu2 r' 38) = r' % 2 ^ (19 + cumNu2 r' 38) := by
@@ -836,5 +835,5 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   unfold inMod57EightClasses at hx38
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 ∣ 144115188075855872)
   rw [← h_mod57_19] at h_congr
-  rcases hx38 with h | h | h | h | h | h | h | h <;>
-    (rw [h] at h_congr; rw [← h_congr] at hr'_not_mem; exact hr'_not_mem (by decide))
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
+  rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; omega)
