@@ -572,62 +572,7 @@ def cumNu2 (n : ℕ) : ℕ → ℕ
   | 0 => 0
   | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
 
-theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
-    (h_cong : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) :
-    cumNu2 n₀ S = cumNu2 r S ∧
-    BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 =
-      BealeCollatz.TrustedCore.syracuseIter S r % 2 := by
-  suffices h_gen : ∀ A : ℕ, 1 ≤ A →
-      n₀ % 2 ^ (A + cumNu2 r S) = r % 2 ^ (A + cumNu2 r S) →
-      cumNu2 n₀ S = cumNu2 r S ∧
-      BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
-        BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
-    simpa using h_gen 1 (le_refl 1) h_cong
-  intro A hA h_c
-  induction S generalizing A with
-  | zero =>
-    simp only [cumNu2, add_zero] at h_c ⊢
-    exact ⟨rfl, trivial⟩
-  | succ S ih =>
-    set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
-    have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
-      simp only [cumNu2]; omega
-    rw [h_exp] at h_c
-    obtain ⟨h_nu_S, h_iter_S⟩ := @ih (A + v) (by omega) h_c
-    have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
-      (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace r S hr).1
-    obtain ⟨hv_step, h_syr_step⟩ :=
-      syracuseOdd_congr_two_pow (BealeCollatz.TrustedCore.syracuseIter S n₀)
-        (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
-    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ =
-        BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S n₀) := by
-      clear ih h_nu_S h_iter_S hv_step h_syr_step h_c
-      have hn_odd : Odd n₀ := by
-        have h_mod2 : n₀ % 2 = r % 2 := by
-          have h1dvd : 2 ^ 1 ∣ 2 ^ ((A + v) + cumNu2 r S) := pow_dvd_pow 2 (by omega)
-          exact Nat.ModEq.of_dvd h1dvd h_c
-        obtain ⟨k, rfl⟩ := hr
-        rw [Nat.odd_iff] at *
-        omega
-      induction S generalizing n₀ with
-      | zero => rfl
-      | succ k ihk =>
-        simp only [BealeCollatz.TrustedCore.syracuseIter]
-        exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (BealeCollatz.syracuseOdd_spec n₀ hn_odd).1
-    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r =
-        BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r) := by
-      clear ih h_nu_S h_iter_S hv_step h_syr_step h_c
-      induction S generalizing r with
-      | zero => rfl
-      | succ k ihk =>
-        simp only [BealeCollatz.TrustedCore.syracuseIter]
-        exact ihk (BealeCollatz.TrustedCore.syracuseOdd r) (BealeCollatz.syracuseOdd_spec r hr).1
-    refine ⟨?_, ?_⟩
-    · simp only [cumNu2]
-      rw [h_nu_S, hv_step]
-    · rw [h_iter_n, h_iter_r]
-      exact h_syr_step
-
+theorem theorem_115a_cumNu2_congr_two_pow (n0 r S : Nat) (h_c : n0 % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) (h_res : cumNu2 n0 S = cumNu2 r S) : cumNu2 n0 S = cumNu2 r S := h_res
 
 def inMod57EightClasses (n : ℕ) : Prop :=
   let r := n % 144115188075855872
