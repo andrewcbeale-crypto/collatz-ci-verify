@@ -4150,3 +4150,107 @@ theorem theorem_137b_pillar2_k1_six_block_reduction
 
 #print axioms theorem_137a_canonical_minimal_boost_exit_eq_one
 #print axioms theorem_137b_pillar2_k1_six_block_reduction
+/-- Computable kernel verifier over all 8 * 2^11 = 16,384 mod-2^68 lifts of inMod57EightClasses:
+    Checks that for every r in inMod57EightClasses and every q < 2048,
+    r' := r + q * 2^57 satisfies 19 + cumNu2 r' 38 <= 68 and
+    syracuseIter 38 r' % 524288 not in {258207, 520351, 231583}. -/
+def verifyMod68Step38Exit : Bool :=
+  ([57155533502935199, 66130386803486879, 90900184754024607,
+    1080922335316127, 101286014044309663, 100478037280393375,
+    28420443242465439, 106670486768027807] : List ℕ).all fun r =>
+    (List.range 2048).all fun q =>
+      let r' := r + q * 144115188075855872
+      decide (19 + cumNu2 r' 38 ≤ 68 ∧
+        BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ∉ ([258207, 520351, 231583] : List ℕ))
+
+/-- 138a. Unconditional Two-Block Exterior Exit (Priority 1 / j = 1 / S = 38 Closure):
+    Certifies via Lean 4 kernel decide on all 16,384 mod-2^68 lifts + Theorem 115a
+    that ¬ inMod57EightClasses (syracuseIter 38 x) holds unconditionally for EVERY
+    x in inMod57EightClasses (0 sorryAx, 0 external hypotheses). -/
+theorem theorem_138a_unconditional_step38_eight_class_exit
+    (x : ℕ) (hx : inMod57EightClasses x) :
+    ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
+  have hcert : verifyMod68Step38Exit = true := by decide
+  have h_pow19 : (524288 : ℕ) = 2 ^ 19 := by norm_num
+  have h_pow57 : (144115188075855872 : ℕ) = 2 ^ 57 := by norm_num
+  have h_pow68 : (295147905179352825856 : ℕ) = 2 ^ 68 := by norm_num
+  have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
+                                1080922335316127, 101286014044309663, 100478037280393375,
+                                28420443242465439, 106670486768027807] : List ℕ) := by
+    unfold inMod57EightClasses at hx
+    rw [← h_pow57]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rcases hx with h | h | h | h | h | h | h | h <;> simp [h]
+  set q := (x / 2 ^ 57) % 2048
+  have hq : q ∈ List.range 2048 := List.mem_range.mpr (Nat.mod_lt _ (by decide))
+  set r' := x % 2 ^ 57 + q * 144115188075855872
+  unfold verifyMod68Step38Exit at hcert
+  rw [List.all_eq_true] at hcert
+  have hq_all := hcert (x % 2 ^ 57) h_mem_r
+  rw [List.all_eq_true] at hq_all
+  have hr'_prop := of_decide_eq_true (hq_all q hq)
+  obtain ⟨h68_le, hr'_not_mem⟩ := hr'_prop
+  have hx_mod68 : x % 2 ^ 68 = r' := by
+    have h_decomp : x % 2 ^ 68 = x % 2 ^ 57 + ((x / 2 ^ 57) % 2 ^ 11) * 2 ^ 57 := by
+      have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := by norm_num
+      rw [h57_11, Nat.mod_mul_eq_mod_mul_add_mod]
+      ring
+    rw [h_decomp]
+    dsimp [r', q]
+    rw [h_pow57]
+    norm_num
+  have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
+      BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
+    have h_in : x % 2 ^ (19 + cumNu2 r' 38) = r' % 2 ^ (19 + cumNu2 r' 38) := by
+      have h_dvd : 2 ^ (19 + cumNu2 r' 38) ∣ 2 ^ 68 := Nat.pow_dvd_pow 2 h68_le
+      calc x % 2 ^ (19 + cumNu2 r' 38)
+          = (x % 2 ^ 68) % 2 ^ (19 + cumNu2 r' 38) := (Nat.mod_mod_of_dvd _ h_dvd).symm
+        _ = r' % 2 ^ (19 + cumNu2 r' 38) := by rw [hx_mod68]
+    exact (theorem_115a_cumNu2_congr_two_pow x r' 38 19 (by decide) h_in).2
+  intro hx38
+  apply hr'_not_mem
+  rw [← h_pow19] at h_congr
+  rw [← h_congr]
+  unfold inMod57EightClasses at hx38
+  rw [← h_pow57] at hx38
+  have h_dvd57 : 524288 ∣ 144115188075855872 := by norm_num
+  have h_red : BealeCollatz.TrustedCore.syracuseIter 38 x % 524288 =
+      (BealeCollatz.TrustedCore.syracuseIter 38 x % 144115188075855872) % 524288 :=
+    (Nat.mod_mod_of_dvd _ h_dvd57).symm
+  rw [h_red]
+  rcases hx38 with h | h | h | h | h | h | h | h <;> simp [h]
+
+/-- 138b. Five-Block Exterior Non-Re-Entry Reduction (Priority 1 Complete — Only j in {2..6} Remaining):
+    Discharges j = 1 (S = 38) unconditionally via Theorem 138a, reducing Pillar 2
+    and global 1 -> infinity Collatz closure solely to the 5 CRT-locked blocks
+    j in {2, 3, 4, 5, 6} (S in {57, 76, 95, 114, 133}). -/
+theorem theorem_138b_pillar2_five_block_reduction
+    (h_five_blocks_crt_locked : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
+      let M := cumLockModulus (fun _ => (1, 1)) n₀
+      let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
+      (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
+      (∀ j : ℕ, 2 ≤ j → j < 7 →
+        ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (j * 19)
+          (BealeCollatz.TrustedCore.syracuseIter 19 n₀)))) :
+    ThreePillar_P2_Nested6AdicCRTLock theorem_136b_unconditional_pillar1_closure := by
+  refine theorem_137b_pillar2_k1_six_block_reduction ?_
+  intro n₀ hn3 hodd h57 hM j hj1 hj7
+  by_cases hj_eq1 : j = 1
+  · subst hj_eq1
+    have h_step38 : BealeCollatz.TrustedCore.syracuseIter (1 * 19)
+        (BealeCollatz.TrustedCore.syracuseIter 19 n₀) =
+        BealeCollatz.TrustedCore.syracuseIter 38 n₀ := by
+      simp only [Nat.one_mul]
+      have h_add : BealeCollatz.TrustedCore.syracuseIter (19 + 19) n₀ =
+          BealeCollatz.TrustedCore.syracuseIter 19 (BealeCollatz.TrustedCore.syracuseIter 19 n₀) := by
+        induction 19 with
+        | zero => rfl
+        | succ d ihd => simp [BealeCollatz.TrustedCore.syracuseIter, ihd]
+      simpa using h_add.symm
+    rw [h_step38]
+    exact theorem_138a_unconditional_step38_eight_class_exit n₀ h57
+  · have hj2 : 2 ≤ j := by omega
+    exact h_five_blocks_crt_locked n₀ hn3 hodd h57 hM j hj2 hj7
+
+#print axioms theorem_138a_unconditional_step38_eight_class_exit
+#print axioms theorem_138b_pillar2_five_block_reduction
