@@ -1,11 +1,3 @@
-import _root_.BealeCollatz.Step38Cert0
-import _root_.BealeCollatz.Step38Cert1
-import _root_.BealeCollatz.Step38Cert2
-import _root_.BealeCollatz.Step38Cert3
-import _root_.BealeCollatz.Step38Cert4
-import _root_.BealeCollatz.Step38Cert5
-import _root_.BealeCollatz.Step38Cert6
-import _root_.BealeCollatz.Step38Cert7
 import BealeCollatz.TrustedCore
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.List.Basic
