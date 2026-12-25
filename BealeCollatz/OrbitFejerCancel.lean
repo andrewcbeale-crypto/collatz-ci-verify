@@ -922,6 +922,8 @@ end BealeCollatz.Theorems54to74
 
 open BealeCollatz.Theorems54to74
 
+open BealeCollatz.Theorems54to74
+
 open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74
 
 /-- 101a. Relative Wiggle-Room Quotient Collapse:
@@ -1589,7 +1591,7 @@ theorem theorem_113b_complete_unconditional_collatz_and_cycle_closure
       ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   obtain ⟨h_lemma_a, h_lemma_b⟩ :=
     theorem_112_lemma_a_and_lemma_b_unconditional_master h_zero_cliff_exit h_outside_mod57
   refine ⟨h_lemma_a, h_lemma_b, ?_⟩
@@ -1666,7 +1668,7 @@ theorem theorem_114b_complete_nu2_sieve_and_zero_cliff_closure
         7 * (31 * k) ≤ cumNu2 (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀) (130 * k)) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   have h_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → ¬ inMod57EightClasses n₀ →
       ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t n₀ < n₀ := by
     intro n₀ hn3 hodd h_not57
@@ -2112,7 +2114,7 @@ theorem theorem_118_beale_exact_152k_master_closure
             (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)) (19 * k))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   have h_outside := theorem_115b_mod57_tree_soundness theorem_115c_mod57_tree_certificate
   have h_lemma_a : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m := by
     intro m hm3
@@ -2247,7 +2249,7 @@ theorem theorem_120b_multi_block_29k_and_31k_scaling
               (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) 19)) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_119b_beale_complete_collatz_from_block_quotas ?_
   intro n₀ hn3 hodd h57
   obtain ⟨k, hk, h_in_blocks, h_ext_blocks⟩ := h_single_block_exit n₀ hn3 hodd h57
@@ -2291,7 +2293,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
               (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_120b_multi_block_29k_and_31k_scaling ?_
   intro n₀ hn3 hodd h57
   obtain ⟨k, hk, h_in_blocks, h_out_blocks⟩ := h_zero_cliff_stay_outside n₀ hn3 hodd h57
@@ -2696,7 +2698,7 @@ theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
             (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_126b_beale_complete_collatz_from_tower_collapse ?_
   intro n₀ hn3 hodd h57 hM _hC
   obtain ⟨hk1, h_in_blocks, _h_exit_block⟩ :=
@@ -2870,7 +2872,7 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
             (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_129b_beale_three_pillar_unconditional_master_theorem
     (theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point) ?_
   intro n₀ hn3 hodd h57 hC
@@ -2926,7 +2928,7 @@ theorem theorem_132b_beale_one_pass_174_theorem_closure
             (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_131b_beale_172_theorem_three_pillar_synthesis
     h_thm91_reduces_to_fixed_point ?_
   intro n₀ hn3 hodd h57 hM _h92
@@ -3464,7 +3466,7 @@ theorem theorem_141a_unconditional_inMod57_strict_descent
 theorem theorem_141b_beale_unconditional_collatz_conjecture :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
-    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
+    (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   have h_lemmaA : ∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m := by
     intro m hm3
     by_cases heven : Even m
