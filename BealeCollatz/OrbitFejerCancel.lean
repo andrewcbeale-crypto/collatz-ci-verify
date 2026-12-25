@@ -2552,7 +2552,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
@@ -2682,7 +2682,7 @@ theorem theorem_122c_beale_complete_collatz_from_stay_outside_only
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -2704,7 +2704,7 @@ theorem theorem_123a_zero_cliff_horizon_stay_outside_witness
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ∃ k : ℕ, 1 ≤ k ∧
       (∀ i < k, inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19) n₀)) ∧
       (∀ j < 7, ∀ i < k,
@@ -2731,7 +2731,7 @@ theorem theorem_123b_beale_grand_unified_154_theorem_closure
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -2758,7 +2758,7 @@ theorem theorem_124a_zero_cliff_carry_ceiling_bridge
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M →
     ∃ k : ℕ, 1 ≤ k ∧
@@ -2787,7 +2787,7 @@ theorem theorem_124b_beale_complete_collatz_from_carry_horizon
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -2812,7 +2812,7 @@ theorem theorem_125a_zero_cliff_no_reentry_from_carry_ceiling
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
     (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
@@ -2842,7 +2842,7 @@ theorem theorem_125b_beale_grand_unified_159_theorem_closure
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -2868,7 +2868,7 @@ theorem theorem_126a_combine_crt_lock_and_carry_ceiling
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     let M := cumLockModulus (fun _ => (1, 1)) n₀
     (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M) →
     (∀ k : ℕ, (∀ j < 152 * k, n₀ ≤ BealeCollatz.TrustedCore.syracuseIter j n₀) →
@@ -2884,7 +2884,7 @@ theorem theorem_126a_combine_crt_lock_and_carry_ceiling
       cumLockModulus (fun _ => (1, 1)) (n₀ + 1) := by
     simp only [cumLockModulus, mul_comm (2 ^ 125)]
     exact Nat.mul_le_mul_left _ (by norm_num)
-  exact h_tower_contradiction ⟨hM.1, hM.2.1, hM.2.2, h_mult⟩ hC
+  exact h_tower_contradiction ⟨hC.1, hC.2.1, hC.2.2, h_mult⟩ hC
 
 /-- 126b. Beale Grand Unified 161-Theorem Collatz & Cycle Closure from CRT Tower Collapse:
     Combines Theorem 126a (0-cliff lock + 2^125 tower multiplier + 152k carry ceiling)
@@ -2903,7 +2903,7 @@ theorem theorem_126b_beale_complete_collatz_from_tower_collapse
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -2957,7 +2957,7 @@ theorem theorem_127b_beale_complete_collatz_from_classical_non_reentry
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
@@ -2997,13 +2997,12 @@ def ThreePillar_P2_Nested6AdicCRTLock (P1 : ThreePillar_P1_TransducerBoostExit) 
   ∀ (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀),
   let M := cumLockModulus (fun _ => (1, 1)) n₀
   let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
-  let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-    h57 (P1 n₀ hn3 hodd h57))
+  let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd (P1 n₀ hn3 hodd h57))
   (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
   (∀ j < 7, ∀ i < k,
     ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
       (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-        (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))))
+        (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))
 
 /-- 128b. Beale Complete 1 -> infinity Collatz & Cycle Closure (165 Theorems, 0 sorryAx):
     Wires Theorem 128a (Theorem 83 + negative transducer fixed-point escape)
@@ -3014,7 +3013,7 @@ def theorem_128b_beale_complete_collatz_from_transducer_and_non_reentry
   (h_seven_block_non_reentry : ThreePillar_P2_Nested6AdicCRTLock h_neg_attractor_escape) :=
   @theorem_127b_beale_complete_collatz_from_classical_non_reentry
     (fun n₀ hn3 hodd h57 =>
-      theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+      theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
         (h_neg_attractor_escape n₀ hn3 hodd h57))
     h_seven_block_non_reentry
 
@@ -3125,7 +3124,6 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
       let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-        h57
         ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
           n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M ≤ M_next) →
@@ -3133,16 +3131,16 @@ theorem theorem_131b_beale_172_theorem_three_pillar_synthesis
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
   refine theorem_129b_beale_three_pillar_unconditional_master_theorem
     (theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point) ?_
-  intro n₀ hn3 hodd h57 hM
-  refine h_thm90_92_blocks_reentry n₀ hn3 hodd h57 hM ?_
+  intro n₀ hn3 hodd h57 hC
+  refine h_thm90_92_blocks_reentry n₀ hn3 hodd h57 hC ?_
   intro L hL
-  have hk1 : 1 ≤ Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+  have hk1 : 1 ≤ Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
       ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
         n₀ hn3 hodd h57)) :=
     (theorem_127a_classical_minimal_boost_exit n₀ h57 _).1
@@ -3161,14 +3159,11 @@ theorem theorem_132a_one_pass_CRT_tower_step_expansion
   simp only [cumLockModulus]
   have h92 := theorem_92_crt_modulus_surplus_over_height_gain
     (cycleParams m).1 (cycleParams m).2 hk hL
-  have hpos : 0 < cumLockModulus cycleParams m := by
-    induction m with
+  have hpos_all : ∀ j, 0 < cumLockModulus cycleParams j := by
+    intro j; induction j with
     | zero => simp [cumLockModulus]
-    | succ d ihd =>
-      simp only [cumLockModulus]
-      exact Nat.mul_pos (Nat.mul_pos (pow_pos (by decide) _) (pow_pos (by decide) _)) ihd
-  exact Nat.mul_lt_mul_of_pos_right h92 hpos
-
+    | succ d ih => simp only [cumLockModulus]; exact Nat.mul_pos (Nat.mul_pos (pow_pos (by decide) _) (pow_pos (by decide) _)) ih
+  have hpos : 0 < cumLockModulus cycleParams m := hpos_all m
 /-- 132b. Beale One-Pass 174-Theorem Three-Pillar Closure (0 sorryAx, 0 custom axioms):
     Combines Theorem 132a (unconditional 2^(45*k + 80) CRT tower expansion at every step),
     Theorem 131a (Pillar 1 negative rational boost fixed-point escape), Theorem 129a
@@ -3186,14 +3181,13 @@ theorem theorem_132b_beale_one_pass_174_theorem_closure
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
       let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-        h57
         ((theorem_131a_pillar1_attractor_escape_from_thm91 h_thm91_reduces_to_fixed_point)
           n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ / M = 0 ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) := by
@@ -3239,14 +3233,13 @@ theorem theorem_133b_pillar2_crt_surplus_non_reentry_bridge
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
       let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-        h57
         ((theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin)
           n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ThreePillar_P2_Nested6AdicCRTLock
       (theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin) := by
   intro n₀ hn3 hodd h57 hM
@@ -3267,14 +3260,13 @@ theorem theorem_133c_beale_177_theorem_collatz_closure
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
       let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-        h57
         ((theorem_133a_pillar1_attractor_escape_bridge h_2adic_attractor_pin)
           n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ m : ℕ, 3 ≤ m → ∃ t : ℕ, 1 ≤ t ∧ BealeCollatz.TrustedCore.collatzIter t m < m) ∧
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1) :=
@@ -3376,14 +3368,13 @@ theorem theorem_135b_pillar2_crt_non_reentry_from_tower_uniqueness
       let M := cumLockModulus (fun _ => (1, 1)) n₀
       let M_next := cumLockModulus (fun _ => (1, 1)) (n₀ + 1)
       let k := Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
-        h57
         ((theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin)
           n₀ hn3 hodd h57))
       (n₀ < M ∧ n₀ = n₀ % M ∧ 2 ^ 125 * M < M_next) →
       (∀ j < 7, ∀ i < k,
         ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
           (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+            (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     ThreePillar_P2_Nested6AdicCRTLock
       (theorem_134b_pillar1_attractor_escape_from_transition_cert h_2adic_attractor_pin) :=
   theorem_133b_pillar2_crt_surplus_non_reentry_bridge
@@ -3450,13 +3441,13 @@ theorem theorem_136b_unconditional_pillar1_closure :
 /-- 137a. Unconditional Canonical Minimal Boost-Exit Collapse (k = 1 Everywhere):
     Combines Theorem 136a (¬ inMod57EightClasses (syracuseIter 19 n₀)) with Theorem 127a
     to prove unconditionally that Nat.find (theorem_128a_finite_boost_from_transducer_escape
-    n₀ hn3 hodd h57 (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1
+    n₀ hn3 hodd (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1
     for EVERY n₀ >= 3 in inMod57EightClasses (0 sorryAx, 0 external hypotheses). -/
 theorem theorem_137a_canonical_minimal_boost_exit_eq_one
     (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀) :
-    Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+    Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
       (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1 := by
-  have h_ex := theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+  have h_ex := theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
     (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)
   have h1_ge : 1 ≤ Nat.find h_ex :=
     (theorem_127a_classical_minimal_boost_exit n₀ h57 _).1
@@ -3481,7 +3472,7 @@ theorem theorem_137b_pillar2_k1_six_block_reduction
           (BealeCollatz.TrustedCore.syracuseIter 19 n₀)))) :
     ThreePillar_P2_Nested6AdicCRTLock theorem_136b_unconditional_pillar1_closure := by
   intro n₀ hn3 hodd h57 hM j hj i hi
-  have hk1 : Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd h57
+  have hk1 : Nat.find (theorem_128a_finite_boost_from_transducer_escape n₀ hn3 hodd
       (theorem_136b_unconditional_pillar1_closure n₀ hn3 hodd h57)) = 1 :=
     theorem_137a_canonical_minimal_boost_exit_eq_one n₀ hn3 hodd h57
   rw [hk1] at hi
