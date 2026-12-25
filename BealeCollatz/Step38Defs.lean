@@ -32,4 +32,25 @@ def verifyRange (r : Nat) : Nat → Nat → Bool
 def verifyClassStep38Exit (r : Nat) : Bool :=
   verifyRange r 2048 0
 
+
+theorem verifyRange_append (r a b s : Nat) :
+    verifyRange r a s = true → verifyRange r b (s + a) = true → verifyRange r (a + b) s = true := by
+  induction a generalizing s with
+  | zero =>
+    intro _ hb
+    simpa using hb
+  | succ a ih =>
+    unfold verifyRange
+    split_ifs with hc
+    · intro ha hb
+      have h_eq : s + (a + 1) = (s + 1) + a := by omega
+      rw [h_eq] at hb
+      have h_step : a + 1 + b = (a + b) + 1 := by omega
+      rw [h_step]
+      unfold verifyRange
+      rw [if_pos hc]
+      exact ih (s + 1) ha hb
+    · intro hfalse; cases hfalse
+
 end BealeCollatz.Step38
+
