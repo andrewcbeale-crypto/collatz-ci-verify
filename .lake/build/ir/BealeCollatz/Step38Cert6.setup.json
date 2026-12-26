@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "beale-collatz",
+ "options": {},
+ "name": "BealeCollatz.Step38Cert6",
+ "isModule": false,
+ "importArts":
+ {"BealeCollatz.Step38Defs":
+  ["C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz\\Step38Defs.olean"]},
+ "dynlibs": []}

@@ -1,0 +1,66 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["35377110b41aa095.olean"],
+  "i": "07ba270da342059f.ilean",
+  "c": "e622440c04d9881c.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\lean4checker\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean c:\\Users\\beale\\.elan\\toolchains\\leanprover--lean4---v4.28.0\\bin\\lean.exe C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeFramework_v4_1_3.lean -o C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeFramework_v4_1_3.olean -i C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeFramework_v4_1_3.ilean -c C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeFramework_v4_1_3.c --setup C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeFramework_v4_1_3.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:49:0: 'BealeCollatz.exit_gate_five_bit_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:50:0: 'BealeCollatz.transition_shell_q_ge_45' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:51:0: 'BealeCollatz.low_motif_rational_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:52:0: 'BealeCollatz.last_violation_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:53:0: 'BealeCollatz.slice4_all_integer_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:54:0: 'BealeCollatz.master_four_slice_budget_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"},
+  {"message":
+   "BealeFramework_v4_1_3.lean:55:0: 'BealeFramework_v4_1_3.hypothesis_4_4_of_high_motif_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"}],
+ "inputs":
+ [["BealeFramework_v4_1_3:deps",
+   [["deps",
+     [["«beale-collatz»/BealeFramework_v4_1_3:extraDep",
+       [["@«beale-collatz»:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["BealeCollatz.Mod1024Sieve transitive imports (legacy)",
+         "e6ab0ece9a7ada0c"],
+        ["BealeCollatz.Mod1024Sieve:importAllArts", "2e802aadc3b1e4ee"],
+        ["BealeCollatzLemmas transitive imports (legacy)", "064052334ca9fa03"],
+        ["BealeCollatzLemmas:importAllArts", "e8cf38bf8c6daf0a"],
+        ["BealeCollatz.Definitions transitive imports (legacy)",
+         "064052334ca9fa03"],
+        ["BealeCollatz.Definitions:importAllArts", "f88d352087a62b77"],
+        ["BealeCollatz.Modulo32Splitting transitive imports (legacy)",
+         "e6ab0ece9a7ada0c"],
+        ["BealeCollatz.Modulo32Splitting:importAllArts", "68bb99c930b0fd04"],
+        ["BealeCollatz.LowMotifTransfer transitive imports (legacy)",
+         "e6ab0ece9a7ada0c"],
+        ["BealeCollatz.LowMotifTransfer:importAllArts", "ea38fafd741187bf"],
+        ["BealeCollatz.MarginGuardTube transitive imports (legacy)",
+         "e6ab0ece9a7ada0c"],
+        ["BealeCollatz.MarginGuardTube:importAllArts", "4a3e3dddd41001bb"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeFramework_v4_1_3.lean",
+   "96719734e1f72484"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "5d8a652e08840287"}

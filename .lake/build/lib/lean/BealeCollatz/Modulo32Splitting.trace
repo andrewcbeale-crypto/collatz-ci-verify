@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["f64ba957421c8f89.olean"],
+  "i": "4f9110da95e9c1f9.ilean",
+  "c": "2130ca8fbab21b9e.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\lean4checker\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean c:\\Users\\beale\\.elan\\toolchains\\leanprover--lean4---v4.28.0\\bin\\lean.exe C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz\\Modulo32Splitting.lean -o C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz\\Modulo32Splitting.olean -i C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz\\Modulo32Splitting.ilean -c C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz\\Modulo32Splitting.c --setup C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz\\Modulo32Splitting.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["BealeCollatz.Modulo32Splitting:deps",
+   [["deps",
+     [["«beale-collatz»/BealeCollatz:extraDep",
+       [["@«beale-collatz»:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["BealeCollatz.Definitions transitive imports (legacy)",
+         "064052334ca9fa03"],
+        ["BealeCollatz.Definitions:importAllArts", "f88d352087a62b77"],
+        ["Mathlib.Tactic transitive imports (legacy)", "bf2ae2962534f582"],
+        ["Mathlib.Tactic:importAllArts", "1d9edd976155df75"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz\\Modulo32Splitting.lean",
+   "c394f54ab691d501"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "3fb228d18c3b2c89"}
