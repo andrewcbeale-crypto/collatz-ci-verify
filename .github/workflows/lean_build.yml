@@ -16,6 +16,16 @@ jobs:
         continue-on-error: true
         with:
           build: false
+      - name: Cache Step38Cert Build Artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build/lib/BealeCollatz/Step38Defs*
+            .lake/build/lib/BealeCollatz/Step38Cert*
+            .lake/build/ir/BealeCollatz/Step38Defs*
+            .lake/build/ir/BealeCollatz/Step38Cert*
+          key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}
+
       - name: Build Lean 4 Project
         run: |
           set -o pipefail

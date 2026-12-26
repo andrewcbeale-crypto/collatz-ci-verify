@@ -20,6 +20,8 @@ import BealeCollatz.Definitions
 import BealeCollatz.MarginGuardTube
 import Mathlib.Tactic
 
+set_option maxRecDepth 2000000
+
 namespace BealeCollatz.Theorems54to74
 
 namespace BealeCollatz
@@ -674,6 +676,7 @@ theorem nu2Fast_eq_nu2 (fuel m : ℕ) (hm : m ≠ 0) (hlt : m < 2 ^ (16 * fuel))
       unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hm, if_neg hc]
       have h16eq : 65536 * c = 2 ^ 16 * c := by norm_num
       rw [h16eq, padicValNat_two_pow_mul 16 c hc]
+    have ha1 : 1 ≤ 12 ^ (16 * fuel) := Nat.one_le_pow _ _ (by decide)
     · obtain ⟨c, rfl⟩ := Nat.dvd_of_mod_eq_zero h8; have hc : c ≠ 0 := by omega
       rw [Nat.mul_div_cancel_left c (by decide), ih c hc (by omega)]
       unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hm, if_neg hc]
@@ -809,7 +812,6 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
     dsimp [r']; rw [← h_pow57] at h_mod_lt; have h68_num : 144115188075855872 * 2048 = 295147905179352825856 := by norm_num
     nlinarith
-    nlinarith
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
     set v := padicValNat 2 (3 * z + 1)
@@ -840,7 +842,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
   have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold _root_.BealeCollatz.Step38.verifyClassStep38Exit at hq_all
-  have hr'_bool := _root_.BealeCollatz.Step38.verifyRange_eq_true (x % 2 ^ 57) 2048 0 hq_all q hq
+  have hr'_bool := _root_.BealeCollatz.Step38.verifyRange_spec (x % 2 ^ 57) 2048 0 hq_all q hq
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩ := hr'_bool
