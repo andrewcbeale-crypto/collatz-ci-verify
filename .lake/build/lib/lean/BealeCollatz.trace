@@ -1,0 +1,31 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["fb666eb1682a729f.olean"],
+  "i": "434b0f123b21a8f1.ilean",
+  "c": "a088ad46c5da7066.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\lean4checker\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean c:\\Users\\beale\\.elan\\toolchains\\leanprover--lean4---v4.28.0\\bin\\lean.exe C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz.lean -o C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz.olean -i C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz.ilean -c C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz.c --setup C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["BealeCollatz:deps",
+   [["deps",
+     [["«beale-collatz»/BealeCollatz:extraDep",
+       [["@«beale-collatz»:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["BealeCollatz.TrustedCore transitive imports (legacy)",
+         "6544ff28cef19ed4"],
+        ["BealeCollatz.TrustedCore:importAllArts", "b5814a17f1eeca46"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz.lean",
+   "71364eadcdb38061"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "4ec4b045bc2bdce1"}

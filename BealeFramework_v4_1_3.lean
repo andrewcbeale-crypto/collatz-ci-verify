@@ -1,6 +1,4 @@
 import BealeCollatz.Mod1024Sieve
-import BealeCollatz.MasterConditionalClosure
-import BealeCollatz.MasterConditionalClosure
 import BealeCollatzLemmas
 import BealeCollatz.Definitions
 import BealeCollatz.Modulo32Splitting
