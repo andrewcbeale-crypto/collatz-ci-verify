@@ -1,3 +1,3 @@
-import BealeCollatz.OrbitFejerCancel
+import BealeFramework_v4_1_3
 
-#print axioms theorem_138a_unconditional_step38_eight_class_exit
+#print axioms BealeFramework_v4_1_3.hypothesis_4_4_of_high_motif_bound

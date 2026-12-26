@@ -4,3 +4,7 @@ certificates/gpu_strip_71_72/*.npy
 certificates/gpu_strip_71_72/*.npz
 
 certificates/gpu_strip_71_72/chunk_*.json
+
+.lake/
+_local_check.lean
+

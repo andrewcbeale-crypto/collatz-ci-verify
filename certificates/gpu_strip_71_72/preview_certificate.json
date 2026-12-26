@@ -1,0 +1,83 @@
+{
+  "b42_start": "0x800000000000000000",
+  "b42_end": "0x800000040000000000",
+  "stage2_pruned_mod71": 1232091,
+  "deep_trajectories_verified": 10611339,
+  "failures": 0,
+  "gpu_seconds": 0.4228,
+  "sha256": "297ca3263bb4346fafd6dd1d4497f3b0747395a34888501be26fcfa83afacaac",
+  "top_witnesses": [
+    {
+      "x0_hex": "0x80000001d3bebbf09f",
+      "peak_hex": "0x165babe2fe41d69aefeb160",
+      "steps": 683,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000000fe0f8ff09f",
+      "peak_hex": "0x590f455512a43499e0ece4",
+      "steps": 652,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x800000008fce4bf09f",
+      "peak_hex": "0x197efb2a8cba12254d153d580",
+      "steps": 649,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x800000022eeb83f09f",
+      "peak_hex": "0x5dd2fc23b70d2e84c134c4",
+      "steps": 636,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000001ee7adbf09f",
+      "peak_hex": "0xa8b8b454b4eab2032717e4",
+      "steps": 631,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000002e8a813889f",
+      "peak_hex": "0x773e3f664e01677d0c8d20",
+      "steps": 618,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000002c0e2ebf09f",
+      "peak_hex": "0x34489c8387c1279a79af2f4",
+      "steps": 616,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x800000021c1443f09f",
+      "peak_hex": "0x8089224fce4d466d7adb4e8",
+      "steps": 605,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x800000012b2f13f09f",
+      "peak_hex": "0x4b75641db6bf70b4e8143050",
+      "steps": 603,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x800000000c416bf09f",
+      "peak_hex": "0x5f4d93110321f6f0890e474",
+      "steps": 598,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000002744d6ff09f",
+      "peak_hex": "0xc8cd96ce1291e263f9670e0",
+      "steps": 595,
+      "cpu_verified": true
+    },
+    {
+      "x0_hex": "0x80000002b2b7ebf09f",
+      "peak_hex": "0xc306bd1a2209f01c03f90",
+      "steps": 592,
+      "cpu_verified": true
+    }
+  ]
+}
