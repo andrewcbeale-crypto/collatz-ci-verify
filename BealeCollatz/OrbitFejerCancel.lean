@@ -853,7 +853,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h_decomp : x % 2 ^ 68 = x % 2 ^ 57 + ((x / 2 ^ 57) % 2 ^ 11) * 2 ^ 57 := by
       have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := by norm_num
       have h_d1 := Nat.mod_add_div x (2 ^ 57); have h_d2 := Nat.mod_add_div (x / 2 ^ 57) (2 ^ 11); omega
-    rw [h_decomp]; dsimp [r', q]
+    rw [h_decomp]; dsimp [r', q]; norm_num
   have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
       BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
     have h_in : x % 2 ^ (19 + cumNu2 r' 38) = r' % 2 ^ (19 + cumNu2 r' 38) := by

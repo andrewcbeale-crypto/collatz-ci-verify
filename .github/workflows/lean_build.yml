@@ -17,6 +17,7 @@ jobs:
         with:
           build: false
       - name: Cache Step38Cert Build Artifacts
+        if: always()
         uses: actions/cache@v4
         with:
           path: |
