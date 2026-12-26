@@ -21,8 +21,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
-            .lake/build/lib/BealeCollatz/Step38Defs*
-            .lake/build/lib/BealeCollatz/Step38Cert*
+            .lake/build/lib/lean/BealeCollatz/Step38Defs*
+            .lake/build/lib/lean/BealeCollatz/Step38Cert*
             .lake/build/ir/BealeCollatz/Step38Defs*
             .lake/build/ir/BealeCollatz/Step38Cert*
           key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}
@@ -35,12 +35,13 @@ jobs:
           lake build 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Step38Cert Build Artifacts
+        if: always()
         if: always() && steps.cache-step38.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
-            .lake/build/lib/BealeCollatz/Step38Defs*
-            .lake/build/lib/BealeCollatz/Step38Cert*
+            .lake/build/lib/lean/BealeCollatz/Step38Defs*
+            .lake/build/lib/lean/BealeCollatz/Step38Cert*
             .lake/build/ir/BealeCollatz/Step38Defs*
             .lake/build/ir/BealeCollatz/Step38Cert*
           key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}

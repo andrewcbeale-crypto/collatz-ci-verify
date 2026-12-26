@@ -662,7 +662,7 @@ theorem padicValNat_two_pow_mul (k c : ℕ) (hc : c ≠ 0) :
   have h_fact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [padicValNat.mul (pow_ne_zero k (by decide)) hc, padicValNat.prime_pow]
 
-﻿theorem nu2Fast_odd (fuel c : Nat) (hc2 : c % 2 ≠ 0) :
+theorem nu2Fast_odd (fuel c : Nat) (hc2 : c % 2 ≠ 0) :
     BealeCollatz.Step38.nu2Fast fuel c = 0 := by
   cases fuel with
   | zero => rfl
@@ -688,7 +688,7 @@ theorem nu2Fast_not_dvd4 (fuel c : Nat) (hc : c ≠ 0) (hc4 : c % 4 ≠ 0) :
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 1 k hk]
-  . exact nu2_of_odd c hc h1
+  . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd16 (fuel c : Nat) (hc : c ≠ 0) (hc16 : c % 16 ≠ 0) :
     BealeCollatz.Step38.nu2Fast (fuel + 2) c = BealeCollatz.TrustedCore.nu2 c := by
@@ -705,7 +705,7 @@ theorem nu2Fast_not_dvd16 (fuel c : Nat) (hc : c ≠ 0) (hc16 : c % 16 ≠ 0) :
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 1 k hk]
-  . exact nu2_of_odd c hc h1
+  . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd256 (fuel c : Nat) (hc : c ≠ 0) (hc256 : c % 256 ≠ 0) :
     BealeCollatz.Step38.nu2Fast (fuel + 3) c = BealeCollatz.TrustedCore.nu2 c := by
@@ -727,7 +727,7 @@ theorem nu2Fast_not_dvd256 (fuel c : Nat) (hc : c ≠ 0) (hc256 : c % 256 ≠ 0)
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 1 k hk]
-  . exact nu2_of_odd c hc h1
+  . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd65536 (fuel c : Nat) (hc : c ≠ 0) (hc65 : c % 65536 ≠ 0) :
     BealeCollatz.Step38.nu2Fast (fuel + 4) c = BealeCollatz.TrustedCore.nu2 c := by
@@ -754,7 +754,7 @@ theorem nu2Fast_not_dvd65536 (fuel c : Nat) (hc : c ≠ 0) (hc65 : c % 65536 ≠
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 1 k hk]
-  . exact nu2_of_odd c hc h1
+  . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_eq_nu2 (fuel m : Nat) (hm : m ≠ 0) (hlt : m < 2 ^ (16 * fuel + 1)) :
     BealeCollatz.Step38.nu2Fast (fuel + 5) m = BealeCollatz.TrustedCore.nu2 m := by
