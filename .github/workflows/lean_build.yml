@@ -36,7 +36,6 @@ jobs:
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Step38Cert Build Artifacts
         if: always()
-        if: always() && steps.cache-step38.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
