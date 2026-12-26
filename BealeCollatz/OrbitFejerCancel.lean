@@ -882,5 +882,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   intro hx38; rw [← h_pow19] at h_congr; unfold inMod57EightClasses at hx38
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x)
     (by norm_num : 524288 ∣ 144115188075855872)
-  rw [← h_mod57_19] at h_congr
+  have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r')
+    (by norm_num : 524288 | 144115188075855872)
+  rw [← h_mod57_19, ← h_r'_57_19] at h_congr
   rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; omega)

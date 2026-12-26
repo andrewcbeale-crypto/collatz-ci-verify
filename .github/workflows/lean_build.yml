@@ -16,9 +16,9 @@ jobs:
         continue-on-error: true
         with:
           build: false
-      - name: Cache Step38Cert Build Artifacts
-        if: always()
-        uses: actions/cache@v4
+      - name: Restore Step38Cert Build Artifacts
+        id: cache-step38
+        uses: actions/cache/restore@v4
         with:
           path: |
             .lake/build/lib/BealeCollatz/Step38Defs*
@@ -33,6 +33,17 @@ jobs:
           lake update
           lake build 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
+      - name: Save Step38Cert Build Artifacts
+        if: always() && steps.cache-step38.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .lake/build/lib/BealeCollatz/Step38Defs*
+            .lake/build/lib/BealeCollatz/Step38Cert*
+            .lake/build/ir/BealeCollatz/Step38Defs*
+            .lake/build/ir/BealeCollatz/Step38Cert*
+          key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}
+
       - name: Zero-Sorry & Axiom Footprint Audit
         run: |
           if grep -Eq "sorryAx|uses 'sorry'" build_report.txt; then echo "ERROR: sorryAx detected!"; exit 1; fi
