@@ -1,3 +1,4 @@
+set_option maxHeartbeats 1600000
 import BealeCollatz.Step38Cert0
 import BealeCollatz.Step38Cert1
 import BealeCollatz.Step38Cert2
@@ -842,7 +843,24 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
       exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
   have hq_all := hcert (x % 2 ^ 57) h_mem_r; unfold _root_.BealeCollatz.Step38.verifyClassStep38Exit at hq_all
-  have hr'_bool := _root_.BealeCollatz.Step38.verifyRange_spec (x % 2 ^ 57) 2048 0 hq_all q hq
+
+
+  have step38_verifyRange_spec : ∀ r len s, _root_.BealeCollatz.Step38.verifyRange r len s = true → ∀ i < len, _root_.BealeCollatz.Step38.checkSingleLift r (s + i) = true := by
+    intro r len
+    induction len with
+    | zero => intro s _ i hi; cases hi
+    | succ len ih =>
+      intro s h i hi
+      unfold _root_.BealeCollatz.Step38.verifyRange at h
+      simp only [Bool.and_eq_true] at h
+      cases i with
+      | zero => simp only [Nat.add_zero]; exact h.1
+      | succ i2 =>
+        have hi2 : i2 < len := Nat.lt_of_succ_lt_succ hi
+        have hs := ih (s + 1) h.2 i2 hi2
+        have ha : s + (i2 + 1) = (s + 1) + i2 := by omega
+        rw [ha]; exact hs
+  have hr'_bool := step38_verifyRange_spec (x % 2 ^ 57) 2048 0 hq_all q hq
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨⟨⟨h68_comp, hne1⟩, hne2⟩, hne3⟩ := hr'_bool
@@ -885,4 +903,16 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r')
     (by norm_num : 524288 | 144115188075855872)
   rw [← h_mod57_19, ← h_r'_57_19] at h_congr
-  rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; omega)
+  rcases hx38 with h | h | h | h | h | h | h | h <;> (
+    rw [h] at h_congr
+    norm_num at h_congr
+    rcases Nat.lt_trichotomy (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288) 258207 with hlt1 | (heq1 | hgt1)
+    . omega
+    . exact absurd heq1 hne1
+    . rcases Nat.lt_trichotomy (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288) 520351 with hlt2 | (heq2 | hgt2)
+      . omega
+      . exact absurd heq2 hne2
+      . rcases Nat.lt_trichotomy (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288) 231583 with hlt3 | (heq3 | hgt3)
+        . omega
+        . exact absurd heq3 hne3
+        . omega)
