@@ -1,0 +1,250 @@
+@@ -1212,26 +1212,6 @@ theorem theorem_74_exact_single_block_climb (r n k : Γäò) (hk : k Γëñ n) :
+ 
+ /-! ## Purist Axiom Audit (strictly `[propext, Classical.choice, Quot.sound]`) -/
+ 
+-#print axioms theorem_54_exit_gate_shift
+-#print axioms theorem_55_carry_bit_conservation
+-#print axioms theorem_56_paired_swap_involution
+-#print axioms theorem_57_single_step_sheaf_law
+-#print axioms theorem_58_cylinder_descent_criterion
+-#print axioms theorem_59_discrete_spectral_threshold
+-#print axioms theorem_61_tribinic_unique
+-#print axioms theorem_62_tribinic_carry_free
+-#print axioms theorem_63_tribinic_climb_lock
+-#print axioms theorem_64_six_adic_congruence_lock
+-#print axioms corollary_65_six_adic_crt_uniqueness
+-#print axioms theorem_66_purist_narrowed_global_closure
+-#print axioms theorem_67_coprimality_erasure
+-#print axioms theorem_68_perturbation_ceiling_71
+-#print axioms theorem_69_no_self_multiple_jumps
+-#print axioms theorem_70_trajectory_affine_identity
+-#print axioms theorem_71_perturbation_bound_step
+-#print axioms theorem_72_multi_step_sheaf_law
+-#print axioms theorem_73_paired_swap_exact_shift
+-#print axioms theorem_74_exact_single_block_climb
+ 
+ 
+ /-- 75. Exact Mod-2^38 Five-Edge Directed Graph Sieve on inSurvivingMod19Pool -/
+---
+@@ -349,3 +349,78 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List Γäò) :
+     have h_pow : 2 ^ (sumP pref + 1) = 2 ^ sumP pref * 2 := by ring
+     rw [h_pow]
+     ring
++    /-- Single compressed upward step `C_up(x) = (3x + 1) / 2`. -/
++def climbStep (x : Γäò) : Γäò :=
++  (3 * x + 1) / 2
++
++/-- Iterated compressed climb `C_up^{(k)}(x)`. -/
++def climbIter : Γäò ΓåÆ Γäò ΓåÆ Γäò
++  | x, 0 => x
++  | x, k + 1 => climbIter (climbStep x) k
++
++theorem climbStep_mersenne_block (M k : Γäò) (hM : 1 Γëñ M) :
++    climbStep (M * 2 ^ (k + 1) - 1) = (3 * M) * 2 ^ k - 1 := by
++  unfold climbStep
++  have h_pos : 1 Γëñ M * 2 ^ (k + 1) := by
++    have : 1 Γëñ 2 ^ (k + 1) := Nat.one_le_pow (k + 1) 2 (by decide)
++    nlinarith
++  have h_pow : 2 ^ (k + 1) = 2 ^ k * 2 := pow_succ 2 k
++  have h_lin : 3 * (M * 2 ^ (k + 1) - 1) + 1 = ((3 * M) * 2 ^ k - 1) * 2 + 1 := by
++    have h_m3 : 1 Γëñ (3 * M) * 2 ^ k := by
++      have : 1 Γëñ 2 ^ k := Nat.one_le_pow k 2 (by decide)
++      nlinarith
++    zify [h_pos, h_m3]
++    rw [h_pow]
++    ring
++  rw [h_lin]
++  omega
++
++/-- **Beale Theorem 74 (Exact Single-Block Climb Peak Formula)**:
++    For any starting integer `x_0 = (r + 1) * 2^n - 1` with `n` trailing `1`-bits,
++    after `k Γëñ n` compressed upward steps:
++    `climbIter ((r + 1) * 2^n - 1) k = 3^k * (r + 1) * 2^(n - k) - 1`. -/
++theorem theorem_74_exact_single_block_climb (r n k : Γäò) (hk : k Γëñ n) :
++    climbIter ((r + 1) * 2 ^ n - 1) k = 3 ^ k * (r + 1) * 2 ^ (n - k) - 1 := by
++  induction k generalizing r n with
++  | zero =>
++    simp [climbIter]
++  | succ k ih =>
++    have hn : 1 Γëñ n := by omega
++    obtain Γƒ¿m, rflΓƒ⌐ := Nat.exists_eq_succ_of_ne_zero (by omega : n Γëá 0)
++    have hkm : k Γëñ m := by omega
++    simp only [climbIter]
++    rw [climbStep_mersenne_block (r + 1) m (by omega)]
++    have h_rew : 3 * (r + 1) * 2 ^ m - 1 = ((3 * r + 2) + 1) * 2 ^ m - 1 := by ring
++    rw [h_rew, ih (3 * r + 2) m hkm]
++    have h_sub : m + 1 - (k + 1) = m - k := Nat.succ_sub_succ m k
++    rw [h_sub]
++    have h_alg : 3 ^ k * (3 * r + 2 + 1) * 2 ^ (m - k) = 3 ^ (k + 1) * (r + 1) * 2 ^ (m - k) := by
++      rw [pow_succ']
++      ring
++    rw [h_alg]
++
++/-! ## Purist Axiom Audit (strictly `[propext, Classical.choice, Quot.sound]`) -/
++
++#print axioms theorem_54_exit_gate_shift
++#print axioms theorem_55_carry_bit_conservation
++#print axioms theorem_56_paired_swap_involution
++#print axioms theorem_57_single_step_sheaf_law
++#print axioms theorem_58_cylinder_descent_criterion
++#print axioms theorem_59_discrete_spectral_threshold
++#print axioms theorem_61_tribinic_unique
++#print axioms theorem_62_tribinic_carry_free
++#print axioms theorem_63_tribinic_climb_lock
++#print axioms theorem_64_six_adic_congruence_lock
++#print axioms corollary_65_six_adic_crt_uniqueness
++#print axioms theorem_66_purist_narrowed_global_closure
++#print axioms theorem_67_coprimality_erasure
++#print axioms theorem_68_perturbation_ceiling_71
++#print axioms theorem_69_no_self_multiple_jumps
++#print axioms theorem_70_trajectory_affine_identity
++#print axioms theorem_71_perturbation_bound_step
++#print axioms theorem_72_multi_step_sheaf_law
++#print axioms theorem_73_paired_swap_exact_shift
++#print axioms theorem_74_exact_single_block_climb
++
++end BealeCollatz.Theorems54to74
++
+
+---
+@@ -1190,6 +213,139 @@ theorem corollary_65_six_adic_crt_uniqueness (P_m m I_m I_m' : Γäò)
+ 
+ /-- **Beale Conjecture 7.11 (The 6-Adic Tri-Binic Super-Pincer Conjecture)**:
+     Every odd trajectory `n ΓëÑ 2^{72}` inside the 3 surviving `Γäñ_2` reload corridors
++    (`258207`, `520351`, `231583`) is forced by the coupled `Γäñ_6` CRT lock to satisfy
++    the 1-in-10 Modulo-24 sibling branching quota (`B_s Γëñ 10 * m(╬╛)`) and descend. -/
++def Conjecture_7_11_SixAdicSuperPincer : Prop :=
++  ΓêÇ n : Γäò, 2 ^ 72 Γëñ n ΓåÆ Odd n ΓåÆ inSurvivingMod19Pool n ΓåÆ Γêâ m < n, 1 Γëñ m
++
++/-- **Beale Theorem 60 / 66 (Purist Narrowed Global Closure Under Conjecture 7.11)**:
++    Unifies Barina's `[1, 2^{71})` frontier, the `[2^{71}, 2^{72})` strip certificate,
++    the `mod 2^{19}` sieve above `2^{72}`, and `Conjecture 7.11` into a single
++    kernel-verified strong-induction descent theorem. -/
++theorem theorem_66_purist_narrowed_global_closure
++    (reachesOne : Γäò ΓåÆ Prop)
++    (h_even_step : ΓêÇ n : Γäò, 2 Γëñ n ΓåÆ Even n ΓåÆ reachesOne (n / 2) ΓåÆ reachesOne n)
++    (h_odd_descent : ΓêÇ n : Γäò, 3 Γëñ n ΓåÆ Odd n ΓåÆ (Γêâ m < n, 1 Γëñ m Γêº reachesOne m) ΓåÆ reachesOne n)
++    (h_barina_71 : ΓêÇ n : Γäò, 1 Γëñ n ΓåÆ n < 2 ^ 71 ΓåÆ reachesOne n)
++    (h_strip_71_72 : ΓêÇ n : Γäò, 2 ^ 71 Γëñ n ΓåÆ n < 2 ^ 72 ΓåÆ Odd n ΓåÆ
++      Γêâ m < n, 1 Γëñ m Γêº (reachesOne m ΓåÆ reachesOne n))
++    (h_mod19_sieve : ΓêÇ n : Γäò, 2 ^ 72 Γëñ n ΓåÆ Odd n ΓåÆ ┬¼ inSurvivingMod19Pool n ΓåÆ
++      Γêâ m < n, 1 Γëñ m)
++    (h_conj_7_11 : Conjecture_7_11_SixAdicSuperPincer) :
++    ΓêÇ n : Γäò, 1 Γëñ n ΓåÆ reachesOne n := by
++  intro n
++  induction n using Nat.strong_induction_on with
++  | h n ih =>
++    intro hn1
++    by_cases hlt71 : n < 2 ^ 71
++    ┬╖ exact h_barina_71 n hn1 hlt71
++    ┬╖ push_neg at hlt71
++      by_cases heven : Even n
++      ┬╖ have hn2 : 2 Γëñ n := by
++          have : 2 ^ 71 ΓëÑ 2 := by norm_num
++          omega
++        have hhalf_lt : n / 2 < n := Nat.div_lt_self (by omega) (by norm_num)
++        have hhalf_pos : 1 Γëñ n / 2 := Nat.div_pos hn2 (by norm_num)
++        exact h_even_step n hn2 heven (ih (n / 2) hhalf_lt hhalf_pos)
++      ┬╖ have hodd : Odd n := Nat.not_even_iff_odd.mp heven
++        have hn3 : 3 Γëñ n := by
++          have : 2 ^ 71 ΓëÑ 3 := by norm_num
++          omega
++        by_cases hlt72 : n < 2 ^ 72
++        ┬╖ obtain Γƒ¿m, hm_lt, hm_pos, hstepΓƒ⌐ := h_strip_71_72 n hlt71 hlt72 hodd
++          exact hstep (ih m hm_lt hm_pos)
++        ┬╖ push_neg at hlt72
++          by_cases hpool : inSurvivingMod19Pool n
++          ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_conj_7_11 n hlt72 hodd hpool
++            exact h_odd_descent n hn3 hodd Γƒ¿m, hm_lt, hm_pos, ih m hm_lt hm_posΓƒ⌐
++          ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_mod19_sieve n hlt72 hodd hpool
++            exact h_odd_descent n hn3 hodd Γƒ¿m, hm_lt, hm_pos, ih m hm_lt hm_posΓƒ⌐
++
++/-! ## Section 5: `+1` Uniqueness & Harmonic Multiple Exclusion (Theorems 67ΓÇô69) -/
++
++/-- **Beale Theorem 67 (Coprimality Erasure Law ΓÇö "+1" Prime Reset)**:
++    Adding `+1` to `3x` erases multiplicative memory: `gcd(3x + 1, x) = 1` and `gcd(3x + 1, 3) = 1`. -/
++theorem theorem_67_coprimality_erasure (x : Γäò) :
++    Nat.Coprime (3 * x + 1) x Γêº Nat.Coprime (3 * x + 1) 3 := by
++  unfold Nat.Coprime
++  constructor
++  ┬╖ have h1 : 3 * x + 1 = 1 + x * 3 := by ring
++    rw [h1, Nat.gcd_add_mul_right_right 1 x 3, Nat.gcd_one_left]
++  ┬╖ have h2 : 3 * x + 1 = 1 + 3 * x := by ring
++    rw [h2, Nat.gcd_add_mul_right_right 1 3 x, Nat.gcd_one_left]
++
++theorem perturbation_ceiling_cleared (m C_m x_0 : Γäò)
++    (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 Γëñ x_0) :
++    2 ^ 69 * C_m < 3 ^ m * x_0 := by
++  calc
++    2 ^ 69 * C_m < 2 ^ 69 * (4 * 3 ^ m) :=
++      Nat.mul_lt_mul_of_pos_left hC (by positivity)
++    _ = 3 ^ m * 2 ^ 71 := by ring
++    _ Γëñ 3 ^ m * x_0 :=
++      Nat.mul_le_mul_left (3 ^ m) hx
++
++/-- **Beale Theorem 68 (Rational `+1` Perturbation Ceiling Above `2^71`)**:
++    For any `x_0 ΓëÑ 2^71` and `C_m < 4 * 3^m`, `C_m / (3^m * x_0) < 2^(-69)`. -/
++theorem theorem_68_perturbation_ceiling_71 (m C_m x_0 : Γäò)
++    (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 Γëñ x_0) :
++    (C_m : ΓäÜ) / ((3 ^ m : ΓäÜ) * (x_0 : ΓäÜ)) < 1 / (2 ^ 69 : ΓäÜ) := by
++  have h_nat : 2 ^ 69 * C_m < 3 ^ m * x_0 :=
++    perturbation_ceiling_cleared m C_m x_0 hC hx
++  have h_rat : ((2 ^ 69 : ΓäÜ) * (C_m : ΓäÜ)) < (3 ^ m : ΓäÜ) * (x_0 : ΓäÜ) := by
++    exact_mod_cast h_nat
++  have h_den_pos : (0 : ΓäÜ) < (3 ^ m : ΓäÜ) * (x_0 : ΓäÜ) := by
++    have hx_pos : 0 < x_0 := by
++      have : 0 < 2 ^ 71 := by positivity
++      omega
++    positivity
++  rw [div_lt_div_iffΓéÇ h_den_pos (by positivity)]
++  linarith
+ 
+-end BealeCollatz.Door4Closure
++/-- **Beale Theorem 69 (No Self-Multiple Jumps Above `2^71`)**:
++    Whenever `2^{P_m} ΓëÑ 3^m`, `C_m < 4 * 3^m`, and `x_0 ΓëÑ 2^71`, no iterate `I_m`
++    can equal a non-trivial integer multiple `d * x_0` (`d ΓëÑ 2`). -/
++theorem theorem_69_no_self_multiple_jumps (m P_m I_m x_0 C_m d : Γäò)
++    (h_traj : 2 ^ P_m * I_m = 3 ^ m * x_0 + C_m)
++    (h_non_contract : 3 ^ m Γëñ 2 ^ P_m)
++    (hC : C_m < 4 * 3 ^ m)
++    (hx : 2 ^ 71 Γëñ x_0)
++    (hd : 2 Γëñ d) :
++    I_m Γëá d * x_0 := by
++  intro heq
++  subst heq
++  have h_coeff : 2 * 3 ^ m Γëñ 2 ^ P_m * d := by
++    calc
++      2 * 3 ^ m Γëñ d * 3 ^ m := Nat.mul_le_mul_right (3 ^ m) hd
++      _ = 3 ^ m * d := Nat.mul_comm _ _
++      _ Γëñ 2 ^ P_m * d := Nat.mul_le_mul_right d h_non_contract
++  have h_lhs : 3 ^ m * x_0 + 3 ^ m * x_0 Γëñ 2 ^ P_m * (d * x_0) := by
++    calc
++      3 ^ m * x_0 + 3 ^ m * x_0 = (2 * 3 ^ m) * x_0 := by ring
++      _ Γëñ (2 ^ P_m * d) * x_0 := Nat.mul_le_mul_right x_0 h_coeff
++      _ = 2 ^ P_m * (d * x_0) := by ring
++  have h_contra : 3 ^ m * x_0 Γëñ C_m := by omega
++  have h_ceiling : 2 ^ 69 * C_m < 3 ^ m * x_0 :=
++    perturbation_ceiling_cleared m C_m x_0 hC hx
++  have h2_69 : 1 Γëñ 2 ^ 69 := by positivity
++  have hC_le : C_m Γëñ 2 ^ 69 * C_m := Nat.le_mul_of_pos_left C_m h2_69
++  omega
+ 
++/-- **Beale Theorem 73 (Exact `╬öC_q` Paired-Swap Phase Shift Formula)**:
++    Swapping `(1, 2) Γåª (2, 1)` preserves `P_q` identically and shifts `C_q` by
++    `exact ╬öC_q = 3^r * 2^(P_pref + 1)`. -/
++theorem theorem_73_paired_swap_exact_shift (pref suff : List Γäò) :
++    sumP (pref ++ (2 :: 1 :: []) ++ suff) = sumP (pref ++ (1 :: 2 :: []) ++ suff) Γêº
++    C_poly (pref ++ (2 :: 1 :: []) ++ suff) =
++      C_poly (pref ++ (1 :: 2 :: []) ++ suff) + 3 ^ suff.length * 2 ^ (sumP pref + 1) := by
++  constructor
++  ┬╖ simp [sumP]; ring
++  ┬╖ unfold C_poly
++    rw [List.append_assoc, List.append_assoc, foldState_append, foldState_append]
++    rw [foldState_append, foldState_append]
++    have h12 : foldState (1 :: 2 :: []) = (5, 3) := by unfold foldState; decide
++    have h21 : foldState (2 :: 1 :: []) = (7, 3) := by unfold foldState; decide
++    rw [h12, h21, foldState_snd]
++    simp only [List.length_cons, List.length_nil]
++    have h_pow : 2 ^ (sumP pref + 1) = 2 ^ sumP pref * 2 := by ring
++    rw [h_pow]
++    ring

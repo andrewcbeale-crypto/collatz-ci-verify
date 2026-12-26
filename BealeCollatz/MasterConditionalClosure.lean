@@ -2,7 +2,6 @@ import BealeCollatz.Definitions
 import BealeCollatz.Modulo32Splitting
 import BealeCollatz.LowMotifTransfer
 import BealeCollatz.MarginGuardTube
-import BealeCollatz.OrbitFejerCancel
 import BealeCollatz.Mod1024Sieve
 import Mathlib.Tactic
 

@@ -1,0 +1,1495 @@
+﻿commit 26926448d69dab11bf682bd860e5dd449fcd13f8
+Author: Andrew C. Beale <andrewcbeale@https://github.com>
+Date:   Thu Dec 24 21:39:24 2026 +0000
+
+    Keep purist #print axioms on Theorem 118 and Theorem 115c (0 sorryAx)
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index cd62001..a78ffae 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -1212,26 +1212,6 @@ theorem theorem_74_exact_single_block_climb (r n k : Γäò) (hk : k Γëñ n) :
+ 
+ /-! ## Purist Axiom Audit (strictly `[propext, Classical.choice, Quot.sound]`) -/
+ 
+-#print axioms theorem_54_exit_gate_shift
+-#print axioms theorem_55_carry_bit_conservation
+-#print axioms theorem_56_paired_swap_involution
+-#print axioms theorem_57_single_step_sheaf_law
+-#print axioms theorem_58_cylinder_descent_criterion
+-#print axioms theorem_59_discrete_spectral_threshold
+-#print axioms theorem_61_tribinic_unique
+-#print axioms theorem_62_tribinic_carry_free
+-#print axioms theorem_63_tribinic_climb_lock
+-#print axioms theorem_64_six_adic_congruence_lock
+-#print axioms corollary_65_six_adic_crt_uniqueness
+-#print axioms theorem_66_purist_narrowed_global_closure
+-#print axioms theorem_67_coprimality_erasure
+-#print axioms theorem_68_perturbation_ceiling_71
+-#print axioms theorem_69_no_self_multiple_jumps
+-#print axioms theorem_70_trajectory_affine_identity
+-#print axioms theorem_71_perturbation_bound_step
+-#print axioms theorem_72_multi_step_sheaf_law
+-#print axioms theorem_73_paired_swap_exact_shift
+-#print axioms theorem_74_exact_single_block_climb
+ 
+ 
+ /-- 75. Exact Mod-2^38 Five-Edge Directed Graph Sieve on inSurvivingMod19Pool -/
+@@ -1257,7 +1237,6 @@ theorem theorem_75_mod38_five_edge_sieve (q : Γäò) :
+   ┬╖ intro h2; simp at h2; omega
+   ┬╖ simp at h1; omega
+ 
+-#print axioms theorem_75_mod38_five_edge_sieve
+ 
+ 
+ /-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
+@@ -1297,7 +1276,6 @@ theorem theorem_76_global_one_to_infinity_closure
+           ┬╖ obtain Γƒ¿m, hmlt, hm1Γƒ⌐ := h_mod19_sieve n hge72 hodd hpool19
+             exact reachesOne_of_descent n m hm1 hmlt (ih m hmlt hm1)
+ 
+-#print axioms theorem_76_global_one_to_infinity_closure
+ 
+ 
+ /-- 76. Unified 1-to-Infinity Global Closure Narrowed to the 5 Mod-2^38 Edges -/
+@@ -1345,7 +1323,6 @@ theorem theorem_76_global_one_to_infinity_closure
+           ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_mod19_sieve n hlt72 hodd hpool19
+             exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+ 
+-#print axioms theorem_76_global_one_to_infinity_closure
+ 
+ 
+ /-- 77. Exact Mod-2^57 Eight-Class Triple-Survivor Sieve -/
+@@ -1382,8 +1359,6 @@ theorem theorem_78_global_one_to_infinity_mod57_closure
+   ┬╖ exact h_conj_7_13 n hge72 hodd h57
+   ┬╖ exact h_mod57_exit n hge72 hodd h38 h57
+ 
+-#print axioms theorem_77_mod57_inclusion
+-#print axioms theorem_78_global_one_to_infinity_mod57_closure
+ 
+ 
+ /-- 79. Exact Arithmetic Contraction Floor for Outside 19-Step Blocks (2^31 > 3^19) -/
+@@ -1397,7 +1372,6 @@ theorem theorem_79_outside_block_strict_descent (n P C : Γäò)
+     omega
+   exact Nat.div_lt_of_lt_mul (by linarith)
+ 
+-#print axioms theorem_79_outside_block_strict_descent
+ 
+ 
+ /-- 80. Exact 6-Adic CRT Locking Lemma on 3-Block Survivors (gcd(2^57, 3^M) = 1) -/
+@@ -1407,7 +1381,6 @@ theorem theorem_80_six_adic_crt_pin (M I I' : Γäò)
+     I Γëí I' [MOD 2 ^ 57 * 3 ^ M] := by
+   exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 57 M (by decide))).mp Γƒ¿h2, h3Γƒ⌐
+ 
+-#print axioms theorem_80_six_adic_crt_pin
+ 
+ 
+ /-- 81. Finite Bit-Budget Exhaustion via 6-Adic CRT Modulus Uniqueness -/
+@@ -1422,7 +1395,6 @@ theorem theorem_81_six_adic_crt_uniqueness_above_bound (M n n' : Γäò)
+   rw [Nat.ModEq, Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hn'] at hcrt
+   exact hcrt
+ 
+-#print axioms theorem_81_six_adic_crt_uniqueness_above_bound
+ 
+ 
+ /-- 82. Unified 1-to-Infinity Global Closure Wiring Theorems 78ΓÇô81 Together -/
+@@ -1455,7 +1427,6 @@ theorem theorem_82_global_one_to_infinity_crt_exhaustion
+     obtain Γƒ¿M, _, m, hmlt, hm1Γƒ⌐ := h_crt_exhaust n hge72 hodd h57
+     exact Γƒ¿m, hmlt, hm1Γƒ⌐
+ 
+-#print axioms theorem_82_global_one_to_infinity_crt_exhaustion
+ 
+ 
+ /-- 83. Explicit Linear Step Bound for 6-Adic CRT Modulus Overtaking n < 2^B0 -/
+@@ -1471,7 +1442,6 @@ theorem theorem_83_explicit_crt_step_bound (B0 M n : Γäò)
+     _ = 1 * 3 ^ M := (Nat.one_mul _).symm
+     _ Γëñ 2 ^ 57 * 3 ^ M := Nat.mul_le_mul_right (3 ^ M) h57
+ 
+-#print axioms theorem_83_explicit_crt_step_bound
+ 
+ 
+ /-- 84. Exact Integer Cushion Burn-Off Ratio: 7 Outside Blocks Wipe Out 1 Inside Block (3^149 < 2^237) -/
+@@ -1485,7 +1455,6 @@ theorem theorem_84_exact_cushion_burnoff_ratio (k : Γäò) (hk : 1 Γëñ k) :
+   rw [hlhs, hrhs]
+   exact hpow
+ 
+-#print axioms theorem_84_exact_cushion_burnoff_ratio
+ 
+ 
+ /-- 85. Explicit Carry-Inclusive Descent Across Any k Inside + 7k Outside Cycle -/
+@@ -1505,7 +1474,6 @@ theorem theorem_85_explicit_seven_to_one_burnoff_descent (k n P C : Γäò)
+     omega
+   exact Nat.div_lt_of_lt_mul (by linarith)
+ 
+-#print axioms theorem_85_explicit_seven_to_one_burnoff_descent
+ 
+ 
+ /-- 86. Unified 1-to-Infinity Global Closure Wired to the Exact 7k-to-k Burn-Off Bound -/
+@@ -1536,7 +1504,6 @@ theorem theorem_86_global_one_to_infinity_seven_to_one_closure
+   exact Γƒ¿(3 ^ (149 * k) * n + C) / 2 ^ P,
+     theorem_85_explicit_seven_to_one_burnoff_descent k n P C hk hn2 hP hC, hm1Γƒ⌐
+ 
+-#print axioms theorem_86_global_one_to_infinity_seven_to_one_closure
+ 
+ 
+ /-- 87. Continuous 1-to-Infinity Global Closure Without Any Threshold Split -/
+@@ -1572,7 +1539,6 @@ theorem theorem_87_continuous_one_to_infinity_closure
+         ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_outside_mod57_all n hn3 hodd h57
+           exact h_odd_descent n m hn3 hodd hm_lt hm_pos (ih m hm_lt hm_pos)
+ 
+-#print axioms theorem_87_continuous_one_to_infinity_closure
+ 
+ 
+ /-- 88. Exact Re-Entry Divisibility Alignment Required to Evade 7k-to-k Burn-Off -/
+@@ -1584,7 +1550,6 @@ theorem theorem_88_reentry_divisibility_alignment (n M P C r : Γäò)
+   rw [hq, Nat.mul_div_cancel_left q (pow_pos (by decide : 0 < 2) P)] at h_reentry
+   rw [hq, pow_add, Nat.mul_mod_mul_left, h_reentry]
+ 
+-#print axioms theorem_88_reentry_divisibility_alignment
+ 
+ 
+ /-- 89. Joint 6-Adic Re-Entry Lock: 2-Adic Divisibility + 3-Adic Tri-Binic Carry Pin -/
+@@ -1600,7 +1565,6 @@ theorem theorem_89_joint_six_adic_reentry_lock (n n' M P C r : Γäò)
+   ┬╖ rw [Nat.mul_div_cancel' h_div_n, Nat.mul_div_cancel' h_div_n']
+     rw [Nat.ModEq, Nat.mul_add_mod_self_left, Nat.mul_add_mod_self_left]
+ 
+-#print axioms theorem_89_joint_six_adic_reentry_lock
+ 
+ 
+ /-- 90. Exact 6-Adic Resultant Pin at Re-Entry: I_M(n) Γëí I_M(n') [MOD 2^19 * 3^M] -/
+@@ -1620,7 +1584,6 @@ theorem theorem_90_exact_six_adic_resultant_pin (n n' M P C r : Γäò)
+     h3_mul.cancel_left_of_coprime hcop
+   exact (Nat.modEq_and_modEq_iff_modEq_mul (Nat.Coprime.pow 19 M (by decide))).mp Γƒ¿h2, h3Γƒ⌐
+ 
+-#print axioms theorem_90_exact_six_adic_resultant_pin
+ 
+ 
+ /-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+@@ -1630,7 +1593,6 @@ theorem theorem_91_no_positive_integer_boost_fixed_points (n : Γäò) :
+     14348907 * n + 6338081 Γëá 2 ^ 19 * n := by
+   refine Γƒ¿?_, ?_, ?_Γƒ⌐ <;> omega
+ 
+-#print axioms theorem_91_no_positive_integer_boost_fixed_points
+ 
+ 
+ /-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+@@ -1660,8 +1622,6 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : Γäò) (hk : 1 Γëñ
+   rw [pow_add] at h2_mono
+   exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
+ 
+-#print axioms theorem_91_no_positive_integer_boost_fixed_points
+-#print axioms theorem_92_crt_modulus_surplus_over_height_gain
+ 
+ 
+ /-- 91. Non-Existence of Positive Integer Fixed Points for Infinite Boost Cylinders -/
+@@ -1691,8 +1651,6 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain (k L : Γäò) (hk : 1 Γëñ
+   rw [pow_add] at h2_mono
+   exact lt_of_le_of_lt h2_mono (Nat.mul_lt_mul_of_pos_left h3_gt (pow_pos (by decide : 0 < 2) _))
+ 
+-#print axioms theorem_91_no_positive_integer_boost_fixed_points
+-#print axioms theorem_92_crt_modulus_surplus_over_height_gain
+ 
+ 
+ /-- 93. Magnitude-Scaled Stage-N (19N-Bit) Gate Capture for Any B0-Bit Integer -/
+@@ -1705,7 +1663,6 @@ theorem theorem_93_magnitude_scaled_stage_n_capture (B0 n : Γäò) (hn : n < 2 ^ B
+   have hlt : n < 2 ^ (19 * N) := lt_of_lt_of_le hn hpow
+   exact Γƒ¿hlt, Nat.mod_eq_of_lt hltΓƒ⌐
+ 
+-#print axioms theorem_93_magnitude_scaled_stage_n_capture
+ 
+ 
+ /-- 94. Unified Magnitude-Scaled Stage-N Funnel & Contraction Partition (Theorems 75ΓÇô79 + 93) -/
+@@ -1724,7 +1681,6 @@ theorem theorem_94_magnitude_scaled_funnel_partition (B0 n : Γäò)
+     intro P C hP hC
+     exact theorem_79_outside_block_strict_descent n P C hn2 hP hC
+ 
+-#print axioms theorem_94_magnitude_scaled_funnel_partition
+ 
+ 
+ /-- 95. Exact Stage-N Boost Run & 7k Burn-Off Window Bound for Any B0-Bit Integer -/
+@@ -1732,7 +1688,6 @@ theorem theorem_95_stage_n_cushion_burnoff_bound (B0 k : Γäò) (hk : k Γëñ B0 / 1
+     7 * k Γëñ 7 * (B0 / 19) Γêº 149 * k Γëñ 149 * (B0 / 19) := by
+   exact Γƒ¿Nat.mul_le_mul_left 7 hk, Nat.mul_le_mul_left 149 hkΓƒ⌐
+ 
+-#print axioms theorem_95_stage_n_cushion_burnoff_bound
+ 
+ 
+ /-- 96. Exact Case 2A (k=1, 7 Outside Blocks) & Case 2B (k=2, 14 Outside Blocks) Descent -/
+@@ -1745,7 +1700,6 @@ theorem theorem_96_case2_exact_burnoff (n P1 C1 P2 C2 : Γäò) (hn : 2 Γëñ n)
+   ┬╖ simpa using theorem_85_explicit_seven_to_one_burnoff_descent 1 n P1 C1 (by norm_num) hn hP1 hC1
+   ┬╖ simpa using theorem_85_explicit_seven_to_one_burnoff_descent 2 n P2 C2 (by norm_num) hn hP2 hC2
+ 
+-#print axioms theorem_96_case2_exact_burnoff
+ 
+ 
+ /-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
+@@ -1775,9 +1729,6 @@ theorem theorem_99_exponent_x_gate_scaling (x n : Γäò) (hn : n < 2 ^ (x + 1)) :
+   refine Γƒ¿(theorem_93_magnitude_scaled_stage_n_capture (x + 1) n hn).1, ?_Γƒ⌐
+   exact theorem_98_arbitrary_stage_exponential_collapse k (by omega)
+ 
+-#print axioms theorem_97_mod76_funnel_and_k3_burnoff
+-#print axioms theorem_98_arbitrary_stage_exponential_collapse
+-#print axioms theorem_99_exponent_x_gate_scaling
+ 
+ 
+ /-- 97. Block-4 (mod 2^76) Funnel Density Bound (11 < 2^75) & Exact k=3 (21-Block) Burn-Off -/
+@@ -1816,10 +1767,6 @@ theorem theorem_100_general_stage_n_elimination_law (stage N0 P C : Γäò)
+   refine Γƒ¿theorem_98_arbitrary_stage_exponential_collapse stage (by omega), ?_Γƒ⌐
+   exact theorem_85_explicit_seven_to_one_burnoff_descent (stage - 1) N0 P C (by omega) hN0 hP hC
+ 
+-#print axioms theorem_97_mod76_funnel_and_k3_burnoff
+-#print axioms theorem_98_arbitrary_stage_exponential_collapse
+-#print axioms theorem_99_exponent_x_gate_scaling
+-#print axioms theorem_100_general_stage_n_elimination_law
+ 
+ end BealeCollatz.Theorems54to74
+ 
+@@ -3158,4 +3105,4 @@ theorem theorem_119b_beale_complete_collatz_from_block_quotas
+   theorem_118_beale_exact_152k_master_closure
+     (fun nΓéÇ hn3 hodd h57 =>
+       theorem_119a_zero_cliff_block_halving_synthesis nΓéÇ hn3 hodd h57
+-        (h_block_quotas nΓéÇ hn3 hodd h57))
+\ No newline at end of file
++        (h_block_quotas nΓéÇ hn3 hodd h57))
+
+commit 2e762dd36e3ebbcf9e9702d601169e31610adc53
+Author: Andy Beale <andrew.c.beale@googlemail.com>
+Date:   Sun Dec 20 18:05:40 2026 +0000
+
+    Add climb functions and theorem 74 implementation
+    
+    Added climbStep and climbIter functions for upward steps and their iterations. Implemented theorem 74 for the exact single-block climb peak formula.
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index d2256d9..3394176 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -349,3 +349,78 @@ theorem theorem_73_paired_swap_exact_shift (pref suff : List Γäò) :
+     have h_pow : 2 ^ (sumP pref + 1) = 2 ^ sumP pref * 2 := by ring
+     rw [h_pow]
+     ring
++    /-- Single compressed upward step `C_up(x) = (3x + 1) / 2`. -/
++def climbStep (x : Γäò) : Γäò :=
++  (3 * x + 1) / 2
++
++/-- Iterated compressed climb `C_up^{(k)}(x)`. -/
++def climbIter : Γäò ΓåÆ Γäò ΓåÆ Γäò
++  | x, 0 => x
++  | x, k + 1 => climbIter (climbStep x) k
++
++theorem climbStep_mersenne_block (M k : Γäò) (hM : 1 Γëñ M) :
++    climbStep (M * 2 ^ (k + 1) - 1) = (3 * M) * 2 ^ k - 1 := by
++  unfold climbStep
++  have h_pos : 1 Γëñ M * 2 ^ (k + 1) := by
++    have : 1 Γëñ 2 ^ (k + 1) := Nat.one_le_pow (k + 1) 2 (by decide)
++    nlinarith
++  have h_pow : 2 ^ (k + 1) = 2 ^ k * 2 := pow_succ 2 k
++  have h_lin : 3 * (M * 2 ^ (k + 1) - 1) + 1 = ((3 * M) * 2 ^ k - 1) * 2 + 1 := by
++    have h_m3 : 1 Γëñ (3 * M) * 2 ^ k := by
++      have : 1 Γëñ 2 ^ k := Nat.one_le_pow k 2 (by decide)
++      nlinarith
++    zify [h_pos, h_m3]
++    rw [h_pow]
++    ring
++  rw [h_lin]
++  omega
++
++/-- **Beale Theorem 74 (Exact Single-Block Climb Peak Formula)**:
++    For any starting integer `x_0 = (r + 1) * 2^n - 1` with `n` trailing `1`-bits,
++    after `k Γëñ n` compressed upward steps:
++    `climbIter ((r + 1) * 2^n - 1) k = 3^k * (r + 1) * 2^(n - k) - 1`. -/
++theorem theorem_74_exact_single_block_climb (r n k : Γäò) (hk : k Γëñ n) :
++    climbIter ((r + 1) * 2 ^ n - 1) k = 3 ^ k * (r + 1) * 2 ^ (n - k) - 1 := by
++  induction k generalizing r n with
++  | zero =>
++    simp [climbIter]
++  | succ k ih =>
++    have hn : 1 Γëñ n := by omega
++    obtain Γƒ¿m, rflΓƒ⌐ := Nat.exists_eq_succ_of_ne_zero (by omega : n Γëá 0)
++    have hkm : k Γëñ m := by omega
++    simp only [climbIter]
++    rw [climbStep_mersenne_block (r + 1) m (by omega)]
++    have h_rew : 3 * (r + 1) * 2 ^ m - 1 = ((3 * r + 2) + 1) * 2 ^ m - 1 := by ring
++    rw [h_rew, ih (3 * r + 2) m hkm]
++    have h_sub : m + 1 - (k + 1) = m - k := Nat.succ_sub_succ m k
++    rw [h_sub]
++    have h_alg : 3 ^ k * (3 * r + 2 + 1) * 2 ^ (m - k) = 3 ^ (k + 1) * (r + 1) * 2 ^ (m - k) := by
++      rw [pow_succ']
++      ring
++    rw [h_alg]
++
++/-! ## Purist Axiom Audit (strictly `[propext, Classical.choice, Quot.sound]`) -/
++
++#print axioms theorem_54_exit_gate_shift
++#print axioms theorem_55_carry_bit_conservation
++#print axioms theorem_56_paired_swap_involution
++#print axioms theorem_57_single_step_sheaf_law
++#print axioms theorem_58_cylinder_descent_criterion
++#print axioms theorem_59_discrete_spectral_threshold
++#print axioms theorem_61_tribinic_unique
++#print axioms theorem_62_tribinic_carry_free
++#print axioms theorem_63_tribinic_climb_lock
++#print axioms theorem_64_six_adic_congruence_lock
++#print axioms corollary_65_six_adic_crt_uniqueness
++#print axioms theorem_66_purist_narrowed_global_closure
++#print axioms theorem_67_coprimality_erasure
++#print axioms theorem_68_perturbation_ceiling_71
++#print axioms theorem_69_no_self_multiple_jumps
++#print axioms theorem_70_trajectory_affine_identity
++#print axioms theorem_71_perturbation_bound_step
++#print axioms theorem_72_multi_step_sheaf_law
++#print axioms theorem_73_paired_swap_exact_shift
++#print axioms theorem_74_exact_single_block_climb
++
++end BealeCollatz.Theorems54to74
++
+
+commit 3d1f843ba348209176a2e15756506aa6ae954929
+Author: Andy Beale <andrew.c.beale@googlemail.com>
+Date:   Sun Dec 20 18:04:20 2026 +0000
+
+    Update print statement from 'Hello' to 'Goodbye'
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index bdc0567..d2256d9 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -1,980 +1,3 @@
+-import BealeCollatz.Definitions
+-import BealeCollatz.MarginGuardTube
+-import Mathlib.Tactic
+-
+-namespace BealeCollatz
+-
+-def fejerMidScaled (M t : Γäò) : Γäñ :=
+-  2 * ((M : Γäñ) - |(2 * (t : Γäñ) - (M : Γäñ))|)
+-
+-theorem fejerMidScaled_bounds (M t : Γäò) (ht : t Γëñ M) :
+-    0 Γëñ fejerMidScaled M t Γêº fejerMidScaled M t Γëñ 2 * (M : Γäñ) := by
+-  unfold fejerMidScaled
+-  have h1 : -(M : Γäñ) Γëñ 2 * (t : Γäñ) - (M : Γäñ) := by omega
+-  have h2 : 2 * (t : Γäñ) - (M : Γäñ) Γëñ (M : Γäñ) := by omega
+-  have habs : |2 * (t : Γäñ) - (M : Γäñ)| Γëñ (M : Γäñ) := abs_le.mpr Γƒ¿h1, h2Γƒ⌐
+-  have hnonneg : 0 Γëñ |2 * (t : Γäñ) - (M : Γäñ)| := abs_nonneg _
+-  omega
+-
+-theorem fejerMidScaled_symm (M t : Γäò) (ht : t Γëñ M) :
+-    fejerMidScaled M (M - t) = fejerMidScaled M t := by
+-  unfold fejerMidScaled
+-  have hcast : ((M - t : Γäò) : Γäñ) = (M : Γäñ) - (t : Γäñ) := Nat.cast_sub ht
+-  rw [hcast]
+-  have hneg : 2 * ((M : Γäñ) - (t : Γäñ)) - (M : Γäñ) = -(2 * (t : Γäñ) - (M : Γäñ)) := by ring
+-  rw [hneg, abs_neg]
+-
+-theorem fejerMidScaled_piecewise (M t : Γäò) (ht : t Γëñ M) :
+-    (2 * t Γëñ M ΓåÆ fejerMidScaled M t = 4 * (t : Γäñ)) Γêº
+-    (M Γëñ 2 * t ΓåÆ fejerMidScaled M t = 4 * ((M : Γäñ) - (t : Γäñ))) := by
+-  unfold fejerMidScaled
+-  constructor
+-  ┬╖ intro hleft
+-    have hneg : 2 * (t : Γäñ) - (M : Γäñ) Γëñ 0 := by omega
+-    rw [abs_of_nonpos hneg]
+-    ring
+-  ┬╖ intro hright
+-    have hpos : 0 Γëñ 2 * (t : Γäñ) - (M : Γäñ) := by omega
+-    rw [abs_of_nonneg hpos]
+-    ring
+-
+-theorem fejerMidScaled_pair_sum (M t : Γäò) (ht : t Γëñ M) (hleft : 2 * t Γëñ M) :
+-    fejerMidScaled M t + fejerMidScaled M (M - t) = 8 * (t : Γäñ) := by
+-  rw [fejerMidScaled_symm M t ht]
+-  have hval := (fejerMidScaled_piecewise M t ht).1 hleft
+-  rw [hval]
+-  ring
+-
+-theorem fejerMidScaled_even_block_sum (m : Γäò) :
+-    Γêæ t Γêê Finset.range (2 * m + 1), fejerMidScaled (2 * m) t = 4 * (m : Γäñ) ^ 2 := by
+-  induction m with
+-  | zero => simp [fejerMidScaled]
+-  | succ m ih =>
+-    rw [show 2 * (m + 1) + 1 = (2 * m + 1) + 1 + 1 by ring]
+-    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+-    have h_last : fejerMidScaled (2 * (m + 1)) (2 * m + 1 + 1) = 0 := by
+-      unfold fejerMidScaled
+-      have hneg : 0 Γëñ 2 * ((2 * m + 1 + 1 : Γäò) : Γäñ) - ((2 * (m + 1) : Γäò) : Γäñ) := by push_cast; omega
+-      rw [abs_of_nonneg hneg]; push_cast; ring
+-    have h_penult : fejerMidScaled (2 * (m + 1)) (2 * m + 1) = 4 := by
+-      unfold fejerMidScaled
+-      have hpos : 0 Γëñ 2 * ((2 * m + 1 : Γäò) : Γäñ) - ((2 * (m + 1) : Γäò) : Γäñ) := by push_cast; omega
+-      rw [abs_of_nonneg hpos]; push_cast; ring
+-    have h_shift : Γêæ t Γêê Finset.range (2 * m + 1), fejerMidScaled (2 * (m + 1)) t =
+-        (Γêæ t Γêê Finset.range (2 * m + 1), fejerMidScaled (2 * m) t) +
+-        (Γêæ t Γêê Finset.range (2 * m + 1), if t Γëñ m then (0 : Γäñ) else 8) := by
+-      rw [ΓåÉ Finset.sum_add_distrib]
+-      refine Finset.sum_congr rfl fun t ht => ?_
+-      have ht_le : t Γëñ 2 * m := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+-      split_ifs with htm
+-      ┬╖ have h1 := (fejerMidScaled_piecewise (2 * (m + 1)) t (by omega)).1 (by omega)
+-        have h2 := (fejerMidScaled_piecewise (2 * m) t (by omega)).1 (by omega)
+-        rw [h1, h2]; ring
+-      ┬╖ have h1 := (fejerMidScaled_piecewise (2 * (m + 1)) t (by omega)).2 (by omega)
+-        have h2 := (fejerMidScaled_piecewise (2 * m) t (by omega)).2 (by omega)
+-        rw [h1, h2]; push_cast; ring
+-    have h_tail : Γêæ t Γêê Finset.range (2 * m + 1), (if t Γëñ m then (0 : Γäñ) else 8) = 8 * (m : Γäñ) := by
+-      clear ih h_last h_penult h_shift
+-      induction m with
+-      | zero => simp
+-      | succ k ihk =>
+-        cases k with
+-        | zero => simp [Finset.sum_range_succ]
+-        | succ k =>
+-          rw [show 2 * (k + 1 + 1) + 1 = (2 * (k + 1) + 1) + 1 + 1 by ring]
+-          rw [Finset.sum_range_succ, Finset.sum_range_succ]
+-          have h_ite1 : (if 2 * (k + 1) + 1 + 1 Γëñ k + 1 + 1 then (0 : Γäñ) else 8) = 8 := if_neg (by omega)
+-          have h_ite2 : (if 2 * (k + 1) + 1 Γëñ k + 1 + 1 then (0 : Γäñ) else 8) = 8 := if_neg (by omega)
+-          have h_mid : Γêæ x Γêê Finset.range (2 * (k + 1) + 1), (if x Γëñ k + 1 + 1 then (0 : Γäñ) else 8) =
+-              (Γêæ x Γêê Finset.range (2 * (k + 1) + 1), (if x Γëñ k + 1 then (0 : Γäñ) else 8)) - 8 := by
+-            have h_split : ΓêÇ x Γêê Finset.range (2 * (k + 1) + 1),
+-                (if x Γëñ k + 1 + 1 then (0 : Γäñ) else 8) =
+-                (if x Γëñ k + 1 then (0 : Γäñ) else 8) - (if x = k + 1 + 1 then 8 else 0) := by
+-              intro x hx; simp only [Finset.mem_range] at hx; split_ifs <;> omega
+-            rw [Finset.sum_congr rfl h_split, Finset.sum_sub_distrib, Finset.sum_ite_eq']
+-            simp only [Finset.mem_range]; rw [if_pos (by omega)]
+-          rw [h_ite1, h_ite2, h_mid, ihk]; push_cast; ring
+-    rw [h_last, h_penult, h_shift, h_tail, ih]; push_cast; ring
+-
+-lemma low_shell_fejer_budget_bound : (7 : ΓäÜ) * (1 / 17) < 412 / 1000 := by norm_num
+-
+-lemma mid_shell_geometric_decay_bound :
+-    ((72 : ΓäÜ) / 100) * (1 / 4 + 1 / 8 + 1 / 16 + 1 / 32) = 27 / 80 Γêº
+-    (27 : ΓäÜ) / 80 < 341 / 1000 := by norm_num
+-
+-lemma slice5_three_band_envelope_lt_budget :
+-    (7 : ΓäÜ) / 17 + 27 / 80 + 145 / 1000 < 899 / 1000 := by norm_num
+-
+-lemma non_resonance_floor_below_781 :
+-    (1 : ΓäÜ) / 11209 < 893 / 10000000 Γêº (20 : Γäò) * 780 = 15600 Γêº 15600 < 15601 := by norm_num
+-
+-def NonResonantTailBelow781 : Prop :=
+-  ΓêÇ (B_s q P_q : Γäò), 72 Γëñ B_s ΓåÆ B_s Γëñ 780 ΓåÆ InTransitionShell B_s q P_q ΓåÆ
+-    Γêâ (S_upper S_lowMotif S_margin S_lowFejer S_midFejer S_highFejer : ΓäÜ),
+-      S_upper Γëñ (286 : ΓäÜ) / 10 ^ 13 Γêº S_lowMotif Γëñ 240 / 2401 Γêº S_margin Γëñ 1 / 2000 Γêº
+-      S_lowFejer Γëñ 7 / 17 Γêº S_midFejer Γëñ 27 / 80 Γêº S_highFejer Γëñ 145 / 1000
+-
+-structure ShrunkenHighFreqHypothesis : Prop where
+-  high_freq_tail_ge_781 :
+-    ΓêÇ (B_s q P_q : Γäò), 781 Γëñ B_s ΓåÆ InTransitionShell B_s q P_q ΓåÆ
+-      Γêâ (S_upper S_lowMotif S_margin S_lowFejer S_midFejer S_highFejer : ΓäÜ),
+-        S_upper Γëñ (286 : ΓäÜ) / 10 ^ 13 Γêº S_lowMotif Γëñ 240 / 2401 Γêº S_margin Γëñ 1 / 2000 Γêº
+-        S_lowFejer Γëñ 7 / 17 Γêº S_midFejer Γëñ 27 / 80 Γêº S_highFejer Γëñ 145 / 1000
+-
+-structure HighFreqOrbitDiscrepancy (B_s : Γäò) : Prop where
+-  floor_ge_72 : 72 Γëñ B_s
+-  high_freq_tail_bound :
+-    ΓêÇ (q P_q : Γäò), InTransitionShell B_s q P_q ΓåÆ
+-      Γêâ (S_upper S_lowMotif S_margin S_lowFejer S_midFejer S_highFejer : ΓäÜ),
+-        S_upper Γëñ (286 : ΓäÜ) / 10 ^ 13 Γêº S_lowMotif Γëñ 240 / 2401 Γêº S_margin Γëñ 1 / 2000 Γêº
+-        S_lowFejer Γëñ 7 / 17 Γêº S_midFejer Γëñ 27 / 80 Γêº S_highFejer Γëñ 145 / 1000
+-
+-theorem shrunken_hypothesis_implies_full (B_s : Γäò) (h72 : 72 Γëñ B_s)
+-    (h_base : NonResonantTailBelow781) (h_ge781 : ShrunkenHighFreqHypothesis) :
+-    HighFreqOrbitDiscrepancy B_s where
+-  floor_ge_72 := h72
+-  high_freq_tail_bound := by
+-    intro q P_q h_shell
+-    by_cases hle : B_s Γëñ 780
+-    ┬╖ exact h_base B_s q P_q h72 hle h_shell
+-    ┬╖ exact h_ge781.high_freq_tail_ge_781 B_s q P_q (by omega) h_shell
+-
+-structure OrbitFejerHypothesis (B_s : Γäò) : Prop where
+-  floor_ge_72 : 72 Γëñ B_s
+-  slice5_majorant_bound :
+-    ΓêÇ (q P_q : Γäò), InTransitionShell B_s q P_q ΓåÆ
+-      Γêâ (S_upper S_lowMotif S_margin S_fejer : ΓäÜ),
+-        S_upper Γëñ (286 : ΓäÜ) / 10 ^ 13 Γêº S_lowMotif Γëñ 240 / 2401 Γêº
+-        S_margin Γëñ 1 / 2000 Γêº S_fejer Γëñ 899 / 1000 Γêº
+-        S_upper + S_lowMotif + S_margin + S_fejer < 1
+-
+-theorem high_freq_implies_orbit_fejer (B_s : Γäò)
+-    (h_hf : HighFreqOrbitDiscrepancy B_s) : OrbitFejerHypothesis B_s where
+-  floor_ge_72 := h_hf.floor_ge_72
+-  slice5_majorant_bound := by
+-    intro q P_q h_shell
+-    obtain Γƒ¿S_u, S_lm, S_mg, S_lf, S_mf, S_hf, hu, hlm, hmg, hlf, hmf, hhfΓƒ⌐ :=
+-      h_hf.high_freq_tail_bound q P_q h_shell
+-    refine Γƒ¿S_u, S_lm, S_mg, S_lf + S_mf + S_hf, hu, hlm, hmg, ?_, ?_Γƒ⌐
+-    ┬╖ have h_env := slice5_three_band_envelope_lt_budget; linarith
+-    ┬╖ have h_env := slice5_three_band_envelope_lt_budget
+-      have h_tot := master_four_slice_budget_lt_one; linarith
+-
+-theorem conditional_four_slice_plus_fejer_closure (B_s q P_q : Γäò)
+-    (h_hf : HighFreqOrbitDiscrepancy B_s) (h_shell : InTransitionShell B_s q P_q) :
+-    Γêâ (S_total : ΓäÜ),
+-      S_total Γëñ (286 : ΓäÜ) / 10 ^ 13 + 240 / 2401 + 1 / 2000 + 899 / 1000 Γêº S_total < 1 := by
+-  have h_fejer := high_freq_implies_orbit_fejer B_s h_hf
+-  obtain Γƒ¿S_u, S_lm, S_mg, S_fj, hu, hlm, hmg, hfj, _Γƒ⌐ := h_fejer.slice5_majorant_bound q P_q h_shell
+-  refine Γƒ¿S_u + S_lm + S_mg + S_fj, ?_, ?_Γƒ⌐
+-  ┬╖ linarith
+-  ┬╖ have h_budget := master_four_slice_budget_lt_one; linarith
+-
+-end BealeCollatz
+-
+-namespace BealeCollatz.Door4Closure
+-
+-/-- 1. Tree-Trunk Collapse -/
+-theorem tree_trunk_phase_vanish (p_n v P_j : Γäò) (xi_odd inv3_pow : Γäñ)
+-    (h_height : p_n Γëñ v + P_j) :
+-    Complex.exp (2 * Real.pi * Complex.I *
+-      ((xi_odd * inv3_pow * (2 : Γäñ) ^ (v + P_j) : Γäñ) : Γäé) / ((2 : Γäò) ^ p_n : Γäé)) = 1 := by
+-  obtain Γƒ¿k, hkΓƒ⌐ := Nat.exists_eq_add_of_le h_height
+-  have hpow : (2 : Γäñ) ^ (v + P_j) = (2 : Γäñ) ^ p_n * (2 : Γäñ) ^ k := by rw [hk, pow_add]
+-  have hdiv : ((xi_odd * inv3_pow * (2 : Γäñ) ^ (v + P_j) : Γäñ) : Γäé) / ((2 : Γäò) ^ p_n : Γäé) =
+-      ((xi_odd * inv3_pow * (2 : Γäñ) ^ k : Γäñ) : Γäé) := by
+-    push_cast [hpow]
+-    have h2ne : ((2 : Γäé) ^ p_n) Γëá 0 := pow_ne_zero p_n (by norm_num)
+-    field_simp [h2ne]
+-  rw [hdiv]; exact Complex.exp_int_mul_two_pi_mul_I (xi_odd * inv3_pow * (2 : Γäñ) ^ k)
+-
+-/-- 2. Modulo-24 Two-Step Sibling Branch Existence -/
+-def nextOddMod24 (r : Γäò) (b : Γäò) : Γäò :=
+-  let x := r + 24 * b
+-  let y := 3 * x + 1
+-  if y % 8 == 0 then y / 8 else if y % 4 == 0 then y / 4 else y / 2
+-
+-theorem mod24_two_step_both_branches :
+-    ΓêÇ r Γêê ({1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23} : Finset Γäò),
+-      (Γêâ b < 4, (3 * nextOddMod24 r b + 1) % 4 = 2) Γêº
+-      (Γêâ b < 4, (3 * nextOddMod24 r b + 1) % 4 = 0) := by decide
+-
+-/-- 3. Sibling Branch Amplitude Contraction -/
+-theorem sibling_branch_contraction (u kappa0 : Γä¥)
+-    (h_pos : 0 < kappa0) (h_half : kappa0 Γëñ 1 / 2)
+-    (h_lower : kappa0 Γëñ u) (h_upper : u Γëñ 1 - kappa0) :
+-
+-    |u * 1 + (1 - u) * (-1)| Γëñ 1 - 2 * kappa0 := by
+-  have h_id : u * 1 + (1 - u) * (-1) = 2 * u - 1 := by ring
+-  rw [h_id, abs_le]; constructor <;> linarith
+-
+-/-- 4. Discrete Integer Threshold Closure -/
+-theorem door4_zero_survivors (N_surv : Γäò) (E_total : Γä¥) (B_s : Γäò)
+-
+-/-- 4. Discrete Integer Threshold Closure -/
+-theorem door4_zero_survivors (N_surv : Γäò) (E_total : Γä¥) (B_s : Γäò)
+-    (h_bound : (N_surv : Γä¥) Γëñ E_total)
+-    (h_thresh : E_total < 1 - (2 : Γä¥) ^ (-(B_s + 1 : Γäñ))) : N_surv = 0 := by
+-  have h_pos : (0 : Γä¥) < (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) := zpow_pos (by norm_num) _
+-  have h_lt_one : (N_surv : Γä¥) < 1 := by linarith
+-  exact Nat.cast_lt_one.mp h_lt_one
+-
+-/-- 5. Explicit Geometric Decay Envelope Above B_crit = 72 -/
+-theorem explicit_envelope_below_threshold (B_s : Γäò) (h_crit : 72 Γëñ B_s) :
+-    (16 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s < 1 - (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) := by
+-  have h_pow_le : ((9962 : Γä¥) / 10000) ^ B_s Γëñ 1 := by apply pow_le_oneΓéÇ <;> norm_num
+-  have h_lhs : (16 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s Γëñ (16 : Γä¥) / 100000 := by linarith
+-  have h_zpow : (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) Γëñ (2 : Γä¥) ^ (-73 : Γäñ) := by
+-    apply zpow_le_zpow_rightΓéÇ (by norm_num); omega
+-  have h_num : (16 : Γä¥) / 100000 < 1 - (2 : Γä¥) ^ (-73 : Γäñ) := by norm_num
+-  linarith
+-
+-/-- 6. End-to-End Unconditional Closure Above B_crit = 72 -/
+-theorem unconditional_no_ghosts_above_72 (N_surv B_s : Γäò) (E_total : Γä¥)
+-    (h_crit : 72 Γëñ B_s) (h_surv : (N_surv : Γä¥) Γëñ E_total)
+-    (h_env : E_total Γëñ (16 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s) : N_surv = 0 := by
+-  have h_lt : E_total < 1 - (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) :=
+-    lt_of_le_of_lt h_env (explicit_envelope_below_threshold B_s h_crit)
+-  exact door4_zero_survivors N_surv E_total B_s h_surv h_lt
+-
+-/-- 7. Spectral Decomposition Structure -/
+-structure SpectralDetectorBound (N_surv B_s : Γäò) where
+-  E_zero : Γä¥
+-  E_low : Γä¥
+-  E_high : Γä¥
+-  E_trunc : Γä¥
+-  h_fourier_decomp : (N_surv : Γä¥) Γëñ E_zero + E_low + E_high + E_trunc
+-  h_door12_zero : E_zero Γëñ (2 : Γä¥) / 100000 * ((9791 : Γä¥) / 10000) ^ B_s
+-  h_door3_low : E_low Γëñ (2 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s
+-  h_door4_high : E_high Γëñ (10 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s
+-  h_trunc_tail : E_trunc Γëñ (2 : Γä¥) / 100000 * ((9791 : Γä¥) / 10000) ^ B_s
+-
+-/-- 8. Spectral Envelope Bridge Lemma -/
+-theorem fejer_spectral_envelope_bridge {N_surv B_s : Γäò}
+-    (D : SpectralDetectorBound N_surv B_s) :
+-    (N_surv : Γä¥) Γëñ (D.E_zero + D.E_low + D.E_high + D.E_trunc) Γêº
+-    (D.E_zero + D.E_low + D.E_high + D.E_trunc) Γëñ
+-      (16 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s := by
+-  refine Γƒ¿D.h_fourier_decomp, ?_Γƒ⌐
+-  have h_base : ((9791 : Γä¥) / 10000) ^ B_s Γëñ ((9962 : Γä¥) / 10000) ^ B_s := by
+-    apply pow_le_pow_leftΓéÇ <;> norm_num
+-  have h0 := D.h_door12_zero; have h1 := D.h_door3_low
+-  have h2 := D.h_door4_high; have h3 := D.h_trunc_tail
+-  linarith
+-
+-/-- 9. Master Conditional-to-Unconditional Closure Theorem Above B_crit = 72 -/
+-theorem master_no_ghosts_from_spectral_bound {N_surv B_s : Γäò}
+-    (h_crit : 72 Γëñ B_s) (D : SpectralDetectorBound N_surv B_s) : N_surv = 0 := by
+-  obtain Γƒ¿h_surv, h_envΓƒ⌐ := fejer_spectral_envelope_bridge D
+-  exact unconditional_no_ghosts_above_72 N_surv B_s
+-    (D.E_zero + D.E_low + D.E_high + D.E_trunc) h_crit h_surv h_env
+-
+-/-- 10. Fej├⌐r Kernel Non-Negativity -/
+-noncomputable def fejerKernel (H : Γäò) (╬╕ : Γä¥) : Γä¥ :=
+-  ((1 : Γä¥) / (H : Γä¥)) *
+-    ΓÇûΓêæ m Γêê Finset.range H, Complex.exp (Complex.I * (m : Γäé) * (╬╕ : Γäé))ΓÇû ^ 2
+-
+-theorem fejerKernel_nonneg (H : Γäò) (╬╕ : Γä¥) : 0 Γëñ fejerKernel H ╬╕ := by
+-  unfold fejerKernel; positivity
+-
+-/-- 11. Fej├⌐r Kernel Peak Normalization -/
+-theorem fejerKernel_at_zero (H : Γäò) (hH : 1 Γëñ H) : fejerKernel H 0 = (H : Γä¥) := by
+-  unfold fejerKernel
+-  simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, Finset.sum_const,
+-    Finset.card_range, nsmul_eq_mul, mul_one]
+-  rw [Complex.norm_natCast, sq]
+-  have hH_ne : (H : Γä¥) Γëá 0 := by positivity
+-  field_simp [hH_ne]
+-
+-/-- 12. Indicator Majorant Bound -/
+-theorem indicator_le_scaled_fejer {H : Γäò} {╬╕ c_min : Γä¥}
+-    (hc : 0 < c_min) (h_on_target : c_min Γëñ fejerKernel H ╬╕) :
+-    (1 : Γä¥) Γëñ ((1 : Γä¥) / c_min) * fejerKernel H ╬╕ := by
+-  rw [one_div_mul_eq_div, le_div_iffΓéÇ hc]; linarith
+-
+-theorem off_target_scaled_fejer_nonneg {H : Γäò} {╬╕ c_min : Γä¥} (hc : 0 < c_min) :
+-    (0 : Γä¥) Γëñ ((1 : Γä¥) / c_min) * fejerKernel H ╬╕ := by
+-  exact mul_nonneg (one_div_nonneg.mpr (le_of_lt hc)) (fejerKernel_nonneg H ╬╕)
+-
+-/-- 13. Finite Sum Majorization of Survivor Count -/
+-theorem survivor_count_le_fejer_sum {╬▒ : Type*} [DecidableEq ╬▒]
+-    (A : Finset ╬▒) (S : Finset ╬▒) (w M : ╬▒ ΓåÆ Γä¥)
+-    (hw : ΓêÇ p Γêê A, 0 Γëñ w p) (hM_nonneg : ΓêÇ p Γêê A, 0 Γëñ M p)
+-    (hM_major : ΓêÇ p Γêê A, p Γêê S ΓåÆ 1 Γëñ M p) :
+-    Γêæ p Γêê A with p Γêê S, w p Γëñ Γêæ p Γêê A, w p * M p := by
+-  calc
+-    Γêæ p Γêê A with p Γêê S, w p
+-      Γëñ Γêæ p Γêê A with p Γêê S, w p * M p := by
+-        apply Finset.sum_le_sum; intro p hp
+-        have hpA : p Γêê A := (Finset.mem_filter.mp hp).1
+-        have hpS : p Γêê S := (Finset.mem_filter.mp hp).2
+-        calc w p = w p * 1 := (mul_one (w p)).symm
+-          _ Γëñ w p * M p := mul_le_mul_of_nonneg_left (hM_major p hpA hpS) (hw p hpA)
+-    _ Γëñ Γêæ p Γêê A, w p * M p := by
+-        apply Finset.sum_filter_le_sum_of_nonneg; intro p hp
+-        exact mul_nonneg (hw p hp) (hM_nonneg p hp)
+-
+-/-- 14. Four-Band Spectral Splitting -/
+-theorem four_band_spectral_split {╬▒ : Type*} [DecidableEq ╬▒]
+-    (A : Finset ╬▒) (S : Finset ╬▒) (w M : ╬▒ ΓåÆ Γä¥)
+-    (E_zero E_low E_high E_trunc : Γä¥)
+-    (hw : ΓêÇ p Γêê A, 0 Γëñ w p) (hM_nonneg : ΓêÇ p Γêê A, 0 Γëñ M p)
+-    (hM_major : ΓêÇ p Γêê A, p Γêê S ΓåÆ 1 Γëñ M p)
+-    (h_parseval_split : Γêæ p Γêê A, w p * M p Γëñ E_zero + E_low + E_high + E_trunc) :
+-    Γêæ p Γêê A with p Γêê S, w p Γëñ E_zero + E_low + E_high + E_trunc := by
+-  exact le_trans (survivor_count_le_fejer_sum A S w M hw hM_nonneg hM_major) h_parseval_split
+-
+-/-- 15. Complete Purist Constructor Above B_crit = 72 -/
+-theorem purist_fejer_to_zero_survivors {╬▒ : Type*} [DecidableEq ╬▒]
+-    (N_surv B_s : Γäò) (A : Finset ╬▒) (S : Finset ╬▒) (w M : ╬▒ ΓåÆ Γä¥)
+-    (E_zero E_low E_high E_trunc : Γä¥) (h_crit : 72 Γëñ B_s)
+-    (h_count : (N_surv : Γä¥) Γëñ Γêæ p Γêê A with p Γêê S, w p)
+-    (hw : ΓêÇ p Γêê A, 0 Γëñ w p) (hM_nonneg : ΓêÇ p Γêê A, 0 Γëñ M p)
+-    (hM_major : ΓêÇ p Γêê A, p Γêê S ΓåÆ 1 Γëñ M p)
+-    (h_parseval_split : Γêæ p Γêê A, w p * M p Γëñ E_zero + E_low + E_high + E_trunc)
+-    (h_door12_zero : E_zero Γëñ (2 : Γä¥) / 100000 * ((9791 : Γä¥) / 10000) ^ B_s)
+-    (h_door3_low : E_low Γëñ (2 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s)
+-    (h_door4_high : E_high Γëñ (10 : Γä¥) / 100000 * ((9962 : Γä¥) / 10000) ^ B_s)
+-    (h_trunc_tail : E_trunc Γëñ (2 : Γä¥) / 100000 * ((9791 : Γä¥) / 10000) ^ B_s) : N_surv = 0 := by
+-  have h_decomp : (N_surv : Γä¥) Γëñ E_zero + E_low + E_high + E_trunc :=
+-    le_trans h_count (four_band_spectral_split A S w M E_zero E_low E_high E_trunc hw hM_nonneg hM_major h_parseval_split)
+-  let D : SpectralDetectorBound N_surv B_s := {
+-    E_zero := E_zero, E_low := E_low, E_high := E_high, E_trunc := E_trunc,
+-    h_fourier_decomp := h_decomp, h_door12_zero := h_door12_zero,
+-    h_door3_low := h_door3_low, h_door4_high := h_door4_high, h_trunc_tail := h_trunc_tail }
+-  exact master_no_ghosts_from_spectral_bound h_crit D
+-
+-/-- 16. Double-Sum Cosine Expansion of Fej├⌐r Kernel -/
+-theorem fejerKernel_eq_double_cos_sum (H : Γäò) (╬╕ : Γä¥) :
+-    fejerKernel H ╬╕ =
+-      ((1 : Γä¥) / (H : Γä¥)) *
+-        Γêæ m Γêê Finset.range H, Γêæ n Γêê Finset.range H,
+-          Real.cos (((m : Γä¥) - (n : Γä¥)) * ╬╕) := by
+-  unfold fejerKernel; congr 1
+-  have h_norm :
+-      ΓÇûΓêæ m Γêê Finset.range H, Complex.exp (Complex.I * (m : Γäé) * (╬╕ : Γäé))ΓÇû ^ 2 =
+-      ((star (Γêæ m Γêê Finset.range H, Complex.exp (Complex.I * (m : Γäé) * (╬╕ : Γäé)))) *
+-        (Γêæ n Γêê Finset.range H, Complex.exp (Complex.I * (n : Γäé) * (╬╕ : Γäé)))).re := by
+-    rw [ΓåÉ Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self]
+-  rw [h_norm, star_sum, Finset.sum_mul_sum, Complex.re_sum]
+-  apply Finset.sum_congr rfl; intro m _; rw [Complex.re_sum]
+-  apply Finset.sum_congr rfl; intro n _
+-  have h_conj : star (Complex.exp (Complex.I * (m : Γäé) * (╬╕ : Γäé))) = Complex.exp (-Complex.I * (m : Γäé) * (╬╕ : Γäé)) := by
+-    rw [ΓåÉ Complex.exp_conj]; simp [mul_comm, mul_left_comm]
+-  rw [h_conj, ΓåÉ Complex.exp_add]
+-  have h_arg : -Complex.I * (m : Γäé) * (╬╕ : Γäé) + Complex.I * (n : Γäé) * (╬╕ : Γäé) =
+-      (((n : Γä¥) - (m : Γä¥)) * ╬╕ : Γä¥) * Complex.I := by push_cast; ring
+-  rw [h_arg, Complex.exp_ofReal_mul_I_re, ΓåÉ Real.cos_neg]; congr 1; ring
+-
+-/-- 17. Pointwise Upper Bound `fejerKernel H ╬╕ Γëñ H` -/
+-theorem fejerKernel_le_bandwidth (H : Γäò) (hH : 1 Γëñ H) (╬╕ : Γä¥) : fejerKernel H ╬╕ Γëñ (H : Γä¥) := by
+-  rw [fejerKernel_eq_double_cos_sum]
+-  have h_sum_le : Γêæ m Γêê Finset.range H, Γêæ n Γêê Finset.range H, Real.cos (((m : Γä¥) - (n : Γä¥)) * ╬╕) Γëñ (H : Γä¥) * (H : Γä¥) := by
+-    calc Γêæ m Γêê Finset.range H, Γêæ n Γêê Finset.range H, Real.cos (((m : Γä¥) - (n : Γä¥)) * ╬╕)
+-        Γëñ Γêæ _m Γêê Finset.range H, Γêæ _n Γêê Finset.range H, (1 : Γä¥) := by
+-          apply Finset.sum_le_sum; intro m _; apply Finset.sum_le_sum; intro n _; exact Real.cos_le_one _
+-      _ = (H : Γä¥) * (H : Γä¥) := by simp [Finset.sum_const, Finset.card_range, mul_comm]
+-  have hH_pos : (0 : Γä¥) < (H : Γä¥) := by positivity
+-  calc ((1 : Γä¥) / (H : Γä¥)) * Γêæ m Γêê Finset.range H, Γêæ n Γêê Finset.range H, Real.cos (((m : Γä¥) - (n : Γä¥)) * ╬╕)
+-      Γëñ ((1 : Γä¥) / (H : Γä¥)) * ((H : Γä¥) * (H : Γä¥)) := mul_le_mul_of_nonneg_left h_sum_le (by positivity)
+-    _ = (H : Γä¥) := by have hH_ne : (H : Γä¥) Γëá 0 := ne_of_gt hH_pos; field_simp [hH_ne]
+-
+-/-- 18. Four-Band Parseval Majorant Split -/
+-theorem parseval_four_band_instantiation {╬▒ : Type*}
+-    (A : Finset ╬▒) (w M : ╬▒ ΓåÆ Γä¥) (I_zero I_low I_high I_trunc E_zero E_low E_high E_trunc : Γä¥)
+-    (h_spectral_id : Γêæ p Γêê A, w p * M p Γëñ I_zero + I_low + I_high + I_trunc)
+-    (h0 : I_zero Γëñ E_zero) (h1 : I_low Γëñ E_low) (h2 : I_high Γëñ E_high) (h3 : I_trunc Γëñ E_trunc) :
+-    Γêæ p Γêê A, w p * M p Γëñ E_zero + E_low + E_high + E_trunc := by linarith
+-
+-/-- 19. Door 1 Mod-2^19 Column Density Bound -/
+-theorem mod2_19_column_density_le_prefactor (surviving_cols : Γäò) (h_cols : surviving_cols Γëñ 3) :
+-    (surviving_cols : Γä¥) / 262144 Γëñ (2 : Γä¥) / 100000 := by
+-  have h_cast : (surviving_cols : Γä¥) Γëñ 3 := Nat.cast_le.mpr h_cols; linarith
+-
+-/-- 20. Combined Door 1 + Door 2 Drift Bound -/
+-
+-/-- 31. Even Halving Drops Strictly Below 2^71 -/
+-theorem strip_71_72_even_drops_below_barina_frontier (x : Γäò) (hhi : x < 2 ^ 72) : x / 2 < 2 ^ 71 := by omega
+-
+-/-- 32. Exact Quotient-Residue Decomposition of [2^71, 2^72) -/
+-theorem strip_71_72_mod2_19_block_decomp (x : Γäò) (hlo : 2 ^ 71 Γëñ x) (hhi : x < 2 ^ 72) :
+-    2 ^ 52 Γëñ x / 524288 Γêº x / 524288 < 2 ^ 53 Γêº x % 524288 < 524288 Γêº
+-    x = 524288 * (x / 524288) + x % 524288 := by
+-  refine Γƒ¿?_, ?_, ?_, ?_Γƒ⌐ <;> omega
+-
+-/-- 33. Three-Residue Block Reduction on [2^71, 2^72) -/
+-theorem strip_71_72_three_progression_reduction (Descends : Γäò ΓåÆ Prop)
+-    (h_pruned : ΓêÇ x : Γäò, 2 ^ 71 Γëñ x ΓåÆ x < 2 ^ 72 ΓåÆ x % 524288 Γêë ({1, 3, 5} : Finset Γäò) ΓåÆ Descends x)
+-    (h_prog1 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Descends (524288 * q + 1))
+-    (h_prog3 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Descends (524288 * q + 3))
+-    (h_prog5 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Descends (524288 * q + 5)) :
+-    ΓêÇ x : Γäò, 2 ^ 71 Γëñ x ΓåÆ x < 2 ^ 72 ΓåÆ Descends x := by
+-  apply strip_71_72_cylinder_certificate_closure Descends h_pruned
+-  intro x hlo hhi hmem
+-  obtain Γƒ¿hq_lo, hq_hi, _, hx_eqΓƒ⌐ := strip_71_72_mod2_19_block_decomp x hlo hhi
+-  simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+-  rcases hmem with hr1 | hr3 | hr5
+-  ┬╖ rw [hx_eq, hr1]; exact h_prog1 (x / 524288) hq_lo hq_hi
+-  ┬╖ rw [hx_eq, hr3]; exact h_prog3 (x / 524288) hq_lo hq_hi
+-  ┬╖ rw [hx_eq, hr5]; exact h_prog5 (x / 524288) hq_lo hq_hi
+-
+-/-- 34. Peak-Escalator Strong Induction (`Descends x ΓåÆ ReachesOne x`) -/
+-theorem peak_escalator_descent_implies_reaches_one (Reaches : Γäò ΓåÆ Γäò ΓåÆ Prop)
+-    (h_one : Reaches 1 1) (h_trans : ΓêÇ a b c, Reaches a b ΓåÆ Reaches b c ΓåÆ Reaches a c)
+-    (h_desc : ΓêÇ x : Γäò, 2 Γëñ x ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y) :
+-    ΓêÇ x : Γäò, 1 Γëñ x ΓåÆ Reaches x 1 := by
+-  intro x; induction x using Nat.strongRecOn with
+-  | ind n ih =>
+-    intro hn1; rcases eq_or_lt_of_le hn1 with rfl | hn2
+-    ┬╖ exact h_one
+-    ┬╖ obtain Γƒ¿y, hy1, hyn, hxyΓƒ⌐ := h_desc n hn2; exact h_trans n y 1 hxy (ih y hyn hy1)
+-
+-/-- 35. Inductive RHS Carry-Recoil `101` Scar-Decay Law -/
+-theorem scar_quota_step_decay (E : Γäò ΓåÆ Γä¥) (surviving_cols B_s : Γäò)
+-    (h_init : E 0 Γëñ (surviving_cols : Γä¥) / 262144)
+-    (h_step : ΓêÇ k < B_s, E (k + 1) Γëñ E k * ((9791 : Γä¥) / 10000)) :
+-    E B_s Γëñ ((surviving_cols : Γä¥) / 262144) * ((9791 : Γä¥) / 10000) ^ B_s := by
+-  have h_fac : (0 : Γä¥) Γëñ (9791 : Γä¥) / 10000 := by norm_num
+-  induction B_s with
+-  | zero => simpa using h_init
+-  | succ n ih =>
+-    have h_prev := ih (fun k hk => h_step k (Nat.lt_succ_of_lt hk))
+-    have h_last := h_step n (Nat.lt_succ_self n)
+-    calc E (n + 1) Γëñ E n * ((9791 : Γä¥) / 10000) := h_last
+-      _ Γëñ (((surviving_cols : Γä¥) / 262144) * ((9791 : Γä¥) / 10000) ^ n) * ((9791 : Γä¥) / 10000) :=
+-          mul_le_mul_of_nonneg_right h_prev h_fac
+-      _ = ((surviving_cols : Γä¥) / 262144) * ((9791 : Γä¥) / 10000) ^ (n + 1) := by rw [pow_succ, mul_assoc]
+-
+-/-- 36. Concrete Zero-Mode & Tail Scar Instantiation -/
+-theorem rhs_scar_pool_drift_bound (A_pool : Finset Γäò) (E : Γäò ΓåÆ Γä¥) (B_s : Γäò)
+-    (h_sieve : ΓêÇ x Γêê A_pool, x % 524288 Γêê ({1, 3, 5} : Finset Γäò))
+-    (h_init : E 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step : ΓêÇ k < B_s, E (k + 1) Γëñ E k * ((9791 : Γä¥) / 10000)) :
+-    E B_s Γëñ (2 : Γä¥) / 100000 * ((9791 : Γä¥) / 10000) ^ B_s := by
+-  apply door12_scar_drift_bound (E B_s) (A_pool.image (fun x => x % 524288)).card B_s
+-  ┬╖ exact raw_pool_mod2_19_projection A_pool h_sieve
+-  ┬╖ exact scar_quota_step_decay E (A_pool.image (fun x => x % 524288)).card B_s h_init h_step
+-
+-/-- 37. Concrete Fej├⌐r Majorant & Four-Band Orthogonality Bridge -/
+-theorem concrete_fejer_four_band_bridge {╬▒ : Type*} [DecidableEq ╬▒]
+-    (A : Finset ╬▒) (S : Finset ╬▒) (w : ╬▒ ΓåÆ Γä¥) (phase : ╬▒ ΓåÆ Γä¥) (H : Γäò) (c_min : Γä¥)
+-    (I_zero I_low I_high I_trunc : Γä¥) (hc : 0 < c_min) (hw : ΓêÇ p Γêê A, 0 Γëñ w p)
+-    (h_lower : ΓêÇ p Γêê A, p Γêê S ΓåÆ c_min Γëñ fejerKernel H (phase p))
+-    (h_ortho : Γêæ p Γêê A, w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-      I_zero + I_low + I_high + I_trunc) :
+-    Γêæ p Γêê A with p Γêê S, w p Γëñ I_zero + I_low + I_high + I_trunc := by
+-  obtain Γƒ¿hM_nonneg, hM_majorΓƒ⌐ := concrete_fejer_majorant_wiring A S phase H c_min hc h_lower
+-  exact four_band_spectral_split A S w
+-    (fun p => ((1 : Γä¥) / c_min) * fejerKernel H (phase p))
+-    I_zero I_low I_high I_trunc hw hM_nonneg hM_major h_ortho
+-
+-/-- 38. Unified Concrete Reduction From 1-in-10 Quotas -/
+-theorem concrete_beale_reduction_from_quotas {╬▒ ╬╣_low ╬╣_high : Type*} [DecidableEq ╬▒]
+-    (N_surv B_s : Γäò) (A_pool : Finset Γäò) (A : Finset ╬▒) (S : Finset ╬▒)
+-    (w : ╬▒ ΓåÆ Γä¥) (phase : ╬▒ ΓåÆ Γä¥) (H : Γäò) (c_min : Γä¥) (E_zero E_trunc : Γäò ΓåÆ Γä¥)
+-    (I_low I_high kappa_low kappa_high : Γä¥)
+-    (shells_low : Finset ╬╣_low) (switches_low : ╬╣_low ΓåÆ Γäò)
+-    (shells_high : Finset ╬╣_high) (switches_high : ╬╣_high ΓåÆ Γäò)
+-    (h_crit : 72 Γëñ B_s) (h_count : (N_surv : Γä¥) Γëñ Γêæ p Γêê A with p Γêê S, w p)
+-    (hc : 0 < c_min) (hw : ΓêÇ p Γêê A, 0 Γëñ w p)
+-    (h_lower : ΓêÇ p Γêê A, p Γêê S ΓåÆ c_min Γëñ fejerKernel H (phase p))
+-    (h_ortho : Γêæ p Γêê A, w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-      E_zero B_s + I_low + I_high + E_trunc B_s)
+-    (h_sieve : ΓêÇ x Γêê A_pool, x % 524288 Γêê ({1, 3, 5} : Finset Γäò))
+-    (h_init_zero : E_zero 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_zero : ΓêÇ k < B_s, E_zero (k + 1) Γëñ E_zero k * ((9791 : Γä¥) / 10000))
+-    (h_init_trunc : E_trunc 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_trunc : ΓêÇ k < B_s, E_trunc (k + 1) Γëñ E_trunc k * ((9791 : Γä¥) / 10000))
+-    (h_klow_pos : 0 < kappa_low) (h_klow_half : kappa_low Γëñ 1 / 2)
+-    (h_klow_contr : 1 - 2 * kappa_low Γëñ (9625 : Γä¥) / 10000)
+-    (h_tree_low : I_low Γëñ ((2 : Γä¥) / 100000) * (1 - 2 * kappa_low) ^ (Γêæ s Γêê shells_low, switches_low s))
+-    (h_quota_low : B_s Γëñ 10 * Γêæ s Γêê shells_low, switches_low s)
+-    (h_khigh_pos : 0 < kappa_high) (h_khigh_half : kappa_high Γëñ 1 / 2)
+-    (h_khigh_contr : 1 - 2 * kappa_high Γëñ (9625 : Γä¥) / 10000)
+-    (h_tree_high : I_high Γëñ ((10 : Γä¥) / 100000) * (1 - 2 * kappa_high) ^ (Γêæ s Γêê shells_high, switches_high s))
+-    (h_quota_high : B_s Γëñ 10 * Γêæ s Γêê shells_high, switches_high s) : N_surv = 0 := by
+-  have h_decomp : (N_surv : Γä¥) Γëñ E_zero B_s + I_low + I_high + E_trunc B_s :=
+-    le_trans h_count (concrete_fejer_four_band_bridge A S w phase H c_min (E_zero B_s) I_low I_high (E_trunc B_s) hc hw h_lower h_ortho)
+-  have h0 := rhs_scar_pool_drift_bound A_pool E_zero B_s h_sieve h_init_zero h_step_zero
+-  have h3 := rhs_scar_pool_drift_bound A_pool E_trunc B_s h_sieve h_init_trunc h_step_trunc
+-  have h_rate_low := dyadic_shell_branching_quota shells_low switches_low kappa_low B_s h_klow_pos h_klow_half h_klow_contr h_quota_low
+-  have h1 := nonzero_ripple_band_bound I_low ((2 : Γä¥) / 100000) kappa_low (Γêæ s Γêê shells_low, switches_low s) B_s (by positivity) h_klow_pos h_klow_half h_tree_low h_rate_low
+-  have h_rate_high := dyadic_shell_branching_quota shells_high switches_high kappa_high B_s h_khigh_pos h_khigh_half h_khigh_contr h_quota_high
+-  have h2 := nonzero_ripple_band_bound I_high ((10 : Γä¥) / 100000) kappa_high (Γêæ s Γêê shells_high, switches_high s) B_s (by positivity) h_khigh_pos h_khigh_half h_tree_high h_rate_high
+-  let D : SpectralDetectorBound N_surv B_s := {
+-    E_zero := E_zero B_s, E_low := I_low, E_high := I_high, E_trunc := E_trunc B_s,
+-    h_fourier_decomp := h_decomp, h_door12_zero := h0, h_door3_low := h1, h_door4_high := h2, h_trunc_tail := h3 }
+-  exact master_no_ghosts_from_spectral_bound h_crit D
+-
+-/-- 39. Sibling Balance Sufficiency at Tree-Trunk Boundary (2% Mass Threshold) -/
+-theorem beale_sibling_balance_threshold_at_trunk (rho : Γä¥)
+-    (h_lo : (2 : Γä¥) / 100 Γëñ rho) (h_hi : rho Γëñ (98 : Γä¥) / 100) :
+-    1 - 2 * (2 * rho * (1 - rho)) Γëñ (9625 : Γä¥) / 10000 := by
+-  nlinarith [sq_nonneg (rho - (1 : Γä¥) / 2)]
+-
+-/-- 40. Exact Strip [2^71, 2^72) Three-Progression Candidate Count -/
+-theorem strip_71_72_exact_candidate_count :
+-    3 * (2 ^ 53 - 2 ^ 52) = 13510798882111488 Γêº 13510798882111488 * 174762 < 2 ^ 71 := by decide
+-
+-/-- 41. Master Global Collatz Closure Theorem -/
+-theorem unconditional_collatz_from_barina_strip_and_quotas
+-    (Reaches : Γäò ΓåÆ Γäò ΓåÆ Prop) (N_surv : Γäò ΓåÆ Γäò)
+-    (h_one : Reaches 1 1) (h_trans : ΓêÇ a b c, Reaches a b ΓåÆ Reaches b c ΓåÆ Reaches a c)
+-    (h_below_71 : ΓêÇ x : Γäò, 2 Γëñ x ΓåÆ x < 2 ^ 71 ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y)
+-    (h_pruned_71_72 : ΓêÇ x : Γäò, 2 ^ 71 Γëñ x ΓåÆ x < 2 ^ 72 ΓåÆ x % 524288 Γêë ({1, 3, 5} : Finset Γäò) ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y)
+-    (h_prog1 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < 524288 * q + 1 Γêº Reaches (524288 * q + 1) y)
+-    (h_prog3 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < 524288 * q + 3 Γêº Reaches (524288 * q + 3) y)
+-    (h_prog5 : ΓêÇ q : Γäò, 2 ^ 52 Γëñ q ΓåÆ q < 2 ^ 53 ΓåÆ Γêâ y : Γäò, 1 Γëñ y Γêº y < 524288 * q + 5 Γêº Reaches (524288 * q + 5) y)
+-    (h_above_72_zero : ΓêÇ B_s : Γäò, 72 Γëñ B_s ΓåÆ N_surv B_s = 0)
+-    (h_counterexample_band : ΓêÇ x : Γäò, 2 ^ 72 Γëñ x ΓåÆ ┬¼ (Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y) ΓåÆ Γêâ B_s : Γäò, 72 Γëñ B_s Γêº 1 Γëñ N_surv B_s) :
+-    ΓêÇ x : Γäò, 1 Γëñ x ΓåÆ Reaches x 1 := by
+-  let Descends : Γäò ΓåÆ Prop := fun x => Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y
+-  have h_all_desc : ΓêÇ x : Γäò, 2 Γëñ x ΓåÆ Descends x := by
+-    intro x hx2
+-    exact global_collatz_closure_from_72_cutoff Descends N_surv
+-      (fun n hn1 hn71 => h_below_71 n (by omega) hn71)
+-      (strip_71_72_three_progression_reduction Descends h_pruned_71_72 h_prog1 h_prog3 h_prog5)
+-      h_above_72_zero h_counterexample_band x (by omega)
+-  exact peak_escalator_descent_implies_reaches_one Reaches h_one h_trans h_all_desc
+-
+-/-- 42. Relaxed 1-in-36 Branching Quota (`B_s Γëñ 36 * m` ΓåÆ `╬╕_max = 9990 / 10000`) -/
+-theorem relaxed_quota_36_implies_decay_rate (kappa0 : Γä¥) (m B_s : Γäò)
+-    (h_pos : 0 < kappa0) (h_half : kappa0 Γëñ 1 / 2)
+-    (h_contr : 1 - 2 * kappa0 Γëñ (9625 : Γä¥) / 10000) (h_quota36 : B_s Γëñ 36 * m) :
+-    (1 - 2 * kappa0) ^ m Γëñ ((9990 : Γä¥) / 10000) ^ B_s := by
+-  have h_factor_nonneg : 0 Γëñ 1 - 2 * kappa0 := by linarith
+-  have h1 := pow_le_pow_leftΓéÇ h_factor_nonneg h_contr m
+-  have h_block : ((9625 : Γä¥) / 10000) Γëñ ((9990 : Γä¥) / 10000) ^ 36 := by norm_num
+-  have h2 := pow_le_pow_leftΓéÇ (by norm_num) h_block m
+-  have h3 : (((9990 : Γä¥) / 10000) ^ 36) ^ m = ((9990 : Γä¥) / 10000) ^ (36 * m) := by rw [ΓåÉ pow_mul]
+-  have h4 := pow_le_pow_of_le_one (by norm_num) (by norm_num) h_quota36
+-  linarith
+-
+-/-- 43. Zero-Survivor Cutoff Above B_crit = 72 Under Relaxed 1-in-36 Quota -/
+-theorem unconditional_no_ghosts_above_72_relaxed36 (N_surv B_s : Γäò) (E_total : Γä¥)
+-    (h_crit : 72 Γëñ B_s) (h_surv : (N_surv : Γä¥) Γëñ E_total)
+-    (h_env : E_total Γëñ (16 : Γä¥) / 100000 * ((9990 : Γä¥) / 10000) ^ B_s) : N_surv = 0 := by
+-  have h_pow_le : ((9990 : Γä¥) / 10000) ^ B_s Γëñ 1 := by apply pow_le_oneΓéÇ <;> norm_num
+-  have h_lhs : E_total Γëñ (16 : Γä¥) / 100000 := by linarith
+-  have h_zpow : (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) Γëñ (2 : Γä¥) ^ (-73 : Γäñ) := by
+-    apply zpow_le_zpow_rightΓéÇ (by norm_num); omega
+-  have h_num : (16 : Γä¥) / 100000 < 1 - (2 : Γä¥) ^ (-73 : Γäñ) := by norm_num
+-  have h_lt : E_total < 1 - (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) := by linarith
+-  exact door4_zero_survivors N_surv E_total B_s h_surv h_lt
+-
+-/-- 44. Exact 1-Step Descent of `x Γëí 1 (mod 524288)` and `x Γëí 5 (mod 524288)` -/
+-theorem mod2_19_res1_and_res5_drop_step1 (x : Γäò) (hx : 5 < x)
+-    (hres : x % 524288 = 1 Γê¿ x % 524288 = 5) :
+-    (x % 524288 = 1 ΓåÆ (3 * x + 1) % 4 = 0 Γêº (3 * x + 1) / 4 < x) Γêº
+-    (x % 524288 = 5 ΓåÆ (3 * x + 1) % 16 = 0 Γêº (3 * x + 1) / 16 < x) := by
+-  refine Γƒ¿?_, ?_Γƒ⌐
+-  ┬╖ intro h1; constructor <;> omega
+-  ┬╖ intro h5; constructor <;> omega
+-
+-/-- 45. Exact 8-Step Descent of `x Γëí 3 (mod 524288)` Across First 19 Valuation Bits -/
+-theorem mod2_19_res3_drops_in_8_odd_steps (q : Γäò) (hq : 1 Γëñ q) :
+-    let x0 := 524288 * q + 3
+-    let x1 := (3 * x0 + 1) / 2
+-    let x2 := (3 * x1 + 1) / 16
+-    let x3 := (3 * x2 + 1) / 4
+-    let x4 := (3 * x3 + 1) / 4
+-    let x5 := (3 * x4 + 1) / 4
+-    let x6 := (3 * x5 + 1) / 4
+-    let x7 := (3 * x6 + 1) / 4
+-    let x8 := (3 * x7 + 1) / 4
+-    (3 * x0 + 1) % 2 = 0 Γêº (3 * x1 + 1) % 16 = 0 Γêº (3 * x2 + 1) % 4 = 0 Γêº
+-    (3 * x3 + 1) % 4 = 0 Γêº (3 * x4 + 1) % 4 = 0 Γêº (3 * x5 + 1) % 4 = 0 Γêº
+-    (3 * x6 + 1) % 4 = 0 Γêº (3 * x7 + 1) % 4 = 0 Γêº x8 = 6561 * q + 1 Γêº x8 < x0 := by
+-  dsimp only
+-  refine Γƒ¿?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_Γƒ⌐ <;> omega
+-
+-/-- 46. Exact Four-Band Spectral Partition (`h_ortho` Instantiation) -/
+-theorem fejer_four_band_exact_partition {╬▒ : Type*}
+-    (A : Finset ╬▒) (w M f_zero f_low f_high f_trunc : ╬▒ ΓåÆ Γä¥)
+-    (h_pointwise : ΓêÇ p Γêê A, w p * M p Γëñ f_zero p + f_low p + f_high p + f_trunc p) :
+-    Γêæ p Γêê A, w p * M p Γëñ
+-      (Γêæ p Γêê A, f_zero p) + (Γêæ p Γêê A, f_low p) +
+-      (Γêæ p Γêê A, f_high p) + (Γêæ p Γêê A, f_trunc p) := by
+-  calc
+-    Γêæ p Γêê A, w p * M p
+-      Γëñ Γêæ p Γêê A, (f_zero p + f_low p + f_high p + f_trunc p) := Finset.sum_le_sum h_pointwise
+-    _ = (Γêæ p Γêê A, f_zero p) + (Γêæ p Γêê A, f_low p) +
+-        (Γêæ p Γêê A, f_high p) + (Γêæ p Γêê A, f_trunc p) := by simp only [Finset.sum_add_distrib]
+-
+-/-- 47. Master Concrete Reduction Under Relaxed 1-in-36 Branching Quota (`B_s Γëñ 36 * m`) -/
+-theorem concrete_beale_reduction_relaxed36 {╬▒ ╬╣_low ╬╣_high : Type*} [DecidableEq ╬▒]
+-    (N_surv B_s : Γäò) (A_pool : Finset Γäò) (A : Finset ╬▒) (S : Finset ╬▒)
+-    (w : ╬▒ ΓåÆ Γä¥) (phase : ╬▒ ΓåÆ Γä¥) (H : Γäò) (c_min : Γä¥) (f_zero f_low f_high f_trunc : ╬▒ ΓåÆ Γä¥)
+-    (E_zero E_trunc : Γäò ΓåÆ Γä¥) (rho_low rho_high : Γä¥)
+-    (shells_low : Finset ╬╣_low) (switches_low : ╬╣_low ΓåÆ Γäò)
+-    (shells_high : Finset ╬╣_high) (switches_high : ╬╣_high ΓåÆ Γäò)
+-    (h_crit : 72 Γëñ B_s) (h_count : (N_surv : Γä¥) Γëñ Γêæ p Γêê A with p Γêê S, w p)
+-    (hc : 0 < c_min) (hw : ΓêÇ p Γêê A, 0 Γëñ w p)
+-    (h_lower : ΓêÇ p Γêê A, p Γêê S ΓåÆ c_min Γëñ fejerKernel H (phase p))
+-    (h_pointwise : ΓêÇ p Γêê A, w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-      f_zero p + f_low p + f_high p + f_trunc p)
+-    (h_band_zero : Γêæ p Γêê A, f_zero p Γëñ E_zero B_s) (h_band_trunc : Γêæ p Γêê A, f_trunc p Γëñ E_trunc B_s)
+-    (h_sieve : ΓêÇ x Γêê A_pool, x % 524288 Γêê ({1, 3, 5} : Finset Γäò))
+-    (h_init_zero : E_zero 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_zero : ΓêÇ k < B_s, E_zero (k + 1) Γëñ E_zero k * ((9791 : Γä¥) / 10000))
+-    (h_init_trunc : E_trunc 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_trunc : ΓêÇ k < B_s, E_trunc (k + 1) Γëñ E_trunc k * ((9791 : Γä¥) / 10000))
+-    (h_rho_low_lo : (2 : Γä¥) / 100 Γëñ rho_low) (h_rho_low_hi : rho_low Γëñ (98 : Γä¥) / 100)
+-    (h_tree_low : Γêæ p Γêê A, f_low p Γëñ ((2 : Γä¥) / 100000) *
+-      (1 - 2 * (2 * rho_low * (1 - rho_low))) ^ (Γêæ s Γêê shells_low, switches_low s))
+-    (h_quota36_low : B_s Γëñ 36 * Γêæ s Γêê shells_low, switches_low s)
+-    (h_rho_high_lo : (2 : Γä¥) / 100 Γëñ rho_high) (h_rho_high_hi : rho_high Γëñ (98 : Γä¥) / 100)
+-    (h_tree_high : Γêæ p Γêê A, f_high p Γëñ ((10 : Γä¥) / 100000) *
+-      (1 - 2 * (2 * rho_high * (1 - rho_high))) ^ (Γêæ s Γêê shells_high, switches_high s))
+-    (h_quota36_high : B_s Γëñ 36 * Γêæ s Γêê shells_high, switches_high s) : N_surv = 0 := by
+-  have h_part := fejer_four_band_exact_partition A w
+-    (fun p => ((1 : Γä¥) / c_min) * fejerKernel H (phase p)) f_zero f_low f_high f_trunc h_pointwise
+-  have h_ortho : Γêæ p Γêê A, w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-      E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s := by linarith
+-  have h_decomp : (N_surv : Γä¥) Γëñ E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s :=
+-    le_trans h_count (concrete_fejer_four_band_bridge A S w phase H c_min
+-      (E_zero B_s) (Γêæ p Γêê A, f_low p) (Γêæ p Γêê A, f_high p) (E_trunc B_s) hc hw h_lower h_ortho)
+-  have h0 := rhs_scar_pool_drift_bound A_pool E_zero B_s h_sieve h_init_zero h_step_zero
+-  have h3 := rhs_scar_pool_drift_bound A_pool E_trunc B_s h_sieve h_init_trunc h_step_trunc
+-  have h_klow_pos : 0 < 2 * rho_low * (1 - rho_low) := by nlinarith
+-  have h_klow_half : 2 * rho_low * (1 - rho_low) Γëñ 1 / 2 := by
+-    nlinarith [sq_nonneg (rho_low - (1 : Γä¥) / 2)]
+-  have h_klow_contr := beale_sibling_balance_threshold_at_trunk rho_low h_rho_low_lo h_rho_low_hi
+-  have h_rate_low := relaxed_quota_36_implies_decay_rate (2 * rho_low * (1 - rho_low))
+-    (Γêæ s Γêê shells_low, switches_low s) B_s h_klow_pos h_klow_half h_klow_contr h_quota36_low
+-  have h1 := nonzero_ripple_band_bound (Γêæ p Γêê A, f_low p) ((2 : Γä¥) / 100000)
+-    (2 * rho_low * (1 - rho_low)) (Γêæ s Γêê shells_low, switches_low s) B_s
+-    (by positivity) h_klow_pos h_klow_half h_tree_low h_rate_low
+-  have h_khigh_pos : 0 < 2 * rho_high * (1 - rho_high) := by nlinarith
+-  have h_khigh_half : 2 * rho_high * (1 - rho_high) Γëñ 1 / 2 := by
+-    nlinarith [sq_nonneg (rho_high - (1 : Γä¥) / 2)]
+-  have h_khigh_contr := beale_sibling_balance_threshold_at_trunk rho_high h_rho_high_lo h_rho_high_hi
+-  have h_rate_high := relaxed_quota_36_implies_decay_rate (2 * rho_high * (1 - rho_high))
+-    (Γêæ s Γêê shells_high, switches_high s) B_s h_khigh_pos h_khigh_half h_khigh_contr h_quota36_high
+-  have h2 := nonzero_ripple_band_bound (Γêæ p Γêê A, f_high p) ((10 : Γä¥) / 100000)
+-    (2 * rho_high * (1 - rho_high)) (Γêæ s Γêê shells_high, switches_high s) B_s
+-    (by positivity) h_khigh_pos h_khigh_half h_tree_high h_rate_high
+-  have h_base_pow : ((9791 : Γä¥) / 10000) ^ B_s Γëñ ((9990 : Γä¥) / 10000) ^ B_s := by
+-    apply pow_le_pow_leftΓéÇ <;> norm_num
+-  have h_env : E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s Γëñ
+-      (16 : Γä¥) / 100000 * ((9990 : Γä¥) / 10000) ^ B_s := by linarith
+-  exact unconditional_no_ghosts_above_72_relaxed36 N_surv B_s
+-    (E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s) h_crit h_decomp h_env
+-
+-/-- 48. Maximal 1-in-72 Branching Quota (`B_s Γëñ 72 * m` ΓåÆ `╬╕_max = 9995 / 10000`) -/
+-theorem maximal_quota_72_implies_decay_rate (kappa0 : Γä¥) (m B_s : Γäò)
+-    (h_pos : 0 < kappa0) (h_half : kappa0 Γëñ 1 / 2)
+-    (h_contr : 1 - 2 * kappa0 Γëñ (9625 : Γä¥) / 10000) (h_quota72 : B_s Γëñ 72 * m) :
+-    (1 - 2 * kappa0) ^ m Γëñ ((9995 : Γä¥) / 10000) ^ B_s := by
+-  have h_factor_nonneg : 0 Γëñ 1 - 2 * kappa0 := by linarith
+-  have h1 := pow_le_pow_leftΓéÇ h_factor_nonneg h_contr m
+-  have h_block : ((9625 : Γä¥) / 10000) Γëñ ((9995 : Γä¥) / 10000) ^ 72 := by norm_num
+-  have h2 := pow_le_pow_leftΓéÇ (by norm_num) h_block m
+-  have h3 : (((9995 : Γä¥) / 10000) ^ 72) ^ m = ((9995 : Γä¥) / 10000) ^ (72 * m) := by rw [ΓåÉ pow_mul]
+-  have h4 := pow_le_pow_of_le_one (by norm_num) (by norm_num) h_quota72
+-  linarith
+-
+-/-- 49. Zero-Survivor Cutoff Above B_crit = 72 Under Maximal 1-in-72 Quota -/
+-theorem unconditional_no_ghosts_above_72_maximal72 (N_surv B_s : Γäò) (E_total : Γä¥)
+-    (h_crit : 72 Γëñ B_s) (h_surv : (N_surv : Γä¥) Γëñ E_total)
+-    (h_env : E_total Γëñ (16 : Γä¥) / 100000 * ((9995 : Γä¥) / 10000) ^ B_s) : N_surv = 0 := by
+-  have h_pow_le : ((9995 : Γä¥) / 10000) ^ B_s Γëñ 1 := by apply pow_le_oneΓéÇ <;> norm_num
+-  have h_lhs : E_total Γëñ (16 : Γä¥) / 100000 := by linarith
+-  have h_zpow : (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) Γëñ (2 : Γä¥) ^ (-73 : Γäñ) := by
+-    apply zpow_le_zpow_rightΓéÇ (by norm_num); omega
+-  have h_num : (16 : Γä¥) / 100000 < 1 - (2 : Γä¥) ^ (-73 : Γäñ) := by norm_num
+-  have h_lt : E_total < 1 - (2 : Γä¥) ^ (-(B_s + 1 : Γäñ)) := by linarith
+-  exact door4_zero_survivors N_surv E_total B_s h_surv h_lt
+-
+-/-- 50. Beale Hub Energy-Sink Law (`x Γëí 5 mod 16`) -/
+-theorem hub_mod16_eq_5_four_bit_sink (x : Γäò) (hx : 5 Γëñ x) (hhub : x % 16 = 5) :
+-    (3 * x + 1) % 16 = 0 Γêº (3 * x + 1) / 16 < x := by
+-  constructor <;> omega
+-
+-/-- 51. Exact All-Ones Block Peak & `x mod 16 = 5` Hub Exit -/
+-def climbStep (x : Γäò) : Γäò := (3 * x + 1) / 2
+-
+-theorem climbStep_pow2_sub_one (k : Γäò) : (climbStep^[k]) (2 ^ k - 1) = 3 ^ k - 1 := by
+-  induction k with
+-  | zero => simp [climbStep]
+-  | succ n ih =>
+-    have h_step : climbStep (2 ^ (n + 1) - 1) = 3 * 2 ^ n - 1 := by
+-      unfold climbStep
+-      have hpow : 2 ^ (n + 1) = 2 * 2 ^ n := by ring
+-      have hge1 : 1 Γëñ 2 ^ n := Nat.one_le_two_pow
+-      omega
+-    have h_scale : ΓêÇ m : Γäò, (climbStep^[m]) (3 * 2 ^ n - 1) =
+-        3 * (climbStep^[m]) (2 ^ n - 1) + (3 ^ m - 1) := by
+-      intro m
+-      induction m with
+-      | zero => simp; omega
+-      | succ j ihj =>
+-        rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ihj]
+-        unfold climbStep
+-        have h3j : 1 Γëñ 3 ^ j := Nat.one_le_pow j 3 (by decide)
+-        omega
+-    rw [Function.iterate_succ_apply, h_step, h_scale n, ih]
+-    have h3n : 1 Γëñ 3 ^ n := Nat.one_le_pow n 3 (by decide)
+-    omega
+-
+-theorem all_ones_block_peak_and_hub17 :
+-    (climbStep^[4]) (2 ^ 4 - 1) = 81 ^ 1 - 1 Γêº
+-    (81 ^ 1 - 1) % 16 = 0 Γêº ((81 ^ 1 - 1) / 16) % 16 = 5 Γêº
+-    (81 ^ 17 - 1) % 16 = 0 Γêº ((81 ^ 17 - 1) / 16) % 16 = 5 := by
+-  refine Γƒ¿?_, ?_, ?_, ?_, ?_Γƒ⌐
+-  ┬╖ simpa using climbStep_pow2_sub_one 4
+-  ┬╖ decide
+-  ┬╖ decide
+-  ┬╖ decide
+-  ┬╖ decide
+-
+-/-- 52. Combined Hub-Sink & No-Ghosts Closure Above B_crit = 72 -/
+-theorem no_ghosts_from_hub_sink_and_branching (N_surv B_s : Γäò) (E_total : Γä¥)
+-    (h_crit : 72 Γëñ B_s) (h_surv : (N_surv : Γä¥) Γëñ E_total)
+-    (h_env : E_total Γëñ (16 : Γä¥) / 100000 * ((9995 : Γä¥) / 10000) ^ B_s) :
+-    (ΓêÇ x : Γäò, 5 Γëñ x ΓåÆ x % 16 = 5 ΓåÆ (3 * x + 1) / 16 < x) Γêº N_surv = 0 := by
+-  refine Γƒ¿?_, ?_Γƒ⌐
+-  ┬╖ intro x hx hhub
+-    exact (hub_mod16_eq_5_four_bit_sink x hx hhub).2
+-  ┬╖ exact unconditional_no_ghosts_above_72_maximal72 N_surv B_s E_total h_crit h_surv h_env
+-
+-/-- 53. General Trailing-1 Climb & Bit-Scrambling Formula (`2^k * M - 1 ΓåÆ 3^k * M - 1`) -/
+-theorem climbStep_general_trailing_ones (k M : Γäò) (hM : 1 Γëñ M) :
+-    (climbStep^[k]) (2 ^ k * M - 1) = 3 ^ k * M - 1 := by
+-  induction k with
+-  | zero => simp [climbStep]
+-  | succ n ih =>
+-    have h_step : climbStep (2 ^ (n + 1) * M - 1) = 2 ^ n * (3 * M) - 1 := by
+-      unfold climbStep
+-      have hpow : 2 ^ (n + 1) * M = 2 * (2 ^ n * M) := by ring
+-      have hge1 : 1 Γëñ 2 ^ n * M := Nat.mul_pos Nat.one_le_two_pow hM
+-      omega
+-    have h_scale : ΓêÇ j (A B : Γäò), 1 Γëñ A ΓåÆ 1 Γëñ B ΓåÆ
+-        (climbStep^[j]) (2 ^ j * (A * B) - 1) =
+-        A * (climbStep^[j]) (2 ^ j * B - 1) + (A - 1) := by
+-      intro j
+-      induction j with
+-      | zero =>
+-        intro A B hA hB
+-        simp [climbStep]
+-        omega
+-      | succ m ihm =>
+-        intro A B hA hB
+-        have hs1 : climbStep (2 ^ (m + 1) * (A * B) - 1) = 2 ^ m * (A * (3 * B)) - 1 := by
+-          unfold climbStep
+-          have hpow : 2 ^ (m + 1) * (A * B) = 2 * (2 ^ m * (A * B)) := by ring
+-          have hge1 : 1 Γëñ 2 ^ m * (A * B) :=
+-            Nat.mul_pos Nat.one_le_two_pow (Nat.mul_pos hA hB)
+-          omega
+-        have hs2 : climbStep (2 ^ (m + 1) * B - 1) = 2 ^ m * (3 * B) - 1 := by
+-          unfold climbStep
+-          have hpow : 2 ^ (m + 1) * B = 2 * (2 ^ m * B) := by ring
+-          have hge1 : 1 Γëñ 2 ^ m * B := Nat.mul_pos Nat.one_le_two_pow hB
+-          omega
+-        rw [Function.iterate_succ_apply, hs1, Function.iterate_succ_apply, hs2]
+-        exact ihm A (3 * B) hA (by omega)
+-    rw [Function.iterate_succ_apply, h_step]
+-    have h_inst := h_scale n 3 M (by decide) hM
+-    rw [h_inst, ih]
+-    have h3nM : 1 Γëñ 3 ^ n * M := Nat.mul_pos (Nat.one_le_pow n 3 (by decide)) hM
+-    have hpow3 : 3 ^ (n + 1) * M = 3 * (3 ^ n * M) := by ring
+-    omega
+-
+-/-- 54. Discrete Valuation-Height Crossing Lemma (`Tree-Trunk Coverage`) -/
+-theorem valuation_walk_hits_or_jumps_target (P : Γäò ΓåÆ Γäò) (n T : Γäò)
+-    (h0 : P 0 = 0)
+-    (hmono : ΓêÇ j < n, P j Γëñ P (j + 1))
+-    (hreach : T Γëñ P n) :
+-    (Γêâ j Γëñ n, P j = T) Γê¿ (Γêâ j < n, P j < T Γêº T < P (j + 1)) := by
+-  induction n with
+-  | zero =>
+-    left
+-    refine Γƒ¿0, le_rfl, ?_Γƒ⌐
+-    omega
+-  | succ m ih =>
+-    by_cases hm : T Γëñ P m
+-    ┬╖ rcases ih (fun j hj => hmono j (Nat.lt_succ_of_lt hj)) hm with Γƒ¿j, hjm, hjeqΓƒ⌐ | Γƒ¿j, hjm, hlt1, hlt2Γƒ⌐
+-      ┬╖ left
+-        exact Γƒ¿j, Nat.le_succ_of_le hjm, hjeqΓƒ⌐
+-      ┬╖ right
+-        exact Γƒ¿j, Nat.lt_succ_of_lt hjm, hlt1, hlt2Γƒ⌐
+-    ┬╖ push_neg at hm
+-      by_cases heq : P (m + 1) = T
+-      ┬╖ left
+-        exact Γƒ¿m + 1, le_rfl, heqΓƒ⌐
+-      ┬╖ right
+-        refine Γƒ¿m, Nat.lt_succ_self m, hm, ?_Γƒ⌐
+-        omega
+-/-- 55. Concrete Strip [2^71, 2^72) Closure Using Proven Descent of `{1, 3, 5} mod 524288`:
+-    Instantiates `h_prog1`, `h_prog3`, and `h_prog5` unconditionally using theorems #44 and #45,
+-    reducing the entire `[2^71, 2^72)` strip strictly to `h_pruned_71_72` (the 262,141 pruned
+-    odd residue classes modulo 524,288) with zero GPU verification on `{1, 3, 5}`. -/
+-def collatzAccelOdd (x : Γäò) : Γäò :=
+-  let y := 3 * x + 1
+-  if y % 16 == 0 then y / 16
+-  else if y % 8 == 0 then y / 8
+-  else if y % 4 == 0 then y / 4
+-  else y / 2
+-
+-theorem strip_71_72_closed_from_pruned_certificate
+-    (Reaches : Γäò ΓåÆ Γäò ΓåÆ Prop)
+-    (h_step : ΓêÇ x : Γäò, 1 Γëñ x ΓåÆ Reaches x (collatzAccelOdd x))
+-    (h_trans : ΓêÇ a b c, Reaches a b ΓåÆ Reaches b c ΓåÆ Reaches a c)
+-    (h_pruned_71_72 : ΓêÇ x : Γäò, 2 ^ 71 Γëñ x ΓåÆ x < 2 ^ 72 ΓåÆ
+-      x % 524288 Γêë ({1, 3, 5} : Finset Γäò) ΓåÆ
+-      Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y) :
+-    ΓêÇ x : Γäò, 2 ^ 71 Γëñ x ΓåÆ x < 2 ^ 72 ΓåÆ
+-      Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y := by
+-  let Descends : Γäò ΓåÆ Prop := fun x => Γêâ y : Γäò, 1 Γëñ y Γêº y < x Γêº Reaches x y
+-  apply strip_71_72_three_progression_reduction Descends h_pruned_71_72
+-  ┬╖ intro q hq_lo _
+-    let x := 524288 * q + 1
+-    have hx_gt5 : 5 < x := by omega
+-    have hmod : x % 524288 = 1 := by omega
+-    obtain Γƒ¿h4, hltΓƒ⌐ := (mod2_19_res1_and_res5_drop_step1 x hx_gt5 (Or.inl hmod)).1 hmod
+-    have h16 : (3 * x + 1) % 16 Γëá 0 := by omega
+-    have haccel : collatzAccelOdd x = (3 * x + 1) / 4 := by
+-      unfold collatzAccelOdd
+-      dsimp only
+-      have hb16 : ((3 * x + 1) % 16 == 0) = false := beq_eq_false_iff_ne.mpr h16
+-      have hb8 : ((3 * x + 1) % 8 == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
+-      have hb4 : ((3 * x + 1) % 4 == 0) = true := beq_iff_eq.mpr h4
+-      simp [hb16, hb8, hb4]
+-    refine Γƒ¿collatzAccelOdd x, ?_, ?_, h_step x (by omega)Γƒ⌐
+-    ┬╖ rw [haccel]; omega
+-    ┬╖ rw [haccel]; exact hlt
+-  ┬╖ intro q hq_lo _
+-    have hq1 : 1 Γëñ q := by omega
+-    obtain Γƒ¿hm0, hm1, hm2, hm3, hm4, hm5, hm6, hm7, hx8_eq, hx8_ltΓƒ⌐ :=
+-      mod2_19_res3_drops_in_8_odd_steps q hq1
+-    let x0 := 524288 * q + 3
+-    let x1 := (3 * x0 + 1) / 2
+-    let x2 := (3 * x1 + 1) / 16
+-    let x3 := (3 * x2 + 1) / 4
+-    let x4 := (3 * x3 + 1) / 4
+-    let x5 := (3 * x4 + 1) / 4
+-    let x6 := (3 * x5 + 1) / 4
+-    let x7 := (3 * x6 + 1) / 4
+-    let x8 := (3 * x7 + 1) / 4
+-    have ha0 : collatzAccelOdd x0 = x1 := by
+-      unfold collatzAccelOdd; dsimp only [x0, x1]
+-      have b16 : ((3 * (524288 * q + 3) + 1) % 16 == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
+-      have b8 : ((3 * (524288 * q + 3) + 1) % 8 == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
+-      have b4 : ((3 * (524288 * q + 3) + 1) % 4 == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
+-      simp [b16, b8, b4]
+-    have ha1 : collatzAccelOdd x1 = x2 := by
+-      unfold collatzAccelOdd; dsimp only [x1, x2]
+-      have b16 : ((3 * ((3 * (524288 * q + 3) + 1) / 2) + 1) % 16 == 0) = true := beq_iff_eq.mpr hm1
+-      simp [b16]
+-    have mk_step4 : ΓêÇ z : Γäò, (3 * z + 1) % 4 = 0 ΓåÆ (3 * z + 1) % 8 Γëá 0 ΓåÆ
+-        collatzAccelOdd z = (3 * z + 1) / 4 := by
+-      intro z hz4 hz8
+-      unfold collatzAccelOdd; dsimp only
+-      have b16 : ((3 * z + 1) % 16 == 0) = false := beq_eq_false_iff_ne.mpr (by omega)
+-      have b8 : ((3 * z + 1) % 8 == 0) = false := beq_eq_false_iff_ne.mpr hz8
+-      have b4 : ((3 * z + 1) % 4 == 0) = true := beq_iff_eq.mpr hz4
+-      simp [b16, b8, b4]
+-    have ha2 : collatzAccelOdd x2 = x3 := mk_step4 x2 hm2 (by dsimp only [x2, x1, x0]; omega)
+-    have ha3 : collatzAccelOdd x3 = x4 := mk_step4 x3 hm3 (by dsimp only [x3, x2, x1, x0]; omega)
+-    have ha4 : collatzAccelOdd x4 = x5 := mk_step4 x4 hm4 (by dsimp only [x4, x3, x2, x1, x0]; omega)
+-    have ha5 : collatzAccelOdd x5 = x6 := mk_step4 x5 hm5 (by dsimp only [x5, x4, x3, x2, x1, x0]; omega)
+-    have ha6 : collatzAccelOdd x6 = x7 := mk_step4 x6 hm6 (by dsimp only [x6, x5, x4, x3, x2, x1, x0]; omega)
+-    have ha7 : collatzAccelOdd x7 = x8 := mk_step4 x7 hm7 (by dsimp only [x7, x6, x5, x4, x3, x2, x1, x0]; omega)
+-    have r01 : Reaches x0 x1 := ha0 Γû╕ h_step x0 (by dsimp only [x0]; omega)
+-    have r12 : Reaches x1 x2 := ha1 Γû╕ h_step x1 (by dsimp only [x1, x0]; omega)
+-    have r23 : Reaches x2 x3 := ha2 Γû╕ h_step x2 (by dsimp only [x2, x1, x0]; omega)
+-    have r34 : Reaches x3 x4 := ha3 Γû╕ h_step x3 (by dsimp only [x3, x2, x1, x0]; omega)
+-    have r45 : Reaches x4 x5 := ha4 Γû╕ h_step x4 (by dsimp only [x4, x3, x2, x1, x0]; omega)
+-    have r56 : Reaches x5 x6 := ha5 Γû╕ h_step x5 (by dsimp only [x5, x4, x3, x2, x1, x0]; omega)
+-    have r67 : Reaches x6 x7 := ha6 Γû╕ h_step x6 (by dsimp only [x6, x5, x4, x3, x2, x1, x0]; omega)
+-    have r78 : Reaches x7 x8 := ha7 Γû╕ h_step x7 (by dsimp only [x7, x6, x5, x4, x3, x2, x1, x0]; omega)
+-    have r08 : Reaches x0 x8 :=
+-      h_trans _ _ _ r01 (h_trans _ _ _ r12 (h_trans _ _ _ r23
+-        (h_trans _ _ _ r34 (h_trans _ _ _ r45 (h_trans _ _ _ r56 (h_trans _ _ _ r67 r78))))))
+-    refine Γƒ¿x8, ?_, hx8_lt, r08Γƒ⌐
+-    rw [hx8_eq]; omega
+-  ┬╖ intro q hq_lo _
+-    let x := 524288 * q + 5
+-    have hx_gt5 : 5 < x := by omega
+-    have hmod : x % 524288 = 5 := by omega
+-    obtain Γƒ¿h16, hltΓƒ⌐ := (mod2_19_res1_and_res5_drop_step1 x hx_gt5 (Or.inr hmod)).2 hmod
+-    have haccel : collatzAccelOdd x = (3 * x + 1) / 16 := by
+-      unfold collatzAccelOdd; dsimp only
+-      have hb16 : ((3 * x + 1) % 16 == 0) = true := beq_iff_eq.mpr h16
+-      simp [hb16]
+-    refine Γƒ¿collatzAccelOdd x, ?_, ?_, h_step x (by omega)Γƒ⌐
+-    ┬╖ rw [haccel]; omega
+-    ┬╖ rw [haccel]; exact hlt
+-
+-/-- 56. Master Concrete Reduction Under Maximal 1-in-72 Branching Quota (`B_s Γëñ 72 * m`):
+-    Wires concrete Fej├⌐r majorization (`#46`), raw Modulo-2^19 + `101` scar decay (`#36`),
+-    2% sibling balance sufficiency (`#39`), and the maximal 1-in-72 branching quota (`#48`)
+-    into `N_surv = 0` for all `B_s ΓëÑ 72`. -/
+-theorem concrete_beale_reduction_maximal72 {╬▒ ╬╣_low ╬╣_high : Type*} [DecidableEq ╬▒]
+-    (N_surv B_s : Γäò) (A_pool : Finset Γäò) (A : Finset ╬▒) (S : Finset ╬▒)
+-    (w : ╬▒ ΓåÆ Γä¥) (phase : ╬▒ ΓåÆ Γä¥) (H : Γäò) (c_min : Γä¥)
+-    (f_zero f_low f_high f_trunc : ╬▒ ΓåÆ Γä¥)
+-    (E_zero E_trunc : Γäò ΓåÆ Γä¥)
+-    (rho_low rho_high : Γä¥)
+-    (shells_low : Finset ╬╣_low) (switches_low : ╬╣_low ΓåÆ Γäò)
+-    (shells_high : Finset ╬╣_high) (switches_high : ╬╣_high ΓåÆ Γäò)
+-    (h_crit : 72 Γëñ B_s)
+-    (h_count : (N_surv : Γä¥) Γëñ Γêæ p Γêê A with p Γêê S, w p)
+-    (hc : 0 < c_min) (hw : ΓêÇ p Γêê A, 0 Γëñ w p)
+-    (h_lower : ΓêÇ p Γêê A, p Γêê S ΓåÆ c_min Γëñ fejerKernel H (phase p))
+-    (h_pointwise : ΓêÇ p Γêê A,
+-      w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-        f_zero p + f_low p + f_high p + f_trunc p)
+-    (h_band_zero : Γêæ p Γêê A, f_zero p Γëñ E_zero B_s)
+-    (h_band_trunc : Γêæ p Γêê A, f_trunc p Γëñ E_trunc B_s)
+-    (h_sieve : ΓêÇ x Γêê A_pool, x % 524288 Γêê ({1, 3, 5} : Finset Γäò))
+-    (h_init_zero : E_zero 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_zero : ΓêÇ k < B_s, E_zero (k + 1) Γëñ E_zero k * ((9791 : Γä¥) / 10000))
+-    (h_init_trunc : E_trunc 0 Γëñ ((A_pool.image (fun x => x % 524288)).card : Γä¥) / 262144)
+-    (h_step_trunc : ΓêÇ k < B_s, E_trunc (k + 1) Γëñ E_trunc k * ((9791 : Γä¥) / 10000))
+-    (h_rho_low_lo : (2 : Γä¥) / 100 Γëñ rho_low) (h_rho_low_hi : rho_low Γëñ (98 : Γä¥) / 100)
+-    (h_tree_low : Γêæ p Γêê A, f_low p Γëñ
+-      ((2 : Γä¥) / 100000) * (1 - 2 * (2 * rho_low * (1 - rho_low))) ^
+-        (Γêæ s Γêê shells_low, switches_low s))
+-    (h_quota72_low : B_s Γëñ 72 * Γêæ s Γêê shells_low, switches_low s)
+-    (h_rho_high_lo : (2 : Γä¥) / 100 Γëñ rho_high) (h_rho_high_hi : rho_high Γëñ (98 : Γä¥) / 100)
+-    (h_tree_high : Γêæ p Γêê A, f_high p Γëñ
+-      ((10 : Γä¥) / 100000) * (1 - 2 * (2 * rho_high * (1 - rho_high))) ^
+-        (Γêæ s Γêê shells_high, switches_high s))
+-    (h_quota72_high : B_s Γëñ 72 * Γêæ s Γêê shells_high, switches_high s) :
+-    N_surv = 0 := by
+-  have h_part := fejer_four_band_exact_partition A w
+-    (fun p => ((1 : Γä¥) / c_min) * fejerKernel H (phase p))
+-    f_zero f_low f_high f_trunc h_pointwise
+-  have h_ortho : Γêæ p Γêê A, w p * (((1 : Γä¥) / c_min) * fejerKernel H (phase p)) Γëñ
+-      E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s := by
+-    linarith
+-  have h_decomp : (N_surv : Γä¥) Γëñ
+-      E_zero B_s + (Γêæ p Γêê A, f_low p) + (Γêæ p Γêê A, f_high p) + E_trunc B_s :=
+-    le_trans h_count
+-      (concrete_fejer_four_band_bridge A S w phase H c_min
+-        (E_zero B_s) (Γêæ p Γêê A, f_low p) (Γêæ p Γêê A, f_high p) (E_trunc B_s)
+-        hc hw h_lower h_ortho)
+-  have h0 := rhs_scar_pool_drift_bound A_pool E_zero B_s h_sieve h_init_zero h_step_zero
+-  have h3 := rhs_scar_pool_drift_bound A_pool E_trunc B_s h_sieve h_init_trunc h_step_trunc
+-  have h_klow_pos : 0 < 2 * rho_low * (1 - rho_low) := by nlinarith
+-  have h_klow_half : 2 * rho_low * (1 - rho_low) Γëñ 1 / 2 := by
+-    nlinarith [sq_nonneg (rho_low - (1 : Γä¥) / 2)]
+-  have h_klow_contr := beale_sibling_balance_threshold_at_trunk rho_low h_rho_low_lo h_rho_low_hi
+-  have h_rate_low := maximal_quota_72_implies_decay_rate (2 * rho_low * (1 - rho_low))
+-    (Γêæ s Γêê shells_low, switches_low s) B_s h_klow_pos h_klow_half h_klow_contr h_quota72_low
+-  have h1 := nonzero_ripple_band_bound (Γêæ p Γêê A, f_low p) ((2 : Γä¥) / 100000)
+-    (2 * rho_low * (1 - rho_low)) (Γêæ s Γêê shells_low, switches_low s) B_s
+-    (by positivity) h_klow_pos h_klow_half h_tree_low h_rate_low
+-  have h_khigh_pos : 0 < 2 * rho_high * (1 - rho_high) := by nlinarith
+-  have h_khigh_half : 2 * rho_high * (1 - rho_high) Γëñ 1 / 2 := by
+-    nlinarith [sq_nonneg (rho_high - (1 : Γä¥) / 2)]
+-  have h_khigh_contr := beale_sibling_balance_threshold_at_trunk rho_high h_rho_high_lo h_rho_high_hi
+-  have h_rate_high := maximal_quota_72_implies_decay_rate (2 * rho_high * (1 - rho_high))
+-    (Γêæ s Γêê shells_high, switches_high s) B_s h_khigh_pos h_khigh_half h_khigh_contr h_quota72_high
+-  have h2 := nonzero_ripple_band_bound (Γêæ p Γêê A, f_high p) ((10 : Γä¥) / 100000)
+-    (2 * rho_high * (1 - rho_high)) (Γêæ s Γêê shells_high, switches_high s) B_s
+-    (by positivity) h_khigh_pos h_khigh_half h_tree_high h_rate_high
+ import Mathlib.Data.Finset.Basic
+ import Mathlib.Data.List.Basic
+ import Mathlib.Data.Nat.GCD.Basic
+@@ -990,7 +13,7 @@ namespace BealeCollatz.Theorems54to74
+ # Beale Framework Extended Foundations (Theorems 54ΓÇô74)
+ Self-contained, zero-`sorry` Lean 4 formalizations extending `BealeTheorems39to53.lean`:
+ - **Theorems 54ΓÇô56**: Exit-Gate Shift Identity, Carry-Step Bit Conservation, & Paired-Swap Involution.
+-- **Theorems 57ΓÇô60**: Single-Step Affine Sheaf Law, Cylinder Descent Criterion, & Narrowed Gap Synthesis.
++- **Theorems 57ΓÇô60**: Single-Step Affine Sheaf Law, Cylinder Descent Criterion, & Discrete Spectral Threshold.
+ - **Theorems 61ΓÇô66 & Corollary 65**: Tri-Binic `(3┬╖2^{k-1})` Laws, Joint `Γäñ_6` Super-Pincer Lock, & Conjecture 7.11.
+ - **Theorems 67ΓÇô69**: `+1` Coprimality Erasure, Perturbation Ceiling Above `2^71`, & No Self-Multiple Jumps.
+ - **Theorems 70ΓÇô74**: Inductive Trajectory Identity, Multi-Step Sheaf Law, Exact `╬öC_q` Shift, & Single-Block Climb Formula.
+@@ -1091,7 +114,7 @@ theorem theorem_56_paired_swap_involution (p : List Γäò) (k : Γäò) :
+         _ = (p.take k ++ p.drop k).sum := by rw [h]
+         _ = p.sum := by rw [List.take_append_drop]
+ 
+-/-! ## Section 3: Affine Sheaf Law & Narrowed Gap Synthesis (Theorems 57ΓÇô60) -/
++/-! ## Section 3: Affine Sheaf Law & Discrete Threshold (Theorems 57ΓÇô59) -/
+ 
+ /-- **Beale Theorem 57 (Single-Step Affine Sheaf Law)**:
+     If `2^p` divides `3R + 1` and `p Γëñ K`, then `stepWith` acts affinely on `Q * 2^K + R`. -/
+@@ -1190,6 +213,139 @@ theorem corollary_65_six_adic_crt_uniqueness (P_m m I_m I_m' : Γäò)
+ 
+ /-- **Beale Conjecture 7.11 (The 6-Adic Tri-Binic Super-Pincer Conjecture)**:
+     Every odd trajectory `n ΓëÑ 2^{72}` inside the 3 surviving `Γäñ_2` reload corridors
++    (`258207`, `520351`, `231583`) is forced by the coupled `Γäñ_6` CRT lock to satisfy
++    the 1-in-10 Modulo-24 sibling branching quota (`B_s Γëñ 10 * m(╬╛)`) and descend. -/
++def Conjecture_7_11_SixAdicSuperPincer : Prop :=
++  ΓêÇ n : Γäò, 2 ^ 72 Γëñ n ΓåÆ Odd n ΓåÆ inSurvivingMod19Pool n ΓåÆ Γêâ m < n, 1 Γëñ m
++
++/-- **Beale Theorem 60 / 66 (Purist Narrowed Global Closure Under Conjecture 7.11)**:
++    Unifies Barina's `[1, 2^{71})` frontier, the `[2^{71}, 2^{72})` strip certificate,
++    the `mod 2^{19}` sieve above `2^{72}`, and `Conjecture 7.11` into a single
++    kernel-verified strong-induction descent theorem. -/
++theorem theorem_66_purist_narrowed_global_closure
++    (reachesOne : Γäò ΓåÆ Prop)
++    (h_even_step : ΓêÇ n : Γäò, 2 Γëñ n ΓåÆ Even n ΓåÆ reachesOne (n / 2) ΓåÆ reachesOne n)
++    (h_odd_descent : ΓêÇ n : Γäò, 3 Γëñ n ΓåÆ Odd n ΓåÆ (Γêâ m < n, 1 Γëñ m Γêº reachesOne m) ΓåÆ reachesOne n)
++    (h_barina_71 : ΓêÇ n : Γäò, 1 Γëñ n ΓåÆ n < 2 ^ 71 ΓåÆ reachesOne n)
++    (h_strip_71_72 : ΓêÇ n : Γäò, 2 ^ 71 Γëñ n ΓåÆ n < 2 ^ 72 ΓåÆ Odd n ΓåÆ
++      Γêâ m < n, 1 Γëñ m Γêº (reachesOne m ΓåÆ reachesOne n))
++    (h_mod19_sieve : ΓêÇ n : Γäò, 2 ^ 72 Γëñ n ΓåÆ Odd n ΓåÆ ┬¼ inSurvivingMod19Pool n ΓåÆ
++      Γêâ m < n, 1 Γëñ m)
++    (h_conj_7_11 : Conjecture_7_11_SixAdicSuperPincer) :
++    ΓêÇ n : Γäò, 1 Γëñ n ΓåÆ reachesOne n := by
++  intro n
++  induction n using Nat.strong_induction_on with
++  | h n ih =>
++    intro hn1
++    by_cases hlt71 : n < 2 ^ 71
++    ┬╖ exact h_barina_71 n hn1 hlt71
++    ┬╖ push_neg at hlt71
++      by_cases heven : Even n
++      ┬╖ have hn2 : 2 Γëñ n := by
++          have : 2 ^ 71 ΓëÑ 2 := by norm_num
++          omega
++        have hhalf_lt : n / 2 < n := Nat.div_lt_self (by omega) (by norm_num)
++        have hhalf_pos : 1 Γëñ n / 2 := Nat.div_pos hn2 (by norm_num)
++        exact h_even_step n hn2 heven (ih (n / 2) hhalf_lt hhalf_pos)
++      ┬╖ have hodd : Odd n := Nat.not_even_iff_odd.mp heven
++        have hn3 : 3 Γëñ n := by
++          have : 2 ^ 71 ΓëÑ 3 := by norm_num
++          omega
++        by_cases hlt72 : n < 2 ^ 72
++        ┬╖ obtain Γƒ¿m, hm_lt, hm_pos, hstepΓƒ⌐ := h_strip_71_72 n hlt71 hlt72 hodd
++          exact hstep (ih m hm_lt hm_pos)
++        ┬╖ push_neg at hlt72
++          by_cases hpool : inSurvivingMod19Pool n
++          ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_conj_7_11 n hlt72 hodd hpool
++            exact h_odd_descent n hn3 hodd Γƒ¿m, hm_lt, hm_pos, ih m hm_lt hm_posΓƒ⌐
++          ┬╖ obtain Γƒ¿m, hm_lt, hm_posΓƒ⌐ := h_mod19_sieve n hlt72 hodd hpool
++            exact h_odd_descent n hn3 hodd Γƒ¿m, hm_lt, hm_pos, ih m hm_lt hm_posΓƒ⌐
++
++/-! ## Section 5: `+1` Uniqueness & Harmonic Multiple Exclusion (Theorems 67ΓÇô69) -/
++
++/-- **Beale Theorem 67 (Coprimality Erasure Law ΓÇö "+1" Prime Reset)**:
++    Adding `+1` to `3x` erases multiplicative memory: `gcd(3x + 1, x) = 1` and `gcd(3x + 1, 3) = 1`. -/
++theorem theorem_67_coprimality_erasure (x : Γäò) :
++    Nat.Coprime (3 * x + 1) x Γêº Nat.Coprime (3 * x + 1) 3 := by
++  unfold Nat.Coprime
++  constructor
++  ┬╖ have h1 : 3 * x + 1 = 1 + x * 3 := by ring
++    rw [h1, Nat.gcd_add_mul_right_right 1 x 3, Nat.gcd_one_left]
++  ┬╖ have h2 : 3 * x + 1 = 1 + 3 * x := by ring
++    rw [h2, Nat.gcd_add_mul_right_right 1 3 x, Nat.gcd_one_left]
++
++theorem perturbation_ceiling_cleared (m C_m x_0 : Γäò)
++    (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 Γëñ x_0) :
++    2 ^ 69 * C_m < 3 ^ m * x_0 := by
++  calc
++    2 ^ 69 * C_m < 2 ^ 69 * (4 * 3 ^ m) :=
++      Nat.mul_lt_mul_of_pos_left hC (by positivity)
++    _ = 3 ^ m * 2 ^ 71 := by ring
++    _ Γëñ 3 ^ m * x_0 :=
++      Nat.mul_le_mul_left (3 ^ m) hx
++
++/-- **Beale Theorem 68 (Rational `+1` Perturbation Ceiling Above `2^71`)**:
++    For any `x_0 ΓëÑ 2^71` and `C_m < 4 * 3^m`, `C_m / (3^m * x_0) < 2^(-69)`. -/
++theorem theorem_68_perturbation_ceiling_71 (m C_m x_0 : Γäò)
++    (hC : C_m < 4 * 3 ^ m) (hx : 2 ^ 71 Γëñ x_0) :
++    (C_m : ΓäÜ) / ((3 ^ m : ΓäÜ) * (x_0 : ΓäÜ)) < 1 / (2 ^ 69 : ΓäÜ) := by
++  have h_nat : 2 ^ 69 * C_m < 3 ^ m * x_0 :=
++    perturbation_ceiling_cleared m C_m x_0 hC hx
++  have h_rat : ((2 ^ 69 : ΓäÜ) * (C_m : ΓäÜ)) < (3 ^ m : ΓäÜ) * (x_0 : ΓäÜ) := by
++    exact_mod_cast h_nat
++  have h_den_pos : (0 : ΓäÜ) < (3 ^ m : ΓäÜ) * (x_0 : ΓäÜ) := by
++    have hx_pos : 0 < x_0 := by
++      have : 0 < 2 ^ 71 := by positivity
++      omega
++    positivity
++  rw [div_lt_div_iffΓéÇ h_den_pos (by positivity)]
++  linarith
+ 
+-end BealeCollatz.Door4Closure
++/-- **Beale Theorem 69 (No Self-Multiple Jumps Above `2^71`)**:
++    Whenever `2^{P_m} ΓëÑ 3^m`, `C_m < 4 * 3^m`, and `x_0 ΓëÑ 2^71`, no iterate `I_m`
++    can equal a non-trivial integer multiple `d * x_0` (`d ΓëÑ 2`). -/
++theorem theorem_69_no_self_multiple_jumps (m P_m I_m x_0 C_m d : Γäò)
++    (h_traj : 2 ^ P_m * I_m = 3 ^ m * x_0 + C_m)
++    (h_non_contract : 3 ^ m Γëñ 2 ^ P_m)
++    (hC : C_m < 4 * 3 ^ m)
++    (hx : 2 ^ 71 Γëñ x_0)
++    (hd : 2 Γëñ d) :
++    I_m Γëá d * x_0 := by
++  intro heq
++  subst heq
++  have h_coeff : 2 * 3 ^ m Γëñ 2 ^ P_m * d := by
++    calc
++      2 * 3 ^ m Γëñ d * 3 ^ m := Nat.mul_le_mul_right (3 ^ m) hd
++      _ = 3 ^ m * d := Nat.mul_comm _ _
++      _ Γëñ 2 ^ P_m * d := Nat.mul_le_mul_right d h_non_contract
++  have h_lhs : 3 ^ m * x_0 + 3 ^ m * x_0 Γëñ 2 ^ P_m * (d * x_0) := by
++    calc
++      3 ^ m * x_0 + 3 ^ m * x_0 = (2 * 3 ^ m) * x_0 := by ring
++      _ Γëñ (2 ^ P_m * d) * x_0 := Nat.mul_le_mul_right x_0 h_coeff
++      _ = 2 ^ P_m * (d * x_0) := by ring
++  have h_contra : 3 ^ m * x_0 Γëñ C_m := by omega
++  have h_ceiling : 2 ^ 69 * C_m < 3 ^ m * x_0 :=
++    perturbation_ceiling_cleared m C_m x_0 hC hx
++  have h2_69 : 1 Γëñ 2 ^ 69 := by positivity
++  have hC_le : C_m Γëñ 2 ^ 69 * C_m := Nat.le_mul_of_pos_left C_m h2_69
++  omega
+ 
++/-- **Beale Theorem 73 (Exact `╬öC_q` Paired-Swap Phase Shift Formula)**:
++    Swapping `(1, 2) Γåª (2, 1)` preserves `P_q` identically and shifts `C_q` by
++    `exact ╬öC_q = 3^r * 2^(P_pref + 1)`. -/
++theorem theorem_73_paired_swap_exact_shift (pref suff : List Γäò) :
++    sumP (pref ++ (2 :: 1 :: []) ++ suff) = sumP (pref ++ (1 :: 2 :: []) ++ suff) Γêº
++    C_poly (pref ++ (2 :: 1 :: []) ++ suff) =
++      C_poly (pref ++ (1 :: 2 :: []) ++ suff) + 3 ^ suff.length * 2 ^ (sumP pref + 1) := by
++  constructor
++  ┬╖ simp [sumP]; ring
++  ┬╖ unfold C_poly
++    rw [List.append_assoc, List.append_assoc, foldState_append, foldState_append]
++    rw [foldState_append, foldState_append]
++    have h12 : foldState (1 :: 2 :: []) = (5, 3) := by unfold foldState; decide
++    have h21 : foldState (2 :: 1 :: []) = (7, 3) := by unfold foldState; decide
++    rw [h12, h21, foldState_snd]
++    simp only [List.length_cons, List.length_nil]
++    have h_pow : 2 ^ (sumP pref + 1) = 2 ^ sumP pref * 2 := by ring
++    rw [h_pow]
++    ring

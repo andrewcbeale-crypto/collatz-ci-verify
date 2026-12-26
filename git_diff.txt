@@ -1,0 +1,51 @@
+﻿commit 69bc1368ad26c37e2d9dc9a33f44486254395bfb
+Author: Andrew C. Beale <andrewcbeale@https://github.com>
+Date:   Fri Dec 25 14:24:05 2026 +0000
+
+    Rewrite h into h_congr before closing Theorem 138a
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index fbde501..45c32c7 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -657,4 +657,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
+   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
+   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 Γêú 144115188075855872)
+   rw [ΓåÉ h_mod57_19] at h_congr
+-  rcases hx38 with h | h | h | h | h | h | h | h <;> apply hr'_not_mem <;> simp only [List.mem_cons, List.not_mem_nil, or_false] <;> omega
++  rcases hx38 with h | h | h | h | h | h | h | h <;> (rw [h] at h_congr; apply hr'_not_mem; simp only [List.mem_cons, List.not_mem_nil, or_false]; omega)
+
+commit fc1bb84162716af058f56ad5f81ab0780c3c70f1
+Author: Andrew C. Beale <andrewcbeale@https://github.com>
+Date:   Fri Dec 25 14:17:57 2026 +0000
+
+    Unfold List.mem before omega in all 8 cases of Theorem 138a
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index f82e959..fbde501 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -657,4 +657,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
+   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
+   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 Γêú 144115188075855872)
+   rw [ΓåÉ h_mod57_19] at h_congr
+-  rcases hx38 with h | h | h | h | h | h | h | h <;> apply hr'_not_mem <;> omega
++  rcases hx38 with h | h | h | h | h | h | h | h <;> apply hr'_not_mem <;> simp only [List.mem_cons, List.not_mem_nil, or_false] <;> omega
+
+commit 902589f4dd49cd9ecb794ca3dd6d7af2d60209c3
+Author: Andrew C. Beale <andrewcbeale@https://github.com>
+Date:   Fri Dec 25 14:13:22 2026 +0000
+
+    Close Theorem 138a across all 8 mod-2^57 cases via rcases hx38
+
+diff --git a/BealeCollatz/OrbitFejerCancel.lean b/BealeCollatz/OrbitFejerCancel.lean
+index 79e5391..f82e959 100644
+--- a/BealeCollatz/OrbitFejerCancel.lean
++++ b/BealeCollatz/OrbitFejerCancel.lean
+@@ -657,5 +657,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
+   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr'_not_mem
+   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) (by norm_num : 524288 Γêú 144115188075855872)
+   rw [ΓåÉ h_mod57_19] at h_congr
+-  rw [h_congr] at hx
+-  exact hr'_not_mem hx
++  rcases hx38 with h | h | h | h | h | h | h | h <;> apply hr'_not_mem <;> omega

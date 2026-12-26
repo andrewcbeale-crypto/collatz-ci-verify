@@ -1,0 +1,28 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["faca8c883c7a97fb.olean"],
+  "i": "267fa6783e302806.ilean",
+  "c": "a1b2fd4db6d0efee.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\packages\\lean4checker\\.lake\\build\\lib\\lean;C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean c:\\Users\\beale\\.elan\\toolchains\\leanprover--lean4---v4.28.0\\bin\\lean.exe C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz\\Step38Defs.lean -o C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz\\Step38Defs.olean -i C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\lib\\lean\\BealeCollatz\\Step38Defs.ilean -c C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz\\Step38Defs.c --setup C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\.lake\\build\\ir\\BealeCollatz\\Step38Defs.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["BealeCollatz.Step38Defs:deps",
+   [["deps",
+     [["«beale-collatz»/BealeCollatz:extraDep",
+       [["@«beale-collatz»:extraDep", "00000000000006bb"]]],
+      ["imports", "00000000000006bb"]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["C:\\Users\\beale\\OneDrive\\Desktop\\Collatz\\sandbox\\Beale-Collatz-Framework-research-sandbox (1)\\Beale-Collatz-Paper2-Forward\\BealeCollatz\\Step38Defs.lean",
+   "fd14090e2a137554"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "31732e13f6920425"}
