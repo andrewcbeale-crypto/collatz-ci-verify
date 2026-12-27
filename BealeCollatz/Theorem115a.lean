@@ -14,12 +14,12 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       cumNu2 n₀ S = cumNu2 r S ∧
       BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
         BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
-    exact h1
+  have h1 := h_gen 1 (le_refl 1) h_cong; simp only [pow_one] at h1; exact h1
   intro A hA h_c
   induction S generalizing A with
   | zero =>
     exact (by simp, h_c)
-  exact ⟨by simp only [cumNu2]; rw [h_nu_S, hv_step], by rw [← h_iter_n, ← h_iter_r]; simp only [_root_.BealeCollatz.TrustedCore.syracuseIter, Function.iterate_succ_apply'] at h_syr_step ⊢; exact h_syr_step⟩
+
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
