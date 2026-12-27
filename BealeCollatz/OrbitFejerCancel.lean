@@ -881,20 +881,20 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
     have h_div_mod := Nat.div_add_mod x (2 ^ 57)
     have h_pow_val : 2 ^ 57 = 2 * 72057594037927936 := by norm_num
-    exact ⟨72057594037927936 * (x / 2 ^ 57) + m, by omega⟩
+    exact ⟨72057594037927936 * (x / 2 ^ 57) + m, by rw [← h_div_mod, h_pow_val, hm]; ring⟩
   have hr'_odd : Odd r' := by
     have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
                           28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons, Nat.odd_iff]; norm_num
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
-    exact ⟨m + q * 72057594037927936, by dsimp [r']; omega⟩
+    exact ⟨m + q * 72057594037927936, by dsimp [r']; rw [hm]; ring⟩
   have hr'_lt : r' < 2 ^ 68 := by
     have h_mod_lt : x % 2 ^ 57 < 2 ^ 57 := Nat.mod_lt _ (by positivity)
     have hq_lt : q < 2048 := Nat.mod_lt _ (by decide)
     have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
     dsimp [r']; rw [← h_pow57] at h_mod_lt; have hq_le : q ≤ 2047 := by omega
     have hmul_le : q * 144115188075855872 ≤ 2047 * 144115188075855872 := Nat.mul_le_mul_right _ hq_le
-    linarith
+    clear h_mem_r hx_odd hr'_odd; omega
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
     set v := padicValNat 2 (3 * z + 1)
