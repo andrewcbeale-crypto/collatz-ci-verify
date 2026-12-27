@@ -646,14 +646,14 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       
 def inMod57Classes (n : Nat) : Prop :=
   let r := n % 144115188075855872
-  r = 5715553502935199 \/ r = 66130386803486879 \/
+  r = 57155533502935199 \/ r = 66130386803486879 \/
   r = 90900184754024607 \/ r = 1080922335316127 \/
   r = 101286014044309663 \/ r = 100478037280393375 \/
   r = 28420443242465439 \/ r = 106670486768027807
 
 def inMod57ClassesBool (n : Nat) : Bool :=
   let r := n % 144115188075855872
-  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 57155533502935199 || r == 66130386803486879 ||
   r == 90900184754024607 || r == 1080922335316127 ||
   r == 101286014044309663 || r == 100478037280393375 ||
   r == 28420443242465439 || r == 106670486768027807
@@ -908,9 +908,9 @@ private lemma step38_lift_extract
     (q : ℕ) (hq : q < 2048) (hr_odd : Odd (r + q * 144115188075855872))
     (hr_lt : r + q * 144115188075855872 < 2 ^ 68) :
     let r' := r + q * 144115188075855872
-    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 302271) ∧
-    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 211635) ∧
-    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 473779) ∧
+    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 258207) ∧
+    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 520351) ∧
+    (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 231583) ∧
     (19 + cumNu2 r' 38 ≤ 68) := by
   have hr'_bool := verifyRange_eq_true r 2048 0 hq_all q hq
   simp only [Nat.zero_add] at hr'_bool
@@ -919,10 +919,10 @@ private lemma step38_lift_extract
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← h_it]; exact hr'_bool.1.1
-  · rw [← h_it]; exact hr'_bool.1.2.1
-  · rw [← h_it]; exact hr'_bool.1.2.2
-  · rw [← h_cum]; exact hr'_bool.2
+  · rw [← h_it]; exact hr'_bool.2.1
+  · rw [← h_it]; exact hr'_bool.2.2.1
+  · rw [← h_it]; exact hr'_bool.2.2.2
+  · rw [← h_cum]; exact hr'_bool.1
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
     ∀ x : ℕ, inMod57EightClasses x →
