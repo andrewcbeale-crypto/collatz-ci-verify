@@ -24,7 +24,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
-      omega
+      dsimp only [BealeCollatz.TrustedCore.cumNu2]; omega
     rw [h_exp] at h_c
     obtain ⟨h_nu_S, h_iter_S⟩ := ih (Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by omega)) h_c) (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
@@ -36,7 +36,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := by rw [BealeCollatz.TrustedCore.syracuseIter]
     have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := by rw [BealeCollatz.TrustedCore.syracuseIter]
     refine ⟨?_, ?_⟩
-        rw [h_nu_S, hv_step]
+  · rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
       exact h_syr_step
 
