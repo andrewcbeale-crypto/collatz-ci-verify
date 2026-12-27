@@ -67,8 +67,9 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     intro h
     haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have h_le : v + 1 ≤ padicValNat 2 (3 * y + 1) := (padicValNat_dvd_iff_le hy_ne).mp h
-    unfold BealeCollatz.TrustedCore.nu2 at v
-    rw [if_neg hy_ne] at v
+    dsimp only [v] at h_le
+    unfold BealeCollatz.TrustedCore.nu2 at h_le
+    rw [if_neg hy_ne] at h_le
     omega
   have h_diff_dvd : (2 ^ (A + v) : ℤ) ∣ (((3 * x + 1 : ℕ) : ℤ) - ((3 * y + 1 : ℕ) : ℤ)) := by
     have h_xy : (2 ^ (A + v) : ℤ) ∣ ((x : ℤ) - (y : ℤ)) :=
@@ -121,7 +122,7 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
       _ = (2 ^ v : ℤ) * ((2 ^ A : ℤ) * q) := by rw [h_pow_split]; ring
   have h_modEq : (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) ≡
       (BealeCollatz.TrustedCore.syracuseOdd x : ℤ) [ZMOD (2 ^ A : ℤ)] :=
-    by rw [Int.modEq_iff_dvd]; refine ⟨-q, ?_⟩; have : (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) - BealeCollatz.TrustedCore.syracuseOdd x = -((BealeCollatz.TrustedCore.syracuseOdd x : ℤ) - BealeCollatz.TrustedCore.syracuseOdd y) := by ring; rw [this, h_syr_diff]; ring
+    by rw [Int.modEq_iff_dvd]; refine ⟨-q, ?_⟩; have : (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) - BealeCollatz.TrustedCore.syracuseOdd x = -((BealeCollatz.TrustedCore.syracuseOdd x : ℤ) - BealeCollatz.TrustedCore.syracuseOdd y) := (by ring); rw [this, h_syr_diff]; ring
   exact (Int.natCast_modEq_iff.mp h_modEq).symm
 
 /-- 115a. Exact 2-Adic Modular Invariance of cumNu2 (Lifting Finite mod 2^57 Sieve Checks):
@@ -138,7 +139,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       cumNu2 n₀ S = cumNu2 r S ∧
       BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
         BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
-    by have h1 := h_gen 1 (le_refl 1) h_cong; rw [pow_one] at h1; exact h1
+    by have h1 := h_gen 1 (le_refl 1) h_cong; simp only [pow_one] at h1; exact h1
   intro A hA h_c
   induction S generalizing A with
   | zero =>
