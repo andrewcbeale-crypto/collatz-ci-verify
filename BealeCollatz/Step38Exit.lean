@@ -50,7 +50,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
 
 
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000 in
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
     ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
       cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
@@ -91,7 +91,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
       rw [h_it]; exact nu2Fast_eq_nu2 10 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) h_m_ne h_m_lt160
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
-      unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_it, h_nu_eq]
+      unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
     · rw [h_comp_succ, h_syr_succ S r' hr'_odd, h_odd_step]
     · simp only [cumNu2Comp, cumNu2]; rw [h_cum, h_nu_eq]
