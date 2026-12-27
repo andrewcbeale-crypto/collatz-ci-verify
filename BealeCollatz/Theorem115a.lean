@@ -7,7 +7,7 @@ lemma odd_syracuseIter (S x : ℕ) (hx : Odd x) : Odd (TrustedCore.syracuseIter 
   induction S with
   | zero => simpa [TrustedCore.syracuseIter] using hx
   | succ S ih =>
-    simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
+    rw [TrustedCore.syracuseIter, Function.iterate_succ_apply']
     exact (syracuseOdd_spec _ ih).1
 
 lemma mod_two_pow_le {a b k m : ℕ} (hkm : k ≤ m) (h : a % 2 ^ m = b % 2 ^ m) :
@@ -47,7 +47,7 @@ theorem theorem_115a_cumNu2_congr_two_pow
         syracuseOdd_congr_two_pow (TrustedCore.syracuseIter S n₀) (TrustedCore.syracuseIter S r) A h_odd_S hA h_iter_congr
       exact And.intro
         (by unfold cumNu2; rw [h_nu_S, hv_step])
-        (by simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact h_syr_step)
+        (by rw [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact h_syr_step)
   exact And.intro (h_gen 1 (le_refl 1) (by simpa only [add_comm] using h_cong)).1 (fun A hA h_c => (h_gen A hA h_c).2)
 
 end BealeCollatz
