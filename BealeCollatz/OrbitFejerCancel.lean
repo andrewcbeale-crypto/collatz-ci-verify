@@ -460,6 +460,11 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
 
 open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74
 
+def InMod57EightClasses (x : ℕ) : Prop :=
+  x % 2 ^ 57 ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
+    1080922335316127, 101286014044309663, 100478037280393375,
+    28420443242465439, 106670486768027807] : List ℕ)
+
 theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
     (h_ext31 : ∀ y : ℕ, 3 ≤ y → Odd y → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19)
     (h_zero_cliff_stay_outside : ∀ n₀ : ℕ, 3 ≤ n₀ → Odd n₀ → inMod57EightClasses n₀ →
