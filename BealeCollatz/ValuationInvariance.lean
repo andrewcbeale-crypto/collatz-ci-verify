@@ -122,7 +122,13 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
       _ = (2 ^ v : ℤ) * ((2 ^ A : ℤ) * q) := by rw [h_pow_split]; ring
   have h_modEq : (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) ≡
       (BealeCollatz.TrustedCore.syracuseOdd x : ℤ) [ZMOD (2 ^ A : ℤ)] :=
-    by rw [Int.modEq_iff_dvd]; refine ⟨-q, ?_⟩; linarith [h_syr_diff]
+    by
+      rw [Int.modEq_iff_dvd]
+      refine ⟨-q, ?_⟩
+      calc (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) - BealeCollatz.TrustedCore.syracuseOdd x
+          = -((BealeCollatz.TrustedCore.syracuseOdd x : ℤ) - BealeCollatz.TrustedCore.syracuseOdd y) := by ring
+        _ = -(2 ^ A * q) := by rw [h_syr_diff]
+        _ = 2 ^ A * (-q) := by ring
   exact (Int.natCast_modEq_iff.mp h_modEq).symm
 
 /-- 115a. Exact 2-Adic Modular Invariance of cumNu2 (Lifting Finite mod 2^57 Sieve Checks):
@@ -144,13 +150,13 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
   induction S generalizing A with
   | zero =>
     simp only [cumNu2, add_zero] at h_c ⊢
-    exact ⟨by simp only [cumNu2], rfl⟩
+    exact ⟨by simp only [cumNu2], by simp only [BealeCollatz.TrustedCore.syracuseIter]⟩
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
       simp only [cumNu2]; omega
     rw [h_exp] at h_c
-    obtain ⟨h_nu_S, h_iter_S⟩ := ih (A + v) (by omega) (by simpa only [Nat.add_assoc] using h_c)
+    obtain ⟨h_nu_S, h_iter_S⟩ := ih (by omega) (by simpa only [Nat.add_assoc] using h_c)
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
       (theorem_108a_syracuse_deterministic_affine_trace r S hr).1
     obtain ⟨hv_step, h_syr_step⟩ :=
