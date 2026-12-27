@@ -138,7 +138,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       cumNu2 n₀ S = cumNu2 r S ∧
       BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
         BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
-    by have h1 := h_gen 1 (le_refl 1) h_cong; simpa only [pow_one] using h1
+    by have h1 := h_gen 1 (le_refl 1) h_cong; rw [pow_one] at h1; exact h1
   intro A hA h_c
   induction S generalizing A with
   | zero =>
