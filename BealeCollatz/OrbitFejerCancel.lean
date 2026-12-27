@@ -943,6 +943,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     have h2048 : 2 ^ 11 = 2048 := rfl
     rw [h2048]
     ring
+   clear hcert h_mem_r h_pow57 hx_odd hr'_odd hr'_lt h_step_odd h_iter_odd h_syr_succ hq_all hr'_bool h68_comp hbr h_it_eq h68_le
   have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
       BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
     have h_in : x % 2 ^ (19 + cumNu2 r' 38) = r' % 2 ^ (19 + cumNu2 r' 38) := by
@@ -955,11 +956,12 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
         BealeCollatz.TrustedCore.syracuseIter S x % 2 ^ B =
         BealeCollatz.TrustedCore.syracuseIter S r' % 2 ^ B := by
       intro S; induction S with
-      | zero => intro B _hB h_c0; simpa [BealeCollatz.TrustedCore.syracuseIter, cumNu2] using h_c0
+      | zero => intro B _hB h_c0; simp [BealeCollatz.TrustedCore.syracuseIter, cumNu2] using h_c0
       | succ S ihS =>
         intro B hB h_cS
         set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1)
-        have h_exp : B + cumNu2 r' (S + 1) = (B + v) + cumNu2 r' S := by simp only [cumNu2]; omega
+        have h_exp : B + cumNu2 r' (S + 1) = (B + v) + cumNu2 r' S := by
+          simp only [cumNu2]; omega
         rw [h_exp] at h_cS
         have h_prev := ihS (B + v) (by omega) h_cS
         have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r') := h_iter_odd S r' hr'_odd
@@ -968,14 +970,15 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
           (BealeCollatz.TrustedCore.syracuseIter S r') B hr_S_odd hB h_prev).2
         rw [h_syr_succ S x hx_odd, h_syr_succ S r' hr'_odd]; exact h_step
     exact h_ind 38 19 (by omega) h_in
-  intro hx38; rw [← h_pow19] at h_congr; unfold inMod57EightClasses at hx38
-  have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x)
-    ⟨274877906944, by norm_num⟩
-  have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r')
-    ⟨274877906944, by norm_num⟩
+  intro hx38; rw [← h_pow19] at h_congr; unfold InMod57EightClasses at hx38
+  have h_dvd_19_57 : 524288 ∣ 2 ^ 57 :=
+    ⟨2 ^ 38, by rw [h_pow19]; exact (pow_add 2 19 38).symm⟩
+  have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) h_dvd_19_57
+  have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r') h_dvd_19_57
   rw [← h_mod57_19, ← h_r'_57_19] at h_congr
   rcases mod_524288_of_eight_classes _ hx38 with h1 | h2 | h3
-  . rw [h_congr] at h1; exact absurd h1 hne1
-  . rw [h_congr] at h2; exact absurd h2 hne2
-  . rw [h_congr] at h3; exact absurd h3 hne3
+  · rw [h_congr] at h1; exact absurd h1 hne1
+  · rw [h_congr] at h2; exact absurd h2 hne2
+  · rw [h_congr] at h3; exact absurd h3 hne3
+
 
