@@ -1000,8 +1000,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have h_dvd_19_57 : 524288 ∣ 2 ^ 57 :=
     ⟨2 ^ 38, by rw [h_pow19]; exact (pow_add 2 19 38).symm⟩
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) h_dvd_19_57
-  have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r') h_dvd_19_57
-  rw [← h_mod57_19, ← h_r'_57_19] at h_congr
+   rw [← h_mod57_19] at h_congr
+  dsimp only [r'] at h_congr
   rw [← two_pow_57_val] at hx38
   rcases mod_524288_of_eight_classes _ hx38 with h1 | h2 | h3
   · rw [h_congr] at h1; exact absurd h1 hne1
