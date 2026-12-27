@@ -455,8 +455,8 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
     Nat.Coprime (3 * x + 1) x ∧ Nat.Coprime (3 * x + 1) 3 := by
   unfold Nat.Coprime
   constructor
-  · rw [Nat.add_comm (3 * x) 1, Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
-  · rw [Nat.gcd_add_mul_left_right, Nat.gcd_one_right]
+  · rw [Nat.add_comm (3 * x) 1, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
+  · rw [Nat.gcd_mul_left_add_right, Nat.gcd_one_right]
 
 open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74
 
@@ -464,6 +464,10 @@ def InMod57EightClasses (x : Nat) : Prop :=
   List.Mem (x % 2 ^ 57) [5715553502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
     28420443242465439, 106670486768027807]
+
+def cumNu2 (n : Nat) : Nat -> Nat
+  | 0 => 0
+  | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
 
 theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
     (h_ext31 : ∀ y : ℕ, 3 ≤ y → Odd y → ¬ inMod57EightClasses y → 31 ≤ cumNu2 y 19)
@@ -473,7 +477,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_120b_multi_block_29k_and_31k_scaling ?_
@@ -585,9 +589,6 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     For any odd residue r and any step count S, if n₀ ≡ r (mod 2^(1 + cumNu2 r S))
     (in particular whenever n₀ ≡ r (mod 2^57) and cumNu2 r S <= 56), then
     cumNu2 n₀ S = cumNu2 r S holds identically for all n₀. -/
-def cumNu2 (n : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | S + 1 => cumNu2 n S + BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S n + 1)
 
 theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     (h_cong : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) :
@@ -999,3 +1000,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   . rw [h_congr] at h1; exact absurd h1 hne1
   . rw [h_congr] at h2; exact absurd h2 hne2
   . rw [h_congr] at h3; exact absurd h3 hne3
+

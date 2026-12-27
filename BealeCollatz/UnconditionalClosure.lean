@@ -1,4 +1,4 @@
-﻿import BealeCollatz.MasterConditionalClosure
+import BealeCollatz.MasterConditionalClosure
 import BealeCollatz.MasterBridgeClosure
 
 namespace BealeCollatz
