@@ -6,8 +6,8 @@ import sys
 
 CERT_DIR = os.path.join("certificates", "gpu_strip_71_72")
 WORKER_SCRIPT = os.path.join("scripts", "gpu_verify_71_72_v2.py")
-START_CHUNK = 203
-END_CHUNK = 1024  # 200 chunks: 0203..0402 (safe zone below Pod range 1024+)
+START_CHUNK = 0
+END_CHUNK = 8192  # 200 chunks: 0203..0402 (safe zone below Pod range 1024+)
 
 def get_done_chunks():
     done = set()

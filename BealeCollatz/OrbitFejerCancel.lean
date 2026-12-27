@@ -877,7 +877,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hx_odd : Odd x := by
     have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
-                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons]; norm_num
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons, Nat.odd_iff]; norm_num
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
     have h_div_mod := Nat.div_add_mod x (2 ^ 57)
     have h_pow_val : 2 ^ 57 = 2 * 72057594037927936 := by norm_num
@@ -885,15 +885,16 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hr'_odd : Odd r' := by
     have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
-                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons]; norm_num
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons, Nat.odd_iff]; norm_num
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
     exact ⟨m + q * 72057594037927936, by dsimp [r']; omega⟩
   have hr'_lt : r' < 2 ^ 68 := by
     have h_mod_lt : x % 2 ^ 57 < 2 ^ 57 := Nat.mod_lt _ (by positivity)
     have hq_lt : q < 2048 := Nat.mod_lt _ (by decide)
     have h68_val : (2 ^ 68 : ℕ) = 144115188075855872 * 2048 := by norm_num
-    dsimp [r']; rw [← h_pow57] at h_mod_lt; have h68_num : 144115188075855872 * 2048 = 295147905179352825856 := by norm_num
-    nlinarith
+    dsimp [r']; rw [← h_pow57] at h_mod_lt; have hq_le : q ≤ 2047 := by omega
+    have hmul_le : q * 144115188075855872 ≤ 2047 * 144115188075855872 := Nat.mul_le_mul_right _ hq_le
+    linarith
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
     intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
     set v := padicValNat 2 (3 * z + 1)
@@ -967,9 +968,9 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
     exact h_ind 38 19 (by omega) h_in
   intro hx38; rw [← h_pow19] at h_congr; unfold inMod57EightClasses at hx38
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x)
-    (by norm_num : 524288 ∣ 144115188075855872)
+    ⟨274877906944, by norm_num⟩
   have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r')
-    (by norm_num : 524288 ∣ 144115188075855872)
+    ⟨274877906944, by norm_num⟩
   rw [← h_mod57_19, ← h_r'_57_19] at h_congr
   rcases mod_524288_of_eight_classes _ hx38 with h1 | h2 | h3
   . rw [h_congr] at h1; exact absurd h1 hne1
