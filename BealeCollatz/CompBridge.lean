@@ -20,11 +20,11 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
   induction S generalizing A with
   | zero =>
     simp only [cumNu2, add_zero] at h_c ⊢
-    exact ⟨by simp only [cumNu2], h_c⟩
+    exact ⟨by simp, h_c⟩
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
-      simp only [cumNu2]; omega
+      simp; omega
     rw [h_exp] at h_c
     obtain ⟨h_nu_S, h_iter_S⟩ := ih (Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by omega)) h_c) (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
@@ -33,10 +33,10 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       syracuseOdd_congr_two_pow
         (BealeCollatz.TrustedCore.syracuseIter S n₀)
         (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
-    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := by unfold BealeCollatz.TrustedCore.syracuseIter; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S n₀
-    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := by unfold BealeCollatz.TrustedCore.syracuseIter; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S r
+    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := by rw [BealeCollatz.TrustedCore.syracuseIter]; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S n₀
+    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := by rw [BealeCollatz.TrustedCore.syracuseIter]; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S r
     refine ⟨?_, ?_⟩
-    · simp only [cumNu2]
+    · simp
       rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
       exact h_syr_step
@@ -200,6 +200,7 @@ theorem nu2Fast_eq_nu2 (fuel m : Nat) (hm : m ≠ 0) (hlt : m < 2 ^ (16 * fuel +
 
 open _root_.BealeCollatz.Step38
 
+set_option maxHeartbeats 800000 in
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
     ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
       cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
