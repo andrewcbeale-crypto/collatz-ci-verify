@@ -525,7 +525,7 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     BealeCollatz.TrustedCore.syracuseOdd x % 2 ^ A =
       BealeCollatz.TrustedCore.syracuseOdd y % 2 ^ A := by
   set v := BealeCollatz.TrustedCore.nu2 (3 * y + 1)
-  have h_spec_y := syracuseOdd_spec y hy
+  have h_spec_y := BealeCollatz.TrustedCore.syracuseOdd_spec y hy
   have hy_ne : 3 * y + 1 ≠ 0 := by omega
   have hy_ndvd : ¬ 2 ^ (v + 1) ∣ 3 * y + 1 := by
     intro h
