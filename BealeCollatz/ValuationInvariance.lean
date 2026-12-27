@@ -35,7 +35,7 @@ theorem theorem_108a_syracuse_deterministic_affine_trace (r S : ℕ) (hr : Odd r
       intro k; induction k with
       | zero => intro z _; rfl
       | succ k ihk =>
-        intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
+        intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter, Function.iterate_succ_apply']
         exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (syracuseOdd_spec z hz).1
     rw [h_step S r hr]
     exact ⟨(syracuseOdd_spec _ ih.1).1, trivial⟩
@@ -170,7 +170,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       induction S generalizing n₀ with
       | zero => rfl
       | succ k ihk =>
-        simp only [BealeCollatz.TrustedCore.syracuseIter]
+        simp only [BealeCollatz.TrustedCore.syracuseIter, Function.iterate_succ_apply']
         exact ihk (BealeCollatz.TrustedCore.syracuseOdd n₀) (syracuseOdd_spec n₀ hn_odd).1
     have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r =
         BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r) := by
@@ -178,7 +178,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       induction S generalizing r with
       | zero => rfl
       | succ k ihk =>
-        simp only [BealeCollatz.TrustedCore.syracuseIter]
+        simp only [BealeCollatz.TrustedCore.syracuseIter, Function.iterate_succ_apply']
         exact ihk (BealeCollatz.TrustedCore.syracuseOdd r) (syracuseOdd_spec r hr).1
     refine ⟨?_, ?_⟩
     · simp only [cumNu2]
