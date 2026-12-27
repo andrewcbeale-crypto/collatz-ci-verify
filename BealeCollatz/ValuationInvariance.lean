@@ -157,8 +157,8 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       syracuseOdd_congr_two_pow
         (BealeCollatz.TrustedCore.syracuseIter S n₀)
         (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
-    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S n₀
-    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S r
+    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := (Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S n₀).symm
+    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := (Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S r).symm
     refine ⟨?_, ?_⟩
     · simp only [cumNu2]
       rw [h_nu_S, hv_step]
