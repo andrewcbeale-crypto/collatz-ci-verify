@@ -616,7 +616,6 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     · simp only [cumNu2]
       rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
-    exact Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by omega)) h_syr_step
 
 def inMod57Classes (n : Nat) : Prop :=
   let r := n % 144115188075855872
@@ -878,7 +877,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hx_odd : Odd x := by
     have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
-                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons]; norm_num
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
     have h_div_mod := Nat.div_add_mod x (2 ^ 57)
     have h_pow_val : 2 ^ 57 = 2 * 72057594037927936 := by norm_num
@@ -886,7 +885,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hr'_odd : Odd r' := by
     have h8_odd : ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
                           1080922335316127, 101286014044309663, 100478037280393375,
-                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by decide
+                          28420443242465439, 106670486768027807] : List ℕ), Odd r := by simp [List.mem_cons]; norm_num
     obtain ⟨m, hm⟩ := h8_odd (x % 2 ^ 57) h_mem_r
     exact ⟨m + q * 72057594037927936, by dsimp [r']; omega⟩
   have hr'_lt : r' < 2 ^ 68 := by

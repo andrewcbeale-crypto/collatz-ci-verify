@@ -43,7 +43,6 @@ theorem lemma_A3_extremal_mersenne_parity_exit (B_s : ℕ) :
     | zero => decide
     | succ n ih =>
       rw [pow_succ, Nat.mul_mod, ih]
-      decide
   have h_pos : 1 ≤ 3 ^ (B_s + 1) := Nat.one_le_pow (B_s + 1) 3 (by decide)
   omega
 /-- **Lemma A4 (Exit-Gate 4-Division Collapse & Strict Descent)**:
@@ -91,7 +90,7 @@ theorem lemma_A7_cylinder_refinement_on_reentry (m P_m k I_m I_m' x_0 x_0' C_m :
     3 ^ m * x_0 + C_m ≡ 3 ^ m * x_0' + C_m [MOD 2 ^ (P_m + k)] := by
   rw [← h_traj1, ← h_traj2]
   have h_mul : 2 ^ P_m * I_m ≡ 2 ^ P_m * I_m' [MOD 2 ^ P_m * 2 ^ k] :=
-    Nat.ModEq.mul_left (2 ^ P_m) h_reentry
+    h_reentry.mul_left' (2 ^ P_m)
   rwa [← pow_add] at h_mul
 
 end BealeCollatz.SixAdicQuota
