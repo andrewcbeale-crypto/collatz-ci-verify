@@ -125,9 +125,4 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     Int.modEq_iff_dvd.mpr ⟨q, h_syr_diff⟩
   exact (Int.natCast_modEq_iff.mp h_modEq).symm
 
-/-- 115a. Exact 2-Adic Modular Invariance of cumNu2 (Lifting Finite mod 2^57 Sieve Checks):
-    For any odd residue r and any step count S, if n₀ ≡ r (mod 2^(1 + cumNu2 r S))
-    (in particular whenever n₀ ≡ r (mod 2^57) and cumNu2 r S <= 56), then
-    cumNu2 n₀ S = cumNu2 r S holds identically for all n₀. -/
-
 end BealeCollatz
