@@ -963,8 +963,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     have h2048 : (2 : ℕ) ^ 11 = 2048 := rfl
     rw [h2048, two_pow_57_val]
     dsimp only [q]
-    rw [two_pow_57_val]
-    ring
+    rw [two_pow_57_val, Nat.mul_comm 144115188075855872]
   have hr'_lt : r' < 2 ^ 68 := by
     rw [← hx_mod68]
     exact Nat.mod_lt x (Nat.two_pow_pos 68)
