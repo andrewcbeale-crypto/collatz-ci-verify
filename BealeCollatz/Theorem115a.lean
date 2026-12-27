@@ -14,7 +14,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       cumNu2 n₀ S = cumNu2 r S ∧
       BealeCollatz.TrustedCore.syracuseIter S n₀ % 2 ^ A =
         BealeCollatz.TrustedCore.syracuseIter S r % 2 ^ A by
-  exact h1
+    exact h1
   intro A hA h_c
   induction S generalizing A with
   | zero =>
