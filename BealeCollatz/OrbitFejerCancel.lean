@@ -689,10 +689,10 @@ theorem nu2Fast_not_dvd4 (fuel c : Nat) (hc : c ≠ 0) (hc4 : c % 4 ≠ 0) :
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg hc4]
   split_ifs with h1
   . obtain ⟨k, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; have hk : k ≠ 0 := by omega
-    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd fuel k (by omega), nu2_of_odd k hk (by omega)]
+    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd fuel k (by omega)]
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
-    rw [heq, padicValNat_two_pow_mul 1 k hk]
+    rw [heq, padicValNat_two_pow_mul 1 k hk]; exact congrArg (fun x => 1 + x) (nu2_of_odd k hk (by omega)).symm
   . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd16 (fuel c : Nat) (hc : c ≠ 0) (hc16 : c % 16 ≠ 0) :
@@ -706,10 +706,10 @@ theorem nu2Fast_not_dvd16 (fuel c : Nat) (hc : c ≠ 0) (hc16 : c % 16 ≠ 0) :
     have heq : 4 * k = 2 ^ 2 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 2 k hk]
   . obtain ⟨k, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; have hk : k ≠ 0 := by omega
-    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 1) k (by omega), nu2_of_odd k hk (by omega)]
+    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 1) k (by omega)]
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
-    rw [heq, padicValNat_two_pow_mul 1 k hk]
+    rw [heq, padicValNat_two_pow_mul 1 k hk]; exact congrArg (fun x => 1 + x) (nu2_of_odd k hk (by omega)).symm
   . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd256 (fuel c : Nat) (hc : c ≠ 0) (hc256 : c % 256 ≠ 0) :
@@ -728,10 +728,10 @@ theorem nu2Fast_not_dvd256 (fuel c : Nat) (hc : c ≠ 0) (hc256 : c % 256 ≠ 0)
     have heq : 4 * k = 2 ^ 2 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 2 k hk]
   . obtain ⟨k, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; have hk : k ≠ 0 := by omega
-    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 2) k (by omega), nu2_of_odd k hk (by omega)]
+    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 2) k (by omega)]
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
-    rw [heq, padicValNat_two_pow_mul 1 k hk]
+    rw [heq, padicValNat_two_pow_mul 1 k hk]; exact congrArg (fun x => 1 + x) (nu2_of_odd k hk (by omega)).symm
   . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_not_dvd65536 (fuel c : Nat) (hc : c ≠ 0) (hc65 : c % 65536 ≠ 0) :
@@ -755,10 +755,10 @@ theorem nu2Fast_not_dvd65536 (fuel c : Nat) (hc : c ≠ 0) (hc65 : c % 65536 ≠
     have heq : 4 * k = 2 ^ 2 * k := by norm_num
     rw [heq, padicValNat_two_pow_mul 2 k hk]
   . obtain ⟨k, rfl⟩ := Nat.dvd_of_mod_eq_zero h1; have hk : k ≠ 0 := by omega
-    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 3) k (by omega), nu2_of_odd k hk (by omega)]
+    rw [Nat.mul_div_cancel_left k (by decide), nu2Fast_odd (fuel + 3) k (by omega)]
     unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hc]
     have heq : 2 * k = 2 ^ 1 * k := by norm_num
-    rw [heq, padicValNat_two_pow_mul 1 k hk]
+    rw [heq, padicValNat_two_pow_mul 1 k hk]; exact congrArg (fun x => 1 + x) (nu2_of_odd k hk (by omega)).symm
   . exact (nu2_of_odd c hc h1).symm
 
 theorem nu2Fast_eq_nu2 (fuel m : Nat) (hm : m ≠ 0) (hlt : m < 2 ^ (16 * fuel + 1)) :
