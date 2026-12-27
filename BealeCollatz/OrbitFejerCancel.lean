@@ -962,6 +962,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     dsimp [r', q]
     have h2048 : (2 : ℕ) ^ 11 = 2048 := rfl
     rw [h2048, two_pow_57_val]
+    dsimp only [q]
+    rw [two_pow_57_val]
     ring
   have hr'_lt : r' < 2 ^ 68 := by
     rw [← hx_mod68]
