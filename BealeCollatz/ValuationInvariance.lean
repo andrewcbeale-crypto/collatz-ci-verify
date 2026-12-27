@@ -150,7 +150,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
       simp only [cumNu2]; omega
     rw [h_exp] at h_c
-    obtain ⟨h_nu_S, h_iter_S⟩ := ih (by omega) h_c
+    obtain ⟨h_nu_S, h_iter_S⟩ := ih (Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by omega)) h_c) (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
       (theorem_108a_syracuse_deterministic_affine_trace r S hr).1
     obtain ⟨hv_step, h_syr_step⟩ :=
