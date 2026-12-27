@@ -456,7 +456,7 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
   unfold Nat.Coprime
   constructor
   · rw [Nat.add_comm (3 * x) 1, Nat.gcd_add_mul_right_right, Nat.gcd_one_right]
-  · rw [Nat.gcd_mul_left_add_right, Nat.gcd_one_right]
+  · rw [Nat.gcd_mul_left_add_right 3 x 1, Nat.gcd_one_right]
 
 open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74
 
@@ -477,7 +477,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
         (∀ j < 7, ∀ i < k,
           ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter (i * 19)
             (BealeCollatz.TrustedCore.syracuseIter (j * (19 * k))
-              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀)))) :
+              (BealeCollatz.TrustedCore.syracuseIter (19 * k) n₀))) :
     (∀ n₀ : ℕ, ¬ ∀ j : ℕ, 3 ≤ BealeCollatz.TrustedCore.collatzIter j n₀) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, BealeCollatz.TrustedCore.collatzIter t n = 1)) := by
   refine theorem_120b_multi_block_29k_and_31k_scaling ?_
