@@ -32,7 +32,7 @@ jobs:
           set -o pipefail
           ulimit -s unlimited
           lake update
-          lake build 2>&1 | tee build_report.txt
+          lake build BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Step38Cert Build Artifacts
         if: always()

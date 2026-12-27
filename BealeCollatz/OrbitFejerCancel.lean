@@ -49,7 +49,7 @@ theorem fejerMidScaled_symm (M t : ℕ) (ht : t ≤ M) :
 
 theorem fejerMidScaled_piecewise (M t : ℕ) (ht : t ≤ M) :
     (2 * t ≤ M → fejerMidScaled M t = 4 * (t : ℤ)) ∧
-    (M ≤ 2 * t → fejerMidScaled M t = 4 * ((M : ℤ) - (t : ℤ))))) := by
+  (M <= 2 * t -> fejerMidScaled M t = 4 * ((M : Int) - (t : Int)))) := by
   unfold fejerMidScaled
   constructor
   · intro hleft
@@ -525,7 +525,7 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     BealeCollatz.TrustedCore.syracuseOdd x % 2 ^ A =
       BealeCollatz.TrustedCore.syracuseOdd y % 2 ^ A := by
   set v := BealeCollatz.TrustedCore.nu2 (3 * y + 1)
-  have h_spec_y := BealeCollatz.TrustedCore.syracuseOdd_spec y hy
+  have h_spec_y := BealeCollatz.syracuseOdd_spec y hy
   have hy_ne : 3 * y + 1 ≠ 0 := by omega
   have hy_ndvd : ¬ 2 ^ (v + 1) ∣ 3 * y + 1 := by
     intro h
@@ -647,26 +647,32 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       exact h_syr_step
 
 
-def InMod57EightClasses (x : Nat) : Prop :=
-  List.Mem (x % 2 ^ 57) [5715553502935199, 66130386803486879, 90900184754024607,
-    1080922335316127, 101286014044309663, 100478037280393375,
-    28420443242465439, 106670486768027807]
-  r = 101286014044309663 ∨ r = 100478037280393375 ∨
-  r = 28420443242465439 ∨ r = 106670486768027807
+def inMod57Classes (n : Nat) : Prop :=
+  let r := n % 144115188075855872
+  r = 5715553502935199 \/ r = 66130386803486879 \/
+  r = 90900184754024607 \/ r = 1080922335316127 \/
+  r = 101286014044309663 \/ r = 100478037280393375 \/
+  r = 28420443242465439 \/ r = 106670486768027807
 
-def InMod57EightClasses (x : Nat) : Prop :=
-  List.Mem (x % 2 ^ 57) [5715553502935199, 66130386803486879, 90900184754024607,
-    1080922335316127, 101286014044309663, 100478037280393375,
-    28420443242465439, 106670486768027807]
+def inMod57ClassesBool (n : Nat) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
   r == 101286014044309663 || r == 100478037280393375 ||
   r == 28420443242465439 || r == 106670486768027807
+def inMod57Classes (n : Nat) : Prop :=
+  let r := n % 144115188075855872
+  r = 5715553502935199 \/ r = 66130386803486879 \/
+  r = 90900184754024607 \/ r = 1080922335316127 \/
+  r = 101286014044309663 \/ r = 100478037280393375 \/
+  r = 28420443242465439 \/ r = 106670486768027807
 
-open _root_.BealeCollatz.Step38
-
-theorem padicValNat_two_pow_mul (k c : ℕ) (hc : c ≠ 0) :
-    padicValNat 2 (2 ^ k * c) = k + padicValNat 2 c := by
-  have h_fact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  rw [padicValNat.mul (pow_ne_zero k (by decide)) hc, padicValNat.prime_pow]
+def inMod57ClassesBool (n : Nat) : Bool :=
+  let r := n % 144115188075855872
+  r == 5715553502935199 || r == 66130386803486879 ||
+  r == 90900184754024607 || r == 1080922335316127 ||
+  r == 101286014044309663 || r == 100478037280393375 ||
+  r == 28420443242465439 || r == 106670486768027807
 
 theorem nu2Fast_odd (fuel c : Nat) (hc2 : c % 2 ≠ 0) :
     BealeCollatz.Step38.nu2Fast fuel c = 0 := by
