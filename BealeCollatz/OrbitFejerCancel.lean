@@ -483,10 +483,34 @@ theorem syracuseOdd_spec (x : ℕ) (hx : Odd x) : Odd (BealeCollatz.TrustedCore.
   have hle := (padicValNat_dvd_iff_le hne).mp hdvd2
   simp [BealeCollatz.TrustedCore.nu2, hne] at hle
 
-theorem theorem_108a_syracuse_deterministic_affine_trace (r S : ℕ) (hr : Odd r) : Odd (BealeCollatz.TrustedCore.syracuseIter S r) ∧ True := by
+theorem theorem_108a_syracuse_deterministic_affine_trace (r S : ℕ) (hr : Odd r) :
+    Odd (BealeCollatz.TrustedCore.syracuseIter S r) ∧ True := by
   induction S with
   | zero => exact ⟨hr, trivial⟩
-  | succ S ih => simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ⟨(syracuseOdd_spec _ ih.1).1, trivial⟩
+  | succ S ih =>
+    have h_step : ∀ k z : ℕ, Odd z →
+        BealeCollatz.TrustedCore.syracuseIter (k + 1) z =
+        BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
+      intro k; induction k with
+      | zero => intro z _; rfl
+      | succ k ihk =>
+        intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
+        exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (syracuseOdd_spec z hz).1
+    rw [h_step S r hr]
+    exact ⟨(syracuseOdd_spec _ ih.1).1, trivial⟩
+
+private lemma nu2_eq_of_dvd_not_dvd (m v : ℕ) (hm : m ≠ 0)
+    (hdvd : 2 ^ v ∣ m) (hndvd : ¬ 2 ^ (v + 1) ∣ m) :
+    BealeCollatz.TrustedCore.nu2 m = v := by
+  unfold BealeCollatz.TrustedCore.nu2
+  rw [if_neg hm]
+  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hle : v ≤ padicValNat 2 m := (padicValNat_dvd_iff_le hm).mp hdvd
+  have hlt : padicValNat 2 m < v + 1 := by
+    by_contra hge
+    push_neg at hge
+    exact hndvd ((padicValNat_dvd_iff_le hm).mpr hge)
+  omega
 
 theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     (h_cong : x % 2 ^ (A + BealeCollatz.TrustedCore.nu2 (3 * y + 1)) =
@@ -497,13 +521,15 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
       BealeCollatz.TrustedCore.syracuseOdd y % 2 ^ A := by
   set v := BealeCollatz.TrustedCore.nu2 (3 * y + 1)
   have h_spec_y := syracuseOdd_spec y hy
-
   have hy_ne : 3 * y + 1 ≠ 0 := by omega
   have hy_ndvd : ¬ 2 ^ (v + 1) ∣ 3 * y + 1 := by
     intro h
-    have h_le : v + 1 ≤ v := (padicValNat_dvd_iff_le hy_ne).mp h
+    haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    have h_le : v + 1 ≤ padicValNat 2 (3 * y + 1) := (padicValNat_dvd_iff_le hy_ne).mp h
+    unfold BealeCollatz.TrustedCore.nu2 at v
+    rw [if_neg hy_ne] at v
     omega
-  have h_diff_dvd : (2 ^ (A + v) : ℤ) ∣ ((3 * x + 1 : ℕ) - (3 * y + 1 : ℕ)) := by
+  have h_diff_dvd : (2 ^ (A + v) : ℤ) ∣ (((3 * x + 1 : ℕ) : ℤ) - ((3 * y + 1 : ℕ) : ℤ)) := by
     have h_xy : (2 ^ (A + v) : ℤ) ∣ ((x : ℤ) - (y : ℤ)) :=
       Int.ModEq.dvd (Int.natCast_modEq_iff.mpr h_cong.symm)
     obtain ⟨q, hq⟩ := h_xy
@@ -511,37 +537,37 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     push_cast
     linarith
   have hv1_le : v + 1 ≤ A + v := by omega
-  have h_dvd_v1 : (2 ^ (v + 1) : ℤ) ∣ ((3 * x + 1 : ℕ) - (3 * y + 1 : ℕ)) :=
+  have h_dvd_v1 : (2 ^ (v + 1) : ℤ) ∣ (((3 * x + 1 : ℕ) : ℤ) - ((3 * y + 1 : ℕ) : ℤ)) :=
     dvd_trans (pow_dvd_pow 2 hv1_le) h_diff_dvd
   have h_dvd_v : 2 ^ v ∣ 3 * x + 1 := by
-    have h_z : (2 ^ v : ℤ) ∣ (3 * x + 1 : ℕ) := by
-      have h_sub : (2 ^ v : ℤ) ∣ ((3 * x + 1 : ℕ) - (3 * y + 1 : ℕ)) :=
+    have h_z : (2 ^ v : ℤ) ∣ ((3 * x + 1 : ℕ) : ℤ) := by
+      have h_sub : (2 ^ v : ℤ) ∣ (((3 * x + 1 : ℕ) : ℤ) - ((3 * y + 1 : ℕ) : ℤ)) :=
         dvd_trans (pow_dvd_pow 2 (by omega)) h_diff_dvd
-      have h_yz : (2 ^ v : ℤ) ∣ (3 * y + 1 : ℕ) := Int.natCast_dvd_natCast.mpr
-        (by unfold BealeCollatz.TrustedCore.nu2 at v; exact pow_padicValNat_dvd)
+      have h_yz : (2 ^ v : ℤ) ∣ ((3 * y + 1 : ℕ) : ℤ) := by
+        exact_mod_cast (⟨BealeCollatz.TrustedCore.syracuseOdd y, h_spec_y.2.symm⟩ : 2 ^ v ∣ 3 * y + 1)
       have h_sum := dvd_add h_sub h_yz
-      simpa using h_sum
-    exact Int.natCast_dvd_natCast.mp h_z
+      simpa only [sub_add_cancel] using h_sum
+    exact_mod_cast h_z
   have h_ndvd_v1 : ¬ 2 ^ (v + 1) ∣ 3 * x + 1 := by
     intro h_x
-    have h_xz : (2 ^ (v + 1) : ℤ) ∣ (3 * x + 1 : ℕ) := Int.natCast_dvd_natCast.mpr h_x
-    have h_yz : (2 ^ (v + 1) : ℤ) ∣ (3 * y + 1 : ℕ) := by
+    have h_xz : (2 ^ (v + 1) : ℤ) ∣ ((3 * x + 1 : ℕ) : ℤ) := by exact_mod_cast h_x
+    have h_yz : (2 ^ (v + 1) : ℤ) ∣ ((3 * y + 1 : ℕ) : ℤ) := by
       have h_sub := dvd_sub h_xz h_dvd_v1
-      simpa using h_sub
-    exact hy_ndvd (Int.natCast_dvd_natCast.mp h_yz)
+      simpa only [sub_sub_self] using h_sub
+    exact hy_ndvd (by exact_mod_cast h_yz)
   have hv_eq : BealeCollatz.TrustedCore.nu2 (3 * x + 1) = v :=
     nu2_eq_of_dvd_not_dvd (3 * x + 1) v (by omega) h_dvd_v h_ndvd_v1
   refine ⟨hv_eq, ?_⟩
   obtain ⟨q, hq⟩ := h_diff_dvd
   have h_pow_split : (2 ^ (A + v) : ℤ) = (2 ^ v : ℤ) * (2 ^ A : ℤ) := by
     rw [pow_add]; ring
-  have h_mul_x : (2 ^ v : ℤ) * (BealeCollatz.TrustedCore.syracuseOdd x : ℤ) = (3 * x + 1 : ℕ) := by
+  have h_mul_x : (2 ^ v : ℤ) * (BealeCollatz.TrustedCore.syracuseOdd x : ℤ) = ((3 * x + 1 : ℕ) : ℤ) := by
     have h_eq_x : 2 ^ v * BealeCollatz.TrustedCore.syracuseOdd x = 3 * x + 1 := by
       unfold BealeCollatz.TrustedCore.syracuseOdd
       rw [hv_eq]
       exact Nat.mul_div_cancel' h_dvd_v
     exact_mod_cast h_eq_x
-  have h_mul_y : (2 ^ v : ℤ) * (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) = (3 * y + 1 : ℕ) := by
+  have h_mul_y : (2 ^ v : ℤ) * (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) = ((3 * y + 1 : ℕ) : ℤ) := by
     exact_mod_cast h_spec_y.2
   have h_v_ne : (2 ^ v : ℤ) ≠ 0 := pow_ne_zero v (by decide)
   have h_syr_diff : (BealeCollatz.TrustedCore.syracuseOdd x : ℤ) -
@@ -549,7 +575,7 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     apply mul_left_cancel₀ h_v_ne
     calc (2 ^ v : ℤ) * ((BealeCollatz.TrustedCore.syracuseOdd x : ℤ) -
           (BealeCollatz.TrustedCore.syracuseOdd y : ℤ))
-        = (3 * x + 1 : ℕ) - (3 * y + 1 : ℕ) := by linarith
+        = ((3 * x + 1 : ℕ) : ℤ) - ((3 * y + 1 : ℕ) : ℤ) := by linarith
       _ = (2 ^ (A + v) : ℤ) * q := hq
       _ = (2 ^ v : ℤ) * ((2 ^ A : ℤ) * q) := by rw [h_pow_split]; ring
   have h_modEq : (BealeCollatz.TrustedCore.syracuseOdd y : ℤ) ≡
@@ -561,7 +587,6 @@ theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     For any odd residue r and any step count S, if n₀ ≡ r (mod 2^(1 + cumNu2 r S))
     (in particular whenever n₀ ≡ r (mod 2^57) and cumNu2 r S <= 56), then
     cumNu2 n₀ S = cumNu2 r S holds identically for all n₀. -/
-
 theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     (h_cong : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S)) :
     cumNu2 n₀ S = cumNu2 r S ∧
@@ -577,21 +602,22 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
   induction S generalizing A with
   | zero =>
     simp only [cumNu2, add_zero] at h_c ⊢
-    exact ⟨trivial, by simpa [BealeCollatz.TrustedCore.syracuseIter] using h_c⟩
+    exact ⟨rfl, by simpa [BealeCollatz.TrustedCore.syracuseIter] using h_c⟩
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
       simp only [cumNu2]; omega
     rw [h_exp] at h_c
-    have h_cong_S : n₀ % 2 ^ (1 + cumNu2 r S) = r % 2 ^ (1 + cumNu2 r S) := Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by simp [cumNu2]; omega)) h_cong
-    obtain ⟨h_nu_S, h_iter_S⟩ := ih h_cong_S (A + v) (by omega) h_c
+    obtain ⟨h_nu_S, h_iter_S⟩ := ih (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
-      (BealeCollatz.theorem_108a_syracuse_deterministic_affine_trace r S hr).1
+      (theorem_108a_syracuse_deterministic_affine_trace r S hr).1
     obtain ⟨hv_step, h_syr_step⟩ :=
-      syracuseOdd_congr_two_pow (BealeCollatz.TrustedCore.syracuseIter S n₀) (BealeCollatz.TrustedCore.syracuseIter S r) (A + v) hr_S_odd (by omega) h_c
+      syracuseOdd_congr_two_pow
+        (BealeCollatz.TrustedCore.syracuseIter S n₀)
+        (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
     have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ =
         BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S n₀) := by
-      clear ih h_nu_S h_iter_S hv_step h_syr_step h_c
+      clear ih h_nu_S h_iter_S hv_step h_syr_step
       have hn_odd : Odd n₀ := by
         have h_mod2 : n₀ % 2 = r % 2 := by
           have h1dvd : 2 ^ 1 ∣ 2 ^ ((A + v) + cumNu2 r S) := pow_dvd_pow 2 (by omega)
@@ -616,7 +642,8 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
     · simp only [cumNu2]
       rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
-
+      exact h_syr_step
+      
 def inMod57Classes (n : Nat) : Prop :=
   let r := n % 144115188075855872
   r = 5715553502935199 \/ r = 66130386803486879 \/
@@ -778,20 +805,8 @@ open _root_.BealeCollatz.Step38
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
     ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
       cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
-  have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
-    intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
-    set v := padicValNat 2 (3 * z + 1)
-    have hne : 3 * z + 1 ≠ 0 := by omega
-    have hdvd : 2 ^ v ∣ 3 * z + 1 := pow_padicValNat_dvd
-    have hndvd : ¬ 2 ^ (v + 1) ∣ 3 * z + 1 := by
-      intro h; have := (padicValNat_dvd_iff_le hne).mp h; omega
-    obtain ⟨c, hc⟩ := hdvd
-    have hdiv : (3 * z + 1) / 2 ^ v = c := by rw [hc]; exact Nat.mul_div_cancel_left c (by positivity)
-    rw [if_neg hne, hdiv, Nat.odd_iff]
-    by_contra h_not_odd
-    have hc_even : 2 ∣ c := by omega
-    obtain ⟨d, rfl⟩ := hc_even
-    apply hndvd; refine ⟨d, ?_⟩; rw [pow_succ]; linarith
+  have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) :=
+    fun z hz => (syracuseOdd_spec z hz).1
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
     intro k; induction k with
@@ -807,10 +822,14 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (by omega)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := by omega
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) := by
-      have h_pow_le : 2 ^ (68 + 2 * S + 2) ≤ 2 ^ (16 * 10 + 1) := Nat.pow_le_pow_right (by decide) (by omega)
-      have h_4 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 4 * 2 ^ (68 + 2 * S) := by omega
-      have h_eq4 : 4 * 2 ^ (68 + 2 * S) = 2 ^ (68 + 2 * S + 2) := by rw [pow_add]; norm_num; ring
-      linarith [h_eq4, h_bd, h_4, h_pow_le]
+      have h_pow_le : 2 ^ (68 + 2 * S + 2) ≤ 2 ^ (16 * 10 + 1) :=
+        Nat.pow_le_pow_right (by decide) (by omega)
+      have h_eq4 : 4 * 2 ^ (68 + 2 * S) = 2 ^ (68 + 2 * S + 2) := by
+        rw [pow_add]; norm_num; ring
+      have h_4 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 4 * 2 ^ (68 + 2 * S) := by
+        have h_pos : 1 ≤ 2 ^ (68 + 2 * S) := Nat.one_le_two_pow
+        omega
+      exact lt_of_lt_of_le (h_eq4 ▸ h_4) h_pow_le
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
       rw [h_it]; change BealeCollatz.Step38.nu2Fast (10 + 10) _ = _; exact nu2Fast_eq_nu2 10 _ h_m_ne h_m_lt160
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
@@ -823,6 +842,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
       have h_pow_next : 2 ^ (68 + 2 * (S + 1)) = 4 * 2 ^ (68 + 2 * S) := by
         have : 68 + 2 * (S + 1) = (68 + 2 * S) + 2 := by omega
         rw [this, pow_add]; norm_num; ring
+      have h_pos : 1 ≤ 2 ^ (68 + 2 * S) := Nat.one_le_two_pow
       omega
 
 theorem verifyRange_eq_true (r k start : Nat) :
@@ -843,28 +863,31 @@ theorem verifyRange_eq_true (r k start : Nat) :
     . cases h
 
 def verifyMod68Step38Exit : Bool :=
-  ([57155533502935199, 66130386803486879, 90900184754024607,
+  ([5715553502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
     28420443242465439, 106670486768027807] : List ℕ).all _root_.BealeCollatz.Step38.verifyClassStep38Exit
 
 theorem mod_524288_of_eight_classes (rem : Nat)
-    (h : rem = 57155533502935199 ∨ rem = 66130386803486879 ∨ rem = 90900184754024607 ∨
+    (h : rem = 5715553502935199 ∨ rem = 66130386803486879 ∨ rem = 90900184754024607 ∨
          rem = 1080922335316127 ∨ rem = 101286014044309663 ∨ rem = 100478037280393375 ∨
          rem = 28420443242465439 ∨ rem = 106670486768027807) :
     rem % 524288 = 258207 ∨ rem % 524288 = 520351 ∨ rem % 524288 = 231583 := by
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
 def inMod57EightClasses (x : Nat) : Prop :=
-  x % 144115188075855872 = 5715553502935199 \/ x % 144115188075855872 = 66130386803486879 \/ x % 144115188075855872 = 90900184754024607 \/ x % 144115188075855872 = 1080922335316127 \/ x % 144115188075855872 = 101286014044309663 \/ x % 144115188075855872 = 100478037280393375 \/ x % 144115188075855872 = 28420443242465439 \/ x % 144115188075855872 = 106670486768027807
+  x % 144115188075855872 = 5715553502935199 \/ x % 144115188075855872 = 66130386803486879 \/
+  x % 144115188075855872 = 90900184754024607 \/ x % 144115188075855872 = 1080922335316127 \/
+  x % 144115188075855872 = 101286014044309663 \/ x % 144115188075855872 = 100478037280393375 \/
+  x % 144115188075855872 = 28420443242465439 \/ x % 144115188075855872 = 106670486768027807
 
 private lemma eight_classes_odd :
-    ∀ r ∈ ([5715533502935199, 66130386803486879, 90900184754024607,
+    ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
           1080922335316127, 101286014044309663, 100478037280393375,
           28420443242465439, 106670486768027807] : List ℕ), Odd r := by
   intro r hr
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨2857766751467599, rfl⟩
+  · exact ⟨2857776751467599, rfl⟩
   · exact ⟨33065193401743439, rfl⟩
   · exact ⟨45450092377012303, rfl⟩
   · exact ⟨540461167658063, rfl⟩
@@ -885,27 +908,28 @@ private lemma step38_lift_extract
     (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 211635) ∧
     (BealeCollatz.TrustedCore.syracuseIter 38 r' % 524288 ≠ 473779) ∧
     (19 + cumNu2 r' 38 ≤ 68) := by
-  have hr'_bool := step38_verifyRange_spec r 2048 0 hq_all q hq
+  have hr'_bool := verifyRange_eq_true r 2048 0 hq_all q hq
+  simp only [Nat.zero_add] at hr'_bool
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   exact ⟨hr'_bool.1.1, hr'_bool.1.2.1, hr'_bool.1.2.2, hr'_bool.2⟩
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
-    ∀ x : ℕ, InMod57EightClasses x →
-      ¬ InMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
+    ∀ x : ℕ, inMod57EightClasses x →
+      ¬ inMod57EightClasses (BealeCollatz.TrustedCore.syracuseIter 38 x) := by
   intro x hx
   have hcert : verifyMod68Step38Exit = true := by
-    simp only [verifyMod68Step38Exit, List.all_cons, List.all_nil, Bool.and_true, Bool.true_and,
+    simp only [verifyMod68Step38Exit, List.all_cons, List.all_nil, Bool.and_true,
       _root_.BealeCollatz.Step38.cert_class_0, _root_.BealeCollatz.Step38.cert_class_1,
       _root_.BealeCollatz.Step38.cert_class_2, _root_.BealeCollatz.Step38.cert_class_3,
       _root_.BealeCollatz.Step38.cert_class_4, _root_.BealeCollatz.Step38.cert_class_5,
       _root_.BealeCollatz.Step38.cert_class_6, _root_.BealeCollatz.Step38.cert_class_7]
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := rfl
-  have h_mem_r : x % 2 ^ 57 ∈ ([5715533502935199, 66130386803486879, 90900184754024607,
+  have h_mem_r : x % 2 ^ 57 ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
       1080922335316127, 101286014044309663, 100478037280393375,
       28420443242465439, 106670486768027807] : List ℕ) := by
-    unfold InMod57EightClasses at hx; rw [two_pow_57_val] at hx
+    unfold inMod57EightClasses at hx
     rcases hx with h | h | h | h | h | h | h | h <;>
       (simp only [List.mem_cons, List.not_mem_nil, or_false]; rw [two_pow_57_val]; exact h)
   set q := (x / 2 ^ 57) % 2048
@@ -914,33 +938,16 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have hx_odd : Odd x := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
     have h_div_mod := Nat.div_add_mod x (2 ^ 57)
-    rw [two_pow_57_even] at h_div_mod
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
-    rw [← h_div_mod, hm]; ring
+    calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
+      _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by rw [two_pow_57_even, hm]
+      _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by ring
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
     refine ⟨m + q * 72057594037927936, ?_⟩
     dsimp [r']; rw [hm]; ring
-  have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) := by
-    intro z hz; unfold BealeCollatz.TrustedCore.syracuseOdd BealeCollatz.TrustedCore.nu2
-    set v := padicValNat 2 (3 * z + 1)
-    have hne : 3 * z + 1 ≠ 0 := by omega
-    have hdvd : 2 ^ v ∣ 3 * z + 1 := pow_padicValNat_dvd
-    have hndvd : ¬ 2 ^ (v + 1) ∣ 3 * z + 1 := by
-      intro h; have := (padicValNat_dvd_iff_le hne).mp h; omega
-    obtain ⟨c, hc⟩ := hdvd
-    have hdiv : (3 * z + 1) / 2 ^ v = c := by rw [hc]; exact Nat.mul_div_cancel_left c (by positivity)
-    rw [if_neg hne, hdiv, Nat.odd_iff]
-    by_contra h_not_odd
-    have hc_even : 2 ∣ c := by omega
-    obtain ⟨d, rfl⟩ := hc_even
-    apply hndvd; refine ⟨d, ?_⟩; rw [pow_succ]; linarith
-  have h_iter_odd : ∀ k z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseIter k z) := by
-    intro k; induction k with
-    | zero => intro z hz; exact hz
-    | succ k ihk =>
-      intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
-      exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
+  have h_iter_odd : ∀ k z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseIter k z) :=
+    fun k z hz => (theorem_108a_syracuse_deterministic_affine_trace z k hz).1
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z =
       BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
@@ -948,11 +955,11 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     | zero => intro z _; rfl
     | succ k ihk =>
       intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
-      exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (h_step_odd z hz)
+      exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (syracuseOdd_spec z hz).1
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
   have hq_all := hcert (x % 2 ^ 57) h_mem_r
   obtain ⟨hne1, hne2, hne3, h68_le⟩ := step38_lift_extract (x % 2 ^ 57) hq_all q hq
-  clear hcert h_mem_r h_step_odd hq_all
+  clear hcert h_mem_r hq_all
   have hx_mod68 : x % 2 ^ 68 = r' := by
     have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := (pow_add 2 57 11).symm
     rw [h57_11, Nat.mod_mul]
@@ -972,7 +979,10 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
         BealeCollatz.TrustedCore.syracuseIter S x % 2 ^ B =
         BealeCollatz.TrustedCore.syracuseIter S r' % 2 ^ B := by
       intro S; induction S with
-      | zero => intro B _hB h_c0; simp [BealeCollatz.TrustedCore.syracuseIter, cumNu2] using h_c0
+      | zero =>
+        intro B _hB h_c0
+        simp only [BealeCollatz.TrustedCore.syracuseIter, cumNu2, add_zero] at h_c0 ⊢
+        exact h_c0
       | succ S ihS =>
         intro B hB h_cS
         set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1)
@@ -986,7 +996,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
           (BealeCollatz.TrustedCore.syracuseIter S r') B hr_S_odd hB h_prev).2
         rw [h_syr_succ S x hx_odd, h_syr_succ S r' hr'_odd]; exact h_step
     exact h_ind 38 19 (by omega) h_in
-  intro hx38; rw [← h_pow19] at h_congr; unfold InMod57EightClasses at hx38
+  intro hx38; rw [← h_pow19] at h_congr; unfold inMod57EightClasses at hx38
   have h_dvd_19_57 : 524288 ∣ 2 ^ 57 :=
     ⟨2 ^ 38, by rw [h_pow19]; exact (pow_add 2 19 38).symm⟩
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) h_dvd_19_57
@@ -996,3 +1006,4 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   · rw [h_congr] at h1; exact absurd h1 hne1
   · rw [h_congr] at h2; exact absurd h2 hne2
   · rw [h_congr] at h3; exact absurd h3 hne3
+
