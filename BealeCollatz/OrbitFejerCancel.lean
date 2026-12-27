@@ -519,7 +519,7 @@ theorem theorem_121b_beale_complete_collatz_from_zero_cliff_stay_outside
 
 theorem syracuseOdd_congr_two_pow (x y A : ℕ) (hy : Odd y) (hA : 1 ≤ A)
     (h_cong : x % 2 ^ (A + BealeCollatz.TrustedCore.nu2 (3 * y + 1)) =
-              y % 2 ^ (A + BealeCollatz.TrustedCore.nu2 (3 * y + 1))))) :
+              y % 2 ^ (A + BealeCollatz.TrustedCore.nu2 (3 * y + 1))) :
     BealeCollatz.TrustedCore.nu2 (3 * x + 1) =
       BealeCollatz.TrustedCore.nu2 (3 * y + 1) ∧
     BealeCollatz.TrustedCore.syracuseOdd x % 2 ^ A =
