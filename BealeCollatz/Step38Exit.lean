@@ -15,7 +15,7 @@ import BealeCollatz.CompBridge
 namespace BealeCollatz
 open _root_.BealeCollatz.Step38
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 4000000 in
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
     ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
       cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
@@ -134,8 +134,8 @@ lemma step38_lift_extract
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
-  refine ⟨?_, ?_, ?_, ?_⟩
   obtain ⟨h_c4, ⟨h_c1, h_c2⟩, h_c3⟩ := hr'_bool
+  refine ⟨?_, ?_, ?_, ?_⟩
   · rw [← h_it]; exact h_c1
   · rw [← h_it]; exact h_c2
   · rw [← h_it]; exact h_c3
