@@ -72,15 +72,15 @@ lemma two_pow_57_even : (2 : ℕ) ^ 57 = 2 * 72057594037927936 := rfl
 
 /-! ### Beale 2-Adic Reflection Bridge: Step-38 Strict Descent Theorem
 Computational proof by reflection in Lean 4 linking 16-bit chunked cylinder
-certificates (`Step38Cert0..7`, `nu2Fast`) with structural Syracuse recursion
-(`TrustedCore.syracuseIter`, `cumNu2`) via `local irreducible` opacity barriers
-and exact dyadic valuation bounds (`3^38 < 2^68`). -/
+certificates (Step38Cert0..7, 
+u2Fast) with structural Syracuse recursion
+(TrustedCore.syracuseIter, cumNu2) via local irreducible opacity barriers
+and exact dyadic valuation bounds (3^38 < 2^68). -/
 
 lemma syracuseIter_affine_le (n S : ℕ) :
     TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S ≤ 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
   induction S with
-  | zero =>
-    simp only [TrustedCore.syracuseIter, Function.iterate_zero, id_eq, cumNu2, pow_zero, mul_one, one_mul, Nat.sub_self, zero_mul, add_zero, le_refl]
+  | zero => simp [TrustedCore.syracuseIter, cumNu2]
   | succ S ih =>
     have h_step : TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := by
       simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
@@ -105,14 +105,20 @@ lemma syracuseIter_affine_le (n S : ℕ) :
 theorem syracuseIter_contraction_of_step38_exit
     (n S : ℕ) (hn : 2 ^ 72 < n) (hS : S ≤ 38) (hV : 68 ≤ cumNu2 n S) :
     TrustedCore.syracuseIter S n < n := by
+  by_contra h_ge
+  push_neg at h_ge
   have h_aff := syracuseIter_affine_le n S
   have h3_le : 3 ^ S ≤ 3 ^ 38 := Nat.pow_le_pow_right (by decide) hS
   have h2_ge : 2 ^ 68 ≤ 2 ^ cumNu2 n S := Nat.pow_le_pow_right (by decide) hV
-  have h3_ge1 : 1 ≤ 3 ^ S := Nat.one_le_pow _ _ (by decide)
-  have h_step1 : TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S ≤ (3 ^ 38 * n) + (3 ^ 38 - 1) * 2 ^ cumNu2 n S := by nlinarith [Nat.zero_le (2 ^ cumNu2 n S)]
+  have h_mul_lhs : n * 2 ^ cumNu2 n S ≤ TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S := Nat.mul_le_mul_right _ h_ge
+  have h_mul_3n : 3 ^ S * n ≤ 3 ^ 38 * n := Nat.mul_le_mul_right n h3_le
+  have h_mul_3c : (3 ^ S - 1) * 2 ^ cumNu2 n S ≤ (3 ^ 38 - 1) * 2 ^ cumNu2 n S := Nat.mul_le_mul_right _ (Nat.sub_le_sub_right h3_le 1)
+  have h_sub : (n - (3 ^ 38 - 1)) * 2 ^ cumNu2 n S ≤ 3 ^ 38 * n := by
+    rw [Nat.sub_mul]; omega
+  have h_mul_2 : (n - (3 ^ 38 - 1)) * 2 ^ 68 ≤ (n - (3 ^ 38 - 1)) * 2 ^ cumNu2 n S := Nat.mul_le_mul_left _ h2_ge
   have h3_38 : (3 : ℕ) ^ 38 = 1350851717672992089 := by norm_num
   have h2_68 : (2 : ℕ) ^ 68 = 295147905179352825856 := by norm_num
   have h2_72 : (2 : ℕ) ^ 72 = 4722366482869645213696 := by norm_num
-  nlinarith
+  omega
 
 end BealeCollatz
