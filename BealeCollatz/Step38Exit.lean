@@ -77,18 +77,23 @@ u2Fast) with structural Syracuse recursion
 (TrustedCore.syracuseIter, cumNu2) via local irreducible opacity barriers
 and exact dyadic valuation bounds (3^38 < 2^68). -/
 
-lemma syracuseIter_affine_le (n S : ℕ) :
+lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
     TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S ≤ 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
   induction S with
   | zero => simp [TrustedCore.syracuseIter, cumNu2]
   | succ S ih =>
     have h_step : TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := by
       simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
-    have h_nu : cumNu2 n (S + 1) = TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) + cumNu2 n S := by
+    have h_nu : cumNu2 n (S + 1) = cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by
       unfold cumNu2; rfl
-    have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
-      unfold TrustedCore.syracuseOdd; exact Nat.div_mul_cancel (TrustedCore.pow_nu2_dvd _)
-    have h_v_ge1 : 1 ≤ 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := Nat.one_le_pow _ _ (by decide)
+    have h_odd_S : Odd (TrustedCore.syracuseIter S n) := by
+      induction S with
+      | zero => simpa [TrustedCore.syracuseIter] using hn
+      | succ k ihk => simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact (syracuseOdd_spec _ ihk).1
+    have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 :=
+      (syracuseOdd_spec _ h_odd_S).2
+    have h_v_ge1 : 1 ≤ 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) :=
+      Nat.one_le_pow _ _ (by decide)
     have h3_ge1 : 1 ≤ 3 ^ S := Nat.one_le_pow _ _ (by decide)
     have h3_succ : 3 ^ (S + 1) = 3 * 3 ^ S := by ring
     calc TrustedCore.syracuseIter (S + 1) n * 2 ^ cumNu2 n (S + 1)
@@ -100,14 +105,14 @@ lemma syracuseIter_affine_le (n S : ℕ) :
       _ ≤ 3 ^ (S + 1) * n + (3 ^ (S + 1) - 1) * 2 ^ cumNu2 n (S + 1) := by
             rw [h3_succ, h_nu, pow_add]
             have h_coef : 3 * (3 ^ S - 1) + 1 ≤ 3 * 3 ^ S - 1 := by omega
-            nlinarith [Nat.zero_le (2 ^ cumNu2 n S)]
+            nlinarith [Nat.zero_le (2 ^ cumNu2 n S), h_v_ge1]
 
 theorem syracuseIter_contraction_of_step38_exit
-    (n S : ℕ) (hn : 2 ^ 72 < n) (hS : S ≤ 38) (hV : 68 ≤ cumNu2 n S) :
+    (n S : ℕ) (hodd : Odd n) (hn : 2 ^ 72 < n) (hS : S ≤ 38) (hV : 68 ≤ cumNu2 n S) :
     TrustedCore.syracuseIter S n < n := by
   by_contra h_ge
   push_neg at h_ge
-  have h_aff := syracuseIter_affine_le n S
+  have h_aff := syracuseIter_affine_le n S hodd
   have h3_le : 3 ^ S ≤ 3 ^ 38 := Nat.pow_le_pow_right (by decide) hS
   have h2_ge : 2 ^ 68 ≤ 2 ^ cumNu2 n S := Nat.pow_le_pow_right (by decide) hV
   have h_mul_lhs : n * 2 ^ cumNu2 n S ≤ TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S := Nat.mul_le_mul_right _ h_ge
