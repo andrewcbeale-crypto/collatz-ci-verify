@@ -936,11 +936,13 @@ theorem theorem_138a_unconditional_step38_eight_class_exit
   have hbr := syracuseComp_eq_bridge r' hr'_odd hr'_lt 38 (le_refl 38)
   have h_it_eq := hbr.1; have h_cum_eq := hbr.2.1
   have h68_le : 19 + cumNu2 r' 38 ≤ 68 := by change 19 + cumNu2Comp r' 38 ≤ 68 at h68_comp; rw [h_cum_eq] at h68_comp; exact h68_comp
-  have hx_mod68 : x % 2 ^ 68 = r' := by
-    have h_decomp : x % 2 ^ 68 = x % 2 ^ 57 + ((x / 2 ^ 57) % 2 ^ 11) * 2 ^ 57 := by
-      have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := by norm_num
-      have h_d1 := Nat.mod_add_div x (2 ^ 57); have h_d2 := Nat.mod_add_div (x / 2 ^ 57) (2 ^ 11); omega
-    rw [h_decomp]; dsimp [r', q]; norm_num
+     have hx_mod68 : x % 2 ^ 68 = r' := by
+    have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := (pow_add 2 57 11).symm
+    rw [h57_11, Nat.mod_mul]
+    dsimp [r', q]
+    have h2048 : 2 ^ 11 = 2048 := rfl
+    rw [h2048]
+    ring
   have h_congr : BealeCollatz.TrustedCore.syracuseIter 38 x % 2 ^ 19 =
       BealeCollatz.TrustedCore.syracuseIter 38 r' % 2 ^ 19 := by
     have h_in : x % 2 ^ (19 + cumNu2 r' 38) = r' % 2 ^ (19 + cumNu2 r' 38) := by
