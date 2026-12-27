@@ -24,7 +24,7 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
   | succ S ih =>
     set v := BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r + 1)
     have h_exp : A + cumNu2 r (S + 1) = (A + v) + cumNu2 r S := by
-      simp; omega
+      omega
     rw [h_exp] at h_c
     obtain ⟨h_nu_S, h_iter_S⟩ := ih (Nat.ModEq.of_dvd (Nat.pow_dvd_pow 2 (by omega)) h_c) (A + v) (by omega) h_c
     have hr_S_odd : Odd (BealeCollatz.TrustedCore.syracuseIter S r) :=
@@ -33,11 +33,10 @@ theorem theorem_115a_cumNu2_congr_two_pow (n₀ r S : ℕ) (hr : Odd r)
       syracuseOdd_congr_two_pow
         (BealeCollatz.TrustedCore.syracuseIter S n₀)
         (BealeCollatz.TrustedCore.syracuseIter S r) A hr_S_odd hA h_iter_S
-    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := by rw [BealeCollatz.TrustedCore.syracuseIter]; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S n₀
-    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := by rw [BealeCollatz.TrustedCore.syracuseIter]; exact Function.iterate_succ_apply' BealeCollatz.TrustedCore.syracuseOdd S r
+    have h_iter_n : BealeCollatz.TrustedCore.syracuseIter (S + 1) n₀ = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd n₀) := by rw [BealeCollatz.TrustedCore.syracuseIter]
+    have h_iter_r : BealeCollatz.TrustedCore.syracuseIter (S + 1) r = BealeCollatz.TrustedCore.syracuseIter S (BealeCollatz.TrustedCore.syracuseOdd r) := by rw [BealeCollatz.TrustedCore.syracuseIter]
     refine ⟨?_, ?_⟩
-    · simp
-      rw [h_nu_S, hv_step]
+        rw [h_nu_S, hv_step]
     · rw [h_iter_n, h_iter_r]
       exact h_syr_step
 
@@ -239,10 +238,10 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; change BealeCollatz.Step38.nu2Fast (10 + 10) _ = _; exact nu2Fast_eq_nu2 10 _ h_m_ne h_m_lt160
+      rw [h_it]; exact nu2Fast_eq_nu2 10 _ h_m_ne h_m_lt160
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_it, h_nu_eq]
-    refine ⟨?_, ?_, ?_⟩
+    refine ⟨?_, ⟨?_, ?_⟩⟩
     · rw [h_comp_succ, h_syr_succ S r' hr'_odd, h_odd_step]
     · simp only [cumNu2Comp, cumNu2]; rw [h_cum, h_nu_eq]
     · rw [h_syr_succ S r' hr'_odd]; unfold BealeCollatz.TrustedCore.syracuseOdd
