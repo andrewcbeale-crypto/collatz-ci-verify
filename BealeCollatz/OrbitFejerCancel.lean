@@ -863,31 +863,31 @@ theorem verifyRange_eq_true (r k start : Nat) :
     . cases h
 
 def verifyMod68Step38Exit : Bool :=
-  ([5715553502935199, 66130386803486879, 90900184754024607,
+  ([57155533502935199, 66130386803486879, 90900184754024607,
     1080922335316127, 101286014044309663, 100478037280393375,
     28420443242465439, 106670486768027807] : List ℕ).all _root_.BealeCollatz.Step38.verifyClassStep38Exit
 
 theorem mod_524288_of_eight_classes (rem : Nat)
-    (h : rem = 5715553502935199 ∨ rem = 66130386803486879 ∨ rem = 90900184754024607 ∨
+    (h : rem = 57155533502935199 ∨ rem = 66130386803486879 ∨ rem = 90900184754024607 ∨
          rem = 1080922335316127 ∨ rem = 101286014044309663 ∨ rem = 100478037280393375 ∨
          rem = 28420443242465439 ∨ rem = 106670486768027807) :
     rem % 524288 = 258207 ∨ rem % 524288 = 520351 ∨ rem % 524288 = 231583 := by
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
 def inMod57EightClasses (x : Nat) : Prop :=
-  x % 144115188075855872 = 5715553502935199 \/ x % 144115188075855872 = 66130386803486879 \/
+  x % 144115188075855872 = 57155533502935199 \/ x % 144115188075855872 = 66130386803486879 \/
   x % 144115188075855872 = 90900184754024607 \/ x % 144115188075855872 = 1080922335316127 \/
   x % 144115188075855872 = 101286014044309663 \/ x % 144115188075855872 = 100478037280393375 \/
   x % 144115188075855872 = 28420443242465439 \/ x % 144115188075855872 = 106670486768027807
 
 private lemma eight_classes_odd :
-    ∀ r ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
+    ∀ r ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
           1080922335316127, 101286014044309663, 100478037280393375,
           28420443242465439, 106670486768027807] : List ℕ), Odd r := by
   intro r hr
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨2857776751467599, rfl⟩
+  · exact ⟨28577766751467599, rfl⟩
   · exact ⟨33065193401743439, rfl⟩
   · exact ⟨45450092377012303, rfl⟩
   · exact ⟨540461167658063, rfl⟩
@@ -926,7 +926,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       _root_.BealeCollatz.Step38.cert_class_4, _root_.BealeCollatz.Step38.cert_class_5,
       _root_.BealeCollatz.Step38.cert_class_6, _root_.BealeCollatz.Step38.cert_class_7]
   have h_pow19 : (524288 : ℕ) = 2 ^ 19 := rfl
-  have h_mem_r : x % 2 ^ 57 ∈ ([5715553502935199, 66130386803486879, 90900184754024607,
+  have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
       1080922335316127, 101286014044309663, 100478037280393375,
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
@@ -1002,8 +1002,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have h_mod57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 x) h_dvd_19_57
   have h_r'_57_19 := Nat.mod_mod_of_dvd (BealeCollatz.TrustedCore.syracuseIter 38 r') h_dvd_19_57
   rw [← h_mod57_19, ← h_r'_57_19] at h_congr
+  rw [← two_pow_57_val] at hx38
   rcases mod_524288_of_eight_classes _ hx38 with h1 | h2 | h3
   · rw [h_congr] at h1; exact absurd h1 hne1
   · rw [h_congr] at h2; exact absurd h2 hne2
   · rw [h_congr] at h3; exact absurd h3 hne3
-
