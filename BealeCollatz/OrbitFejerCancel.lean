@@ -630,4 +630,4 @@ theorem theorem_67_coprimality_erasure (x : ℕ) :
 open BealeCollatz.TrustedCore BealeCollatz.Theorems54to74
 
 
-end BealeCollatz
+end BealeCollatz.Theorems54to74
