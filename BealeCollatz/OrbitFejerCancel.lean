@@ -38,9 +38,9 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
     | zero => intro z; simp [syracuseIterComp]
-    | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := rfl; rw [h1, ihk (syracuseOddComp z)]; rfl
+    | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := by simp [syracuseIterComp]
   intro S hS; induction S with
-  | zero => exact ⟨by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, BealeCollatz.TrustedCore.cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
+  | zero => exact ⟨by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
@@ -60,7 +60,29 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; exact nu2Fast_eq_nu2 5 _ h_m_ne (by simpa [h_it] using h_m_lt160)
+    rw [h_it]
+    have h_peel : ? (k m : ?), m ? 0 ? m < 2 ^ (16 * (k + 5) + 1) ?
+        BealeCollatz.Step38.nu2Fast (k + 5) m = BealeCollatz.TrustedCore.nu2 m := by
+      intro k; induction k with
+      | zero => intro m hm hlt; exact nu2Fast_eq_nu2 5 m hm hlt
+      | succ k ihk =>
+        intro m hm hlt
+        rw [BealeCollatz.Step38.nu2Fast]
+        split_ifs with h16 h8 h4 h2 h1
+        ? obtain ?c, rfl? := Nat.dvd_of_mod_eq_zero h16; have hc : c ? 0 := by omega
+          have hpow : 2 ^ (16 * (k + 1 + 5) + 1) = 65536 * 2 ^ (16 * (k + 5) + 1) := by
+            have : 16 * (k + 1 + 5) + 1 = 16 + (16 * (k + 5) + 1) := by omega
+            rw [this, pow_add]
+          rw [Nat.mul_div_cancel_left c (by decide), ihk c hc (by rw [hpow] at hlt; omega)]
+          unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hm, if_neg hc]
+        ? have heq : 8 * m = 2 ^ 3 * m := by norm_num
+          rw [heq, padicValNat_two_pow_mul 3 m h8]; simp [h8]; try omega
+        ? have heq : 4 * m = 2 ^ 2 * m := by norm_num
+          rw [heq, padicValNat_two_pow_mul 2 m h4]; simp [h4]; try omega
+        ? have heq : 2 * m = 2 ^ 1 * m := by norm_num
+          rw [heq, padicValNat_two_pow_mul 1 m h2]; simp [h2]; try omega
+        ? exact (nu2_of_odd m hm h1).symm
+    exact h_peel 5 _ h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
@@ -87,9 +109,9 @@ lemma step38_lift_extract
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
-  case refine_1 => rw [<- h_it]; exact hr'_bool.2.1
-  case refine_2 => rw [<- h_it]; exact hr'_bool.2.2.1
-  case refine_3 => rw [<- h_it]; exact hr'_bool.2.2.2
+  case refine_1 => rw [<- h_it]; exact hr'_bool.2.1.1
+  case refine_2 => rw [<- h_it]; exact hr'_bool.2.1.2
+  case refine_3 => rw [<- h_it]; exact hr'_bool.2.2
   case refine_4 => rw [<- h_cum]; exact hr'_bool.1
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
