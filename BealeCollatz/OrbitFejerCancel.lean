@@ -84,15 +84,15 @@ lemma step38_lift_extract
   simp only [Nat.zero_add] at hr'_bool
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
-  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
+  simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
   have h_c4 : 68 ≤ cumNu2Comp (r + q * 144115188075855872) 38 := hr'_bool
   obtain ⟨h_c1, h_c2, h_c3⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr'_odd hr'_lt 38 (le_refl 38)
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [← h_it]; exact h_c1
   · rw [← h_it]; exact h_c2
-  · rw [← h_it]; exact h_c3
-  · rw [← h_cum]; exact h_c4
+  · exact h_c3
+  · exact h_c4
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
     ∀ x : ℕ, inMod57EightClasses x →
@@ -108,32 +108,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
       1080922335316127, 101286014044309663, 100478037280393375,
       28420443242465439, 106670486768027807] : List ℕ) := by
-    unfold inMod57EightClasses at hx
-    rw [← two_pow_57_val] at hx
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inl h
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inl h)
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inl h))
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
-  | inr hx =>
-  cases List.mem_cons.mp hx with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
-  | inr hx => cases hx
+  unfold inMod57EightClasses at hx
+  exact hx
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
