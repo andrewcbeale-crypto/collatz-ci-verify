@@ -125,7 +125,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
     refine ⟨m + q * 72057594037927936, ?_⟩
-    dsimp [r']; rw [hm]; omega
+    rw [hm]; dsimp [r']; omega
   have hx_mod68 : x % 2 ^ 68 = r' := by
     have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := (pow_add 2 57 11).symm
     rw [h57_11, Nat.mod_mul]
