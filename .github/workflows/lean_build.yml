@@ -42,8 +42,8 @@ jobs:
         run: |
           set -o pipefail
           ulimit -s unlimited
-          lake build BealeCollatz.ValuationInvariance BealeCollatz.Theorem115a BealeCollatz.CompBridge BealeCollatz.Step38Exit | tee build_report.txt
-          # lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
+          lake build BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
+          lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Lean Build Artifacts
         if: always()
         uses: actions/cache/save@v4
@@ -54,12 +54,10 @@ jobs:
           key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'BealeCollatz/**/*.lean', '*.lean') }}
 
       - name: Zero-Sorry & Axiom Footprint Audit
-      if: false
         run: |
           if grep -Eq "sorryAx|uses 'sorry'" build_report.txt; then echo "ERROR: sorryAx detected!"; exit 1; fi
           echo "SUCCESS: 0 sorryAx, 0 custom axioms."
       - name: Independent External Kernel Replay (lean4checker)
-      if: false
         run: |
           lake exe lean4checker BealeCollatzLemmas
           lake exe lean4checker BealeCollatz
