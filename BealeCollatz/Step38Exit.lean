@@ -110,22 +110,22 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       _ ≤ 3 * (3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S) + 2 ^ cumNu2 n S := by omega
       _ = (3 * 3 ^ S) * n + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 n S := by ring
       _ ≤ 3 ^ (S + 1) * n + (3 ^ (S + 1) - 1) * 2 ^ cumNu2 n (S + 1) := by
-            rw [h3_succ, h_nu, pow_add]
-            have h_coef : 3 * (3 ^ S - 1) + 1 ≤ 3 * 3 ^ S - 1 := by omega
-            have h_sv : (3 * 3 ^ S - 1) * 1 ≤ (3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) :=
-              Nat.mul_le_mul_left _ h_v_ge1
-            have h_sm := Nat.mul_le_mul_right (2 ^ cumNu2 n S) h_sv
-            rw [mul_one] at h_sm
-            have h_rhs :
-                (3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) =
-                  3 * ((3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) +
-                    2 * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by
-              have h3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by decide)
-              zify [h3]
-              ring
-            rw [h_rhs] at h_sm
-            rw [Nat.add_mul, Nat.mul_assoc] at h_sm
-            omega
+      have h_coef : 3 * (3 ^ S - 1) + 1 ≤ 3 * 3 ^ S - 1 := by omega
+      have h_pow :
+          2 ^ cumNu2 n S ≤
+            2 ^ (cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) :=
+        Nat.pow_le_pow_right (by decide) (Nat.le_add_right _ _)
+      calc
+        3 * (3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S) + 2 ^ cumNu2 n S =
+            3 ^ (S + 1) * n + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 n S := by ring
+        _ ≤ 3 ^ (S + 1) * n + (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S :=
+            Nat.add_le_add_left (Nat.mul_le_mul_right _ h_coef) _
+        _ ≤ 3 ^ (S + 1) * n +
+              (3 * 3 ^ S - 1) *
+                2 ^ (cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) :=
+            Nat.add_le_add_left (Nat.mul_le_mul_left _ h_pow) _
+        _ = 3 ^ (S + 1) * n + (3 ^ (S + 1) - 1) * 2 ^ cumNu2 n (S + 1) := by
+            rw [h3_succ, h_nu]
 
 theorem syracuseIter_contraction_of_step38_exit
     (n S : ℕ) (hodd : Odd n) (hn : 2 ^ 72 < n) (hS : S ≤ 38) (hV : 68 ≤ cumNu2 n S) :
