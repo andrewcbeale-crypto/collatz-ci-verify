@@ -29,7 +29,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
       cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
   have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) :=
-    fun z hz => (syracuseOdd_spec z hz).1
+    fun z hz => (syracuseOdd_spec hz).1
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
     intro k; induction k with
@@ -141,7 +141,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     rw [← hx_mod68]
     exact Nat.mod_lt x (Nat.two_pow_pos 68)
   have h_iter_odd : ∀ k z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseIter k z) :=
-    fun k z hz => (theorem_108a_syracuse_deterministic_affine_trace z k hz).1
+    fun k z hz => odd_syracuseIter k z hz
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z =
       BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
@@ -149,7 +149,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     | zero => intro z _; rfl
     | succ k ihk =>
       intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]
-      exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (syracuseOdd_spec z hz).1
+      exact ihk (BealeCollatz.TrustedCore.syracuseOdd z) (syracuseOdd_spec hz).1
   unfold verifyMod68Step38Exit at hcert; rw [List.all_eq_true] at hcert
   have hq_all := hcert (x % 2 ^ 57) h_mem_r
   obtain ⟨hne1, hne2, hne3, h68_le⟩ := step38_lift_extract (x % 2 ^ 57) hq_all q hq hr'_odd hr'_lt

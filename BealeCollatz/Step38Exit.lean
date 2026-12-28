@@ -78,8 +78,9 @@ and exact dyadic valuation bounds (`3^38 < 2^68`). -/
 
 lemma step38_syracuseIter_succ_comm (S x : ℕ) :
     TrustedCore.syracuseIter (S + 1) x = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S x) := by
-  unfold TrustedCore.syracuseIter
-  exact Function.iterate_succ_apply' TrustedCore.syracuseOdd S x
+  induction S generalizing x with
+  | zero => rfl
+  | succ S ih => exact ih (TrustedCore.syracuseOdd x)
 
 lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
     TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S ≤ 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
@@ -94,7 +95,7 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       | zero => simpa [TrustedCore.syracuseIter] using hn
       | succ k ihk =>
         rw [step38_syracuseIter_succ_comm]
-        exact (syracuseOdd_spec _ ihk).1
+        exact (syracuseOdd_spec ihk).1
     have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
       rw [mul_comm]
       exact (syracuseOdd_spec _ h_odd_S).2
@@ -115,7 +116,12 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
               Nat.mul_le_mul_left _ h_v_ge1
             have h_sm := Nat.mul_le_mul_right (2 ^ cumNu2 n S) h_sv
             rw [mul_one] at h_sm
-            rw [Nat.mul_comm (2 ^ cumNu2 n S), ← mul_assoc]
+            have h_split :
+                (3 * (3 ^ S - 1) + 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) =
+                  3 * ((3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) +
+                    2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by ring
+            rw [h_split] at h_sm
+            rw [Nat.add_mul, Nat.mul_assoc] at h_sm
             omega
 
 theorem syracuseIter_contraction_of_step38_exit

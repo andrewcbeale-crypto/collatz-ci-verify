@@ -1,4 +1,4 @@
-﻿import BealeCollatz.Definitions
+import BealeCollatz.Definitions
 import BealeCollatz.MasterBridgeClosure
 import BealeCollatz.UnconditionalClosure
 

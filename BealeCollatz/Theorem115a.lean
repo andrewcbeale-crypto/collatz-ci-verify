@@ -5,8 +5,9 @@ namespace BealeCollatz
 
 lemma syracuseIter_succ_comm (S x : ℕ) :
     TrustedCore.syracuseIter (S + 1) x = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S x) := by
-  unfold TrustedCore.syracuseIter
-  exact Function.iterate_succ_apply' TrustedCore.syracuseOdd S x
+  induction S generalizing x with
+  | zero => rfl
+  | succ S ih => exact ih (TrustedCore.syracuseOdd x)
 
 lemma odd_syracuseIter (S x : ℕ) (hx : Odd x) : Odd (TrustedCore.syracuseIter S x) := by
   induction S with
