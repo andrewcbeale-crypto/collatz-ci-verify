@@ -33,14 +33,14 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
     intro k; induction k with
-    | zero => intro z _; simp
+    | zero => intro z _; rfl
     | succ k ihk => intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ihk _ (h_step_odd z hz)
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
-    | zero => intro z; simp [syracuseIterComp]
+    | zero => intro z; rfl
     | succ k ihk => intro z; simp only [syracuseIterComp]; exact ihk (syracuseOddComp z)
   intro S hS; induction S with
-  | zero => exact ⟨by simp [syracuseIterComp], rfl, by omega⟩
+  | zero => exact ⟨rfl, rfl, by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
@@ -60,7 +60,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; exact nu2Fast_eq_nu2 h_m_ne (by simpa [h_it] using h_m_lt160)
+      rw [h_it]; exact nu2Fast_eq_nu2 10 _ h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
@@ -108,14 +108,14 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
     rcases hx with ht | ht | ht | ht | ht | ht | ht | ht
-    case inl => rw [ht]; exact List.Mem.head _
-    case inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.head _)
-    case inr.inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))
-    case inr.inr.inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))
-    case inr.inr.inr.inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
-    case inr.inr.inr.inr.inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
-    case inr.inr.inr.inr.inr.inr.inl => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
-    case inr.inr.inr.inr.inr.inr.inr => rw [ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+    case inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.head _
+    case inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.head _)
+    case inr.inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))
+    case inr.inr.inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))
+    case inr.inr.inr.inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+    case inr.inr.inr.inr.inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+    case inr.inr.inr.inr.inr.inr.inl => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+    case inr.inr.inr.inr.inr.inr.inr => rw [show x % 2 ^ 57 = x % 144115188075855872 from rfl, ht]; exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
