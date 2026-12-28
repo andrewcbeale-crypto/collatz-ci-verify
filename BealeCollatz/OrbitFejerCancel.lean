@@ -20,9 +20,8 @@ set_option maxHeartbeats 8000000
 
 set_option maxRecDepth 2000000
 
-namespace BealeCollatz.Theorems54to74
-
 namespace BealeCollatz
+
 
 attribute [local irreducible] nu2Fast syracuseIterComp
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
@@ -362,6 +361,8 @@ theorem conditional_four_slice_plus_fejer_closure (B_s q P_q : ℕ)
   · have h_budget := master_four_slice_budget_lt_one; linarith
 
 end BealeCollatz
+
+namespace BealeCollatz.Theorems54to74
 
 
 /-!

@@ -1,9 +1,19 @@
 name: Lean 4 Build & Purist Kernel Audit
 on:
   push:
-    branches: [ main ]
+    branches: [ main, cert-fix ]
+    paths:
+      - '**/*.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean_build.yml'
   pull_request:
     branches: [ main ]
+    paths:
+      - '**/*.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean_build.yml'
 
 jobs:
   build_and_audit:
@@ -16,34 +26,32 @@ jobs:
         continue-on-error: true
         with:
           build: false
-      - name: Restore Step38Cert Build Artifacts
-        id: cache-step38
+          use-github-cache: false
+      - name: Restore Lean Build Artifacts
+        id: cache-lean-build
         uses: actions/cache/restore@v4
         with:
           path: |
-            .lake/build/lib/lean/BealeCollatz/Step38Defs*
-            .lake/build/lib/lean/BealeCollatz/Step38Cert*
-            .lake/build/ir/BealeCollatz/Step38Defs*
-            .lake/build/ir/BealeCollatz/Step38Cert*
-          key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}
+            .lake/build/lib/lean
+            .lake/build/ir
+          key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'BealeCollatz/**/*.lean', '*.lean') }}
+          restore-keys: |
+            lean-build-${{ runner.os }}-
 
       - name: Build Lean 4 Project
         run: |
           set -o pipefail
           ulimit -s unlimited
-          lake update
           lake build BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
-      - name: Save Step38Cert Build Artifacts
+      - name: Save Lean Build Artifacts
         if: always()
         uses: actions/cache/save@v4
         with:
           path: |
-            .lake/build/lib/lean/BealeCollatz/Step38Defs*
-            .lake/build/lib/lean/BealeCollatz/Step38Cert*
-            .lake/build/ir/BealeCollatz/Step38Defs*
-            .lake/build/ir/BealeCollatz/Step38Cert*
-          key: step38cert-${{ hashFiles('BealeCollatz/Step38Defs.lean', 'BealeCollatz/Step38Cert*.lean') }}
+            .lake/build/lib/lean
+            .lake/build/ir
+          key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'BealeCollatz/**/*.lean', '*.lean') }}
 
       - name: Zero-Sorry & Axiom Footprint Audit
         run: |
