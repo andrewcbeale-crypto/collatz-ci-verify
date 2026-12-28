@@ -85,11 +85,19 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     exact h_peel 5 _ h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
-    refine ⟨?_, ⟨?_, ?_⟩⟩
-    · rw [h_comp_succ, h_syr_succ S r' hr'_odd, h_odd_step]
-    · simp only [cumNu2Comp, cumNu2]; rw [h_cum, h_nu_eq]
-    rw [h_syr_succ S r' hr'_odd]; unfold BealeCollatz.TrustedCore.syracuseOdd
-    exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
+    have h_g1 : syracuseIterComp (S + 1) r' = BealeCollatz.TrustedCore.syracuseIter (S + 1) r' := by
+      calc syracuseIterComp (S + 1) r'
+          = syracuseOddComp (syracuseIterComp S r') := h_comp_succ S r'
+        _ = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := h_odd_step
+        _ = BealeCollatz.TrustedCore.syracuseIter (S + 1) r' := (h_syr_succ S r' hr'_odd).symm
+    have h_g2 : cumNu2Comp r' (S + 1) = cumNu2 r' (S + 1) := by
+      simp only [cumNu2Comp, cumNu2]
+      rw [h_cum, h_nu_eq]
+    have h_g3 : BealeCollatz.TrustedCore.syracuseIter (S + 1) r' < 2 ^ (68 + 2 * (S + 1)) := by
+      rw [h_syr_succ S r' hr'_odd]
+      unfold BealeCollatz.TrustedCore.syracuseOdd
+      exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
+    exact ⟨h_g1, h_g2, h_g3⟩
 
 lemma step38_lift_extract
     (r : ℕ) (hq_all : _root_.BealeCollatz.Step38.verifyClassStep38Exit r = true)
