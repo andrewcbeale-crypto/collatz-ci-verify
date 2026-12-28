@@ -38,7 +38,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
     | zero => intro z; simp [syracuseIterComp]
-    | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := by simp [syracuseIterComp]
+    | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := (by simp [syracuseIterComp]); rw [h1, ihk (syracuseOddComp z)]; simp [syracuseIterComp]
   intro S hS; induction S with
   | zero => exact ⟨by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
   | succ S ih =>
