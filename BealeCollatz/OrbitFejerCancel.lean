@@ -130,7 +130,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := (pow_add 2 57 11).symm
     rw [h57_11, Nat.mod_mul]
     dsimp [r', q]
-    have h2048 : (2 : ℕ) ^ 11 = 2048 := rfl
+    have h57 : (2 : ℕ) ^ 57 = 144115188075855872 := rfl
+    rw [h57]
     generalize x / 144115188075855872 % 2048 = k; omega
   have hr'_lt : r' < 2 ^ 68 := by
     rw [← hx_mod68]
