@@ -96,7 +96,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_g3 : BealeCollatz.TrustedCore.syracuseIter (S + 1) r' < 2 ^ (68 + 2 * (S + 1)) := by
       rw [h_syr_succ S r' hr'_odd]
       unfold BealeCollatz.TrustedCore.syracuseOdd
-      exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
+      exact Nat.lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
     exact And.intro h_g1 (And.intro h_g2 h_g3)
 
 lemma step38_lift_extract
