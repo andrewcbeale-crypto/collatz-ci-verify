@@ -110,8 +110,30 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
     rw [← two_pow_57_val] at hx
-  simp at hx
-  exact hx
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inl h
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inl h)
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inl h))
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
+  | inr hx =>
+  cases List.mem_cons.mp hx with
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
+  | inr hx => cases hx
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
