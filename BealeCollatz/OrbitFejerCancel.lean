@@ -22,6 +22,7 @@ set_option maxRecDepth 2000000
 
 namespace BealeCollatz
 
+open _root_.BealeCollatz.Step38
 
 attribute [local irreducible] nu2Fast syracuseIterComp
 theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
@@ -88,7 +89,7 @@ lemma step38_lift_extract
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
-  obtain ⟨h_c4, ⟨h_c1, h_c2⟩, h_c3⟩ := hr'_bool
+  obtain ⟨⟨⟨h_c4, h_c1⟩, h_c2⟩, h_c3⟩ := hr'_bool
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [← h_it]; exact h_c1
   · rw [← h_it]; exact h_c2
@@ -121,7 +122,9 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     have h_div_mod := Nat.div_add_mod x (2 ^ 57)
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
     calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
-      _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by rw [two_pow_57_even, hm]
+      _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by
+    rw [← two_pow_57_val] at hm ⊢
+    rw [two_pow_57_even, hm]
       _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by ring
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
@@ -197,7 +200,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
 def fejerMidScaled (M t : ℕ) : ℤ :=
   2 * ((M : ℤ) - |(2 * (t : ℤ) - (M : ℤ))|)
 
-theorem fejerMidScaled_bounds (M t : ℕ) (ht : t ≤ M) :
+theorem fejerMidScaled_bounds (M t : ℕ) (_ht : t ≤ M) :
     0 ≤ fejerMidScaled M t ∧ fejerMidScaled M t ≤ 2 * (M : ℤ) := by
   unfold fejerMidScaled
   have h1 : -(M : ℤ) ≤ 2 * (t : ℤ) - (M : ℤ) := by omega
@@ -206,7 +209,7 @@ theorem fejerMidScaled_bounds (M t : ℕ) (ht : t ≤ M) :
   have hnonneg : 0 ≤ |2 * (t : ℤ) - (M : ℤ)| := abs_nonneg _
   omega
 
-theorem fejerMidScaled_symm (M t : ℕ) (ht : t ≤ M) :
+theorem fejerMidScaled_symm (M t : ℕ) (_ht : t ≤ M) :
     fejerMidScaled M (M - t) = fejerMidScaled M t := by
   unfold fejerMidScaled
   have hcast : ((M - t : ℕ) : ℤ) = (M : ℤ) - (t : ℤ) := Nat.cast_sub ht
@@ -214,7 +217,7 @@ theorem fejerMidScaled_symm (M t : ℕ) (ht : t ≤ M) :
   have hneg : 2 * ((M : ℤ) - (t : ℤ)) - (M : ℤ) = -(2 * (t : ℤ) - (M : ℤ)) := by ring
   rw [hneg, abs_neg]
 
-theorem fejerMidScaled_piecewise (M t : ℕ) (ht : t ≤ M) :
+theorem fejerMidScaled_piecewise (M t : ℕ) (_ht : t ≤ M) :
     (2 * t ≤ M → fejerMidScaled M t = 4 * (t : ℤ)) ∧
   (M <= 2 * t -> fejerMidScaled M t = 4 * ((M : Int) - (t : Int))) := by
   unfold fejerMidScaled
@@ -228,7 +231,7 @@ theorem fejerMidScaled_piecewise (M t : ℕ) (ht : t ≤ M) :
     rw [abs_of_nonneg hpos]
     ring
 
-theorem fejerMidScaled_pair_sum (M t : ℕ) (ht : t ≤ M) (hleft : 2 * t ≤ M) :
+theorem fejerMidScaled_pair_sum (M t : ℕ) (_ht : t ≤ M) (hleft : 2 * t ≤ M) :
     fejerMidScaled M t + fejerMidScaled M (M - t) = 8 * (t : ℤ) := by
   rw [fejerMidScaled_symm M t ht]
   have hval := (fejerMidScaled_piecewise M t ht).1 hleft
@@ -446,22 +449,22 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
   constructor
   · unfold swapAdjacent
     rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
-    · simp [h]
-    · simp [h]
+    · simp
+    · simp
     · have hlen : (p.take k).length = k := by
         rw [List.length_take, min_eq_left]
-        have : (p.drop k).length ≥ 2 := by simp [h]
+        have : (p.drop k).length ≥ 2 := by simp
         rw [List.length_drop] at this
         omega
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
         simp [List.take_append_of_le_length hlen.ge, List.take_take]
       have hdrop : (p.take k ++ y :: x :: rest).drop k = y :: x :: rest := by
-        simp [List.drop_append_of_le_length hlen.ge, hlen]
+        simp [List.drop_append_of_le_length hlen.ge]
       simp [hdrop, htake, ← h, List.take_append_drop]
   · unfold swapAdjacent
     rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
-    · simp [h]
-    · simp [h]
+    · simp
+    · simp
     · calc
         (p.take k ++ y :: x :: rest).sum = (p.take k).sum + (y + (x + rest.sum)) := by
           simp [List.sum_append]
@@ -474,7 +477,7 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
 
 /-- **Beale Theorem 57 (Single-Step Affine Sheaf Law)**:
     If `2^p` divides `3R + 1` and `p ≤ K`, then `stepWith` acts affinely on `Q * 2^K + R`. -/
-theorem theorem_57_single_step_sheaf_law (Q K R p : ℕ) (hpK : p ≤ K) (hdiv : 2 ^ p ∣ 3 * R + 1) :
+theorem theorem_57_single_step_sheaf_law (Q K R p : ℕ) (hpK : p ≤ K) (_hdiv : 2 ^ p ∣ 3 * R + 1) :
     stepWith (Q * 2 ^ K + R) p = 3 * 2 ^ (K - p) * Q + stepWith R p := by
   unfold stepWith
   have hK : K = (K - p) + p := (Nat.sub_add_cancel hpK).symm
@@ -523,7 +526,7 @@ theorem theorem_61_tribinic_unique (x : ℕ) :
 
 /-- **Beale Theorem 62 (Law of Carry-Free `3x + 1` Shift in Tri-Binic Coordinates)**:
     Under `x ↦ 3x + 1`, Tri-Binic coordinates map `(q, d_0) ↦ (3q + d_0, 1)`. -/
-theorem theorem_62_tribinic_carry_free (q d_0 : ℕ) (hd : d_0 < 3) :
+theorem theorem_62_tribinic_carry_free (q d_0 : ℕ) (_hd : d_0 < 3) :
     toTriBinic (3 * fromTriBinic (q, d_0) + 1) = (3 * q + d_0, 1) := by
   unfold toTriBinic fromTriBinic
   apply Prod.ext <;> omega
