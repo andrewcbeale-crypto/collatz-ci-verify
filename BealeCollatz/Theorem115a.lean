@@ -45,12 +45,9 @@ theorem theorem_115a_cumNu2_congr_two_pow
       have h_odd_S : Odd (TrustedCore.syracuseIter S r) := odd_syracuseIter S r hr
       obtain ⟨hv_step, h_syr_step⟩ :=
         syracuseOdd_congr_two_pow (TrustedCore.syracuseIter S n₀) (TrustedCore.syracuseIter S r) A h_odd_S hA h_iter_congr
-      have h_comm : ∀ x, TrustedCore.syracuseIter S (TrustedCore.syracuseOdd x) = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S x) := by
-        intro x
-        simp only [TrustedCore.syracuseIter, ← Function.iterate_succ_apply, Function.iterate_succ_apply']
       exact And.intro
         (by change cumNu2 n₀ S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n₀ + 1) = cumNu2 r S + vS; rw [h_nu_S, hv_step])
-        (by rw [h_comm n₀, h_comm r]; exact h_syr_step)
+        (by simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact h_syr_step)
   exact And.intro (h_gen 1 (le_refl 1) (by simpa only [add_comm] using h_cong)).1 (fun A hA h_c => (h_gen A hA h_c).2)
 
 end BealeCollatz

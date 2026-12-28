@@ -72,10 +72,9 @@ lemma two_pow_57_even : (2 : ℕ) ^ 57 = 2 * 72057594037927936 := rfl
 
 /-! ### Beale 2-Adic Reflection Bridge: Step-38 Strict Descent Theorem
 Computational proof by reflection in Lean 4 linking 16-bit chunked cylinder
-certificates (Step38Cert0..7, 
-u2Fast) with structural Syracuse recursion
-(TrustedCore.syracuseIter, cumNu2) via local irreducible opacity barriers
-and exact dyadic valuation bounds (3^38 < 2^68). -/
+certificates (`Step38Cert0..7`, `nu2Fast`) with structural Syracuse recursion
+(`TrustedCore.syracuseIter`, `cumNu2`) via `local irreducible` opacity barriers
+and exact dyadic valuation bounds (`3^38 < 2^68`). -/
 
 lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
     TrustedCore.syracuseIter S n * 2 ^ cumNu2 n S ≤ 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
@@ -84,14 +83,16 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
   | succ S ih =>
     have h_step : TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := by
       simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
-    have h_nu : cumNu2 n (S + 1) = cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by
-      rfl
+    have h_nu : cumNu2 n (S + 1) = cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := rfl
     have h_odd_S : Odd (TrustedCore.syracuseIter S n) := by
       induction S with
       | zero => simpa [TrustedCore.syracuseIter] using hn
-      | succ k ihk => simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact (syracuseOdd_spec _ ihk).1
-    have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 :=
-      by rw [mul_comm]; exact (syracuseOdd_spec _ h_odd_S).2
+      | succ k ihk =>
+        simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
+        exact (syracuseOdd_spec _ ihk).1
+    have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
+      rw [mul_comm]
+      exact (syracuseOdd_spec _ h_odd_S).2
     have h_v_ge1 : 1 ≤ 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) :=
       Nat.one_le_pow _ _ (by decide)
     have h3_ge1 : 1 ≤ 3 ^ S := Nat.one_le_pow _ _ (by decide)
@@ -105,8 +106,14 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       _ ≤ 3 ^ (S + 1) * n + (3 ^ (S + 1) - 1) * 2 ^ cumNu2 n (S + 1) := by
             rw [h3_succ, h_nu, pow_add]
             have h_coef : 3 * (3 ^ S - 1) + 1 ≤ 3 * 3 ^ S - 1 := by omega
-            have h_sv : (3 * 3 ^ S - 1) * 1 ≤ (3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := Nat.mul_le_mul_left _ h_v_ge1; have h_sm := Nat.mul_le_mul_right (2 ^ cumNu2 n S) h_sv; rw [mul_one] at h_sm; have h_sm2 : (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S ≤ (3 * 3 ^ S - 1) * (2 ^ cumNu2 n S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) := by calc (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S ≤ ((3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) * 2 ^ cumNu2 n S := h_sm
-              _ = (3 * 3 ^ S - 1) * (2 ^ cumNu2 n S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) := (by ring); omega
+            have h_sv : (3 * 3 ^ S - 1) * 1 ≤ (3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) :=
+              Nat.mul_le_mul_left _ h_v_ge1
+            have h_sm := Nat.mul_le_mul_right (2 ^ cumNu2 n S) h_sv
+            rw [mul_one] at h_sm
+            have h_sm2 : (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S ≤ (3 * 3 ^ S - 1) * (2 ^ cumNu2 n S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) := by
+              calc (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S ≤ ((3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) * 2 ^ cumNu2 n S := h_sm
+                _ = (3 * 3 ^ S - 1) * (2 ^ cumNu2 n S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) := by ring
+            omega
 
 theorem syracuseIter_contraction_of_step38_exit
     (n S : ℕ) (hodd : Odd n) (hn : 2 ^ 72 < n) (hS : S ≤ 38) (hV : 68 ≤ cumNu2 n S) :
