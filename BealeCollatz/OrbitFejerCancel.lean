@@ -85,14 +85,13 @@ lemma step38_lift_extract
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
-  obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
-  have h_c4 : 68 ≤ cumNu2Comp (r + q * 144115188075855872) 38 := hr'_bool
-  obtain ⟨h_c1, h_c2, h_c3⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr'_odd hr'_lt 38 (le_refl 38)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← h_it]; exact h_c1
-  · rw [← h_it]; exact h_c2
-  · exact h_c3
-  · exact h_c4
+  have h123 := hr'_bool.1
+  have h12 := h123.1
+  refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
+  case refine_1 => rw [← h_it]; exact h12.1
+  case refine_2 => rw [← h_it]; exact h12.2
+  case refine_3 => rw [← h_it]; exact h123.2
+  case refine_4 => rw [← h_cum]; exact hr'_bool.2
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
     ∀ x : ℕ, inMod57EightClasses x →
@@ -108,8 +107,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
   have h_mem_r : x % 2 ^ 57 ∈ ([57155533502935199, 66130386803486879, 90900184754024607,
       1080922335316127, 101286014044309663, 100478037280393375,
       28420443242465439, 106670486768027807] : List ℕ) := by
-  unfold inMod57EightClasses at hx
-  exact hx
+    unfold inMod57EightClasses at hx
+    exact hx
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
