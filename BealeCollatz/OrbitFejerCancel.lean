@@ -33,17 +33,14 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
   have h_syr_succ : ∀ k z : ℕ, Odd z →
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
     intro k; induction k with
-    | zero => intro z _; rfl
+    | zero => intro z _; simp [syracuseIterComp, syracuseOddComp]
     | succ k ihk => intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ihk _ (h_step_odd z hz)
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
     | zero => intro z; rfl
-    | succ k ihk => intro z; simp only [syracuseIterComp]; exact ihk (syracuseOddComp z)
+    | succ k ihk => intro z; simp only [syracuseIterComp]; exact (ihk (syracuseOddComp z)).symm
   intro S hS; induction S with
-  | zero =>
-    refine ⟨rfl, rfl, ?_⟩
-    simp only [Nat.mul_zero, Nat.add_zero]
-    exact hr'_lt
+  | zero => exact ⟨rfl, rfl, by decide⟩
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
@@ -63,7 +60,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; exact nu2Fast_eq_nu2 10 _ h_m_ne (by simpa [h_it] using h_m_lt160)
+      rw [h_it]; exact nu2Fast_eq_nu2 _ h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
@@ -87,7 +84,7 @@ lemma step38_lift_extract
   simp only [Nat.zero_add] at hr'_bool
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
-  simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
   obtain ⟨⟨⟨h_c4, h_c1⟩, h_c2⟩, h_c3⟩ := hr'_bool
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -123,7 +120,6 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
     calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
       _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by
-    rw [← two_pow_57_val] at hm ⊢
     rw [two_pow_57_even, hm]
       _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by ring
   have hr'_odd : Odd r' := by
@@ -200,7 +196,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
 def fejerMidScaled (M t : ℕ) : ℤ :=
   2 * ((M : ℤ) - |(2 * (t : ℤ) - (M : ℤ))|)
 
-theorem fejerMidScaled_bounds (M t : ℕ) (_ht : t ≤ M) :
+theorem fejerMidScaled_bounds (M t : ℕ) (ht : t ≤ M) :
     0 ≤ fejerMidScaled M t ∧ fejerMidScaled M t ≤ 2 * (M : ℤ) := by
   unfold fejerMidScaled
   have h1 : -(M : ℤ) ≤ 2 * (t : ℤ) - (M : ℤ) := by omega
@@ -209,7 +205,7 @@ theorem fejerMidScaled_bounds (M t : ℕ) (_ht : t ≤ M) :
   have hnonneg : 0 ≤ |2 * (t : ℤ) - (M : ℤ)| := abs_nonneg _
   omega
 
-theorem fejerMidScaled_symm (M t : ℕ) (_ht : t ≤ M) :
+theorem fejerMidScaled_symm (M t : ℕ) (ht : t ≤ M) :
     fejerMidScaled M (M - t) = fejerMidScaled M t := by
   unfold fejerMidScaled
   have hcast : ((M - t : ℕ) : ℤ) = (M : ℤ) - (t : ℤ) := Nat.cast_sub ht
@@ -217,7 +213,7 @@ theorem fejerMidScaled_symm (M t : ℕ) (_ht : t ≤ M) :
   have hneg : 2 * ((M : ℤ) - (t : ℤ)) - (M : ℤ) = -(2 * (t : ℤ) - (M : ℤ)) := by ring
   rw [hneg, abs_neg]
 
-theorem fejerMidScaled_piecewise (M t : ℕ) (_ht : t ≤ M) :
+theorem fejerMidScaled_piecewise (M t : ℕ) (ht : t ≤ M) :
     (2 * t ≤ M → fejerMidScaled M t = 4 * (t : ℤ)) ∧
   (M <= 2 * t -> fejerMidScaled M t = 4 * ((M : Int) - (t : Int))) := by
   unfold fejerMidScaled
@@ -231,7 +227,7 @@ theorem fejerMidScaled_piecewise (M t : ℕ) (_ht : t ≤ M) :
     rw [abs_of_nonneg hpos]
     ring
 
-theorem fejerMidScaled_pair_sum (M t : ℕ) (_ht : t ≤ M) (hleft : 2 * t ≤ M) :
+theorem fejerMidScaled_pair_sum (M t : ℕ) (ht : t ≤ M) (hleft : 2 * t ≤ M) :
     fejerMidScaled M t + fejerMidScaled M (M - t) = 8 * (t : ℤ) := by
   rw [fejerMidScaled_symm M t ht]
   have hval := (fejerMidScaled_piecewise M t ht).1 hleft
