@@ -37,10 +37,10 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     | succ k ihk => intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ihk _ (h_step_odd z hz)
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
-    | zero => intro z; rfl
-    | succ k ihk => intro z; simp only [syracuseIterComp]; exact ihk (syracuseOddComp z)
+    | zero => intro z; simp [syracuseIterComp]
+    | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := rfl; rw [h1, ihk (syracuseOddComp z)]; rfl
   intro S hS; induction S with
-  | zero => exact ⟨rfl, rfl, by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
+  | zero => exact ⟨by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, BealeCollatz.TrustedCore.cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
@@ -60,7 +60,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; exact nu2Fast_eq_nu2 10 _ h_m_ne (by simpa [h_it] using h_m_lt160)
+      rw [h_it]; exact nu2Fast_eq_nu2 5 _ h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
@@ -85,7 +85,7 @@ lemma step38_lift_extract
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
-  obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge r' hr_odd hr_lt 38 (le_refl 38)
+  obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
   case refine_1 => rw [<- h_it]; exact hr'_bool.2.1
   case refine_2 => rw [<- h_it]; exact hr'_bool.2.2.1
