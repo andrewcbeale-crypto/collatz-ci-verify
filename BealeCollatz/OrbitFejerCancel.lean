@@ -120,7 +120,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
     calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
       _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by
-    rw [two_pow_57_even, hm]; omega
+    rw [two_pow_57_even, hm]; omega; omega
       _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by ring
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
