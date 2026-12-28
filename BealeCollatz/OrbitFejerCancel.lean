@@ -37,10 +37,10 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     | succ k ihk => intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ihk _ (h_step_odd z hz)
   have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
-    | zero => intro z; rfl
-    | succ k ihk => intro z; simp only [syracuseIterComp]; exact (ihk (syracuseOddComp z)).symm
+    | zero => intro z; simp [syracuseIterComp]
+    | succ k ihk => intro z; simp only [syracuseIterComp]; exact ihk (syracuseOddComp z)
   intro S hS; induction S with
-  | zero => exact ⟨rfl, rfl, by decide⟩
+  | zero => exact ⟨by simp [syracuseIterComp], rfl, by decide⟩
   | succ S ih =>
     obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
     have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
@@ -60,7 +60,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
       lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
     have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-      rw [h_it]; exact nu2Fast_eq_nu2 _ h_m_ne (by simpa [h_it] using h_m_lt160)
+      rw [h_it]; exact nu2Fast_eq_nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) h_m_ne (by simpa [h_it] using h_m_lt160)
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     refine ⟨?_, ⟨?_, ?_⟩⟩
@@ -86,7 +86,8 @@ lemma step38_lift_extract
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
   obtain ⟨h_it, h_cum, _⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr_odd hr_lt 38 (le_refl 38)
-  obtain ⟨⟨⟨h_c4, h_c1⟩, h_c2⟩, h_c3⟩ := hr'_bool
+  have h_c4 : 68 ≤ cumNu2Comp (r + q * 144115188075855872) 38 := hr'_bool
+  obtain ⟨h_c1, h_c2, h_c3⟩ := syracuseComp_eq_bridge (r + q * 144115188075855872) hr'_odd hr'_lt 38 (le_refl 38)
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [← h_it]; exact h_c1
   · rw [← h_it]; exact h_c2
@@ -109,8 +110,8 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
     rw [← two_pow_57_val] at hx
-    rcases hx with h | h | h | h | h | h | h | h <;>
-      (simp only [List.mem_cons, List.not_mem_nil, or_false]; exact h)
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  exact hx
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
@@ -120,12 +121,12 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
     calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
       _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by
-        rw [two_pow_57_even, hm]
+        rw [hm]; have h57 : (2 : ℕ) ^ 57 = 2 * 72057594037927936 := rfl; rw [h57]
       _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by generalize x / 2 ^ 57 = k; omega
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
     refine ⟨m + q * 72057594037927936, ?_⟩
-    rw [hm]; dsimp [r']; omega
+    dsimp [r']; have h57 : (2 : ℕ) ^ 57 = 144115188075855872 := rfl; rw [← h57, hm]; omega
   have hx_mod68 : x % 2 ^ 68 = r' := by
     have h57_11 : 2 ^ 68 = 2 ^ 57 * 2 ^ 11 := (pow_add 2 57 11).symm
     rw [h57_11, Nat.mod_mul]
