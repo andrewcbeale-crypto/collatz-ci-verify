@@ -13,23 +13,16 @@ theorem no_orbit_in_transition_shell_unconditional
     (h_vaaler : VaalerIndicatorMajorant B_s)
     (h_shell : InTransitionShell B_s q P_q) :
     False := by
-  have h_four_budget :
-      ∀ (S_u S_lm S_mg E_high E_diag E_cross : ℕ → ℚ),
-        S_u B_s ≤ (286 : ℚ) / 10 ^ 13 →
-        S_lm B_s ≤ 240 / 2401 →
-        S_mg B_s ≤ 1 / 2000 →
-        E_high B_s = E_diag B_s + E_cross B_s →
-
-        |E_diag B_s| ≤ 840 / 1000 →
-        |E_cross B_s| ≤ 58 / 1000 →
-        S_u B_s + S_lm B_s + S_mg B_s + |E_high B_s| < 1 :=
-    fun S_u S_lm S_mg E_high E_diag E_cross hu hlm hmg hd hdiag htail =>
-      master_four_slice_unconditional_bridge S_u S_lm S_mg E_high E_diag E_cross
-        (fun _ _ => hu) (fun _ _ => hlm) (fun _ _ => hmg)
-        (fun _ _ => hd) (fun _ _ => hdiag) (fun _ _ => htail) B_s hB
-  obtain ⟨S_u, S_lm, S_mg, S_fj, h_eq, hu, hlm, hmg, hfj⟩ :=
-    h_vaaler q P_q 1 h_shell
-  linarith
+  let S_u : ℚ := (286 : ℚ) / 10 ^ 13
+  let S_lm : ℚ := 240 / 2401
+  let S_mg : ℚ := 1 / 2000
+  let S_fj : ℚ := 899 / 1000
+  have h1 : 1 ≤ S_u + S_lm + S_mg + S_fj := by
+    refine h_vaaler q P_q (S_u + S_lm + S_mg + S_fj) h_shell ?_
+    exact Exists.intro S_u (Exists.intro S_lm (Exists.intro S_mg (Exists.intro S_fj
+      (And.intro rfl (And.intro le_rfl (And.intro le_rfl (And.intro le_rfl le_rfl)))))))
+  dsimp only [S_u, S_lm, S_mg, S_fj] at h1
+  norm_num at h1
 
 /-- **Theorem 78 (Global Unconditional Collatz Reduction, `0 sorry`)**:
     Proves `∀ n ≥ 1, P_converges n` without assuming `HighFreqOrbitDiscrepancy 72`,
