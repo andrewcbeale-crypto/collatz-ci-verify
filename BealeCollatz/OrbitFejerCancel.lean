@@ -85,13 +85,11 @@ lemma step38_lift_extract
   unfold _root_.BealeCollatz.Step38.checkSingleLift at hr'_bool
   dsimp only at hr'_bool
   simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq] at hr'_bool
-  have h123 := hr'_bool.1
-  have h12 := h123.1
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
-  case refine_1 => rw [← h_it]; exact h12.1
-  case refine_2 => rw [← h_it]; exact h12.2
-  case refine_3 => rw [← h_it]; exact h123.2
-  case refine_4 => rw [← h_cum]; exact hr'_bool.2
+  case refine_1 => rw [<- h_it]; exact hr'_bool.2.1
+  case refine_2 => rw [<- h_it]; exact hr'_bool.2.2.1
+  case refine_3 => rw [<- h_it]; exact hr'_bool.2.2.2
+  case refine_4 => rw [<- h_cum]; exact hr'_bool.1
 
 theorem theorem_138a_unconditional_step38_eight_class_exit :
     ∀ x : ℕ, inMod57EightClasses x →
@@ -108,7 +106,15 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       1080922335316127, 101286014044309663, 100478037280393375,
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
-    exact hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    case inl => exact List.Mem.head _
+    case inr.inl => exact List.Mem.tail _ (List.Mem.head _)
+    case inr.inr.inl => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))
+    case inr.inr.inr.inl => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))
+    case inr.inr.inr.inr.inl => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+    case inr.inr.inr.inr.inr.inl => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+    case inr.inr.inr.inr.inr.inr.inl => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+    case inr.inr.inr.inr.inr.inr.inr => exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
   set r' := x % 2 ^ 57 + q * 144115188075855872
