@@ -35,12 +35,15 @@ private lemma nu2Fast10_eq_nu2 (m : Nat) (hm : Ne m 0) (hlt : m < 2 ^ (16 * 10 +
       intro n hn hlt_n
       rw [BealeCollatz.Step38.nu2Fast]
       split_ifs with h16 h8 h4 h2 h1
-      - obtain ?c, rfl? := Nat.dvd_of_mod_eq_zero h16; have hc : Ne c 0 := by omega
-        have hpow : 2 ^ (16 * (k + 1 + 5) + 1) = 65536 * 2 ^ (16 * (k + 5) + 1) := by
-          have : 16 * (k + 1 + 5) + 1 = 16 + (16 * (k + 5) + 1) := by omega
-          rw [this, pow_add]
-        rw [Nat.mul_div_cancel_left c (by decide), ihk c hc (by rw [hpow] at hlt_n; omega)]
-        unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hn, if_neg hc]
+      - cases Nat.dvd_of_mod_eq_zero h16 with
+        | intro c hc_eq =>
+          subst hc_eq
+          have hc : Ne c 0 := by omega
+          have hpow : 2 ^ (16 * (k + 1 + 5) + 1) = 65536 * 2 ^ (16 * (k + 5) + 1) := by
+            have : 16 * (k + 1 + 5) + 1 = 16 + (16 * (k + 5) + 1) := by omega
+            rw [this, pow_add]
+          rw [Nat.mul_div_cancel_left c (by decide), ihk c hc (by rw [hpow] at hlt_n; omega)]
+          unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hn, if_neg hc]
       - have heq : 8 * n = 2 ^ 3 * n := by norm_num
         rw [heq, padicValNat_two_pow_mul 3 n h8]; simp [h8]; try omega
       - have heq : 4 * n = 2 ^ 2 * n := by norm_num
