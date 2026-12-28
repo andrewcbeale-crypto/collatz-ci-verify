@@ -91,11 +91,11 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       step38_syracuseIter_succ_comm S n
     have h_nu : cumNu2 n (S + 1) = cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := rfl
     have h_odd_S : Odd (TrustedCore.syracuseIter S n) := by
-      induction S with
-      | zero => simpa [TrustedCore.syracuseIter] using hn
+      induction S generalizing n with
+      | zero => exact hn
       | succ k ihk =>
-        rw [step38_syracuseIter_succ_comm]
-        exact (syracuseOdd_spec (TrustedCore.syracuseIter k n) ihk).1
+        rw [TrustedCore.syracuseIter]
+        exact ihk (syracuseOdd_spec n hn).1
     have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
       rw [mul_comm]
       exact (syracuseOdd_spec _ h_odd_S).2
