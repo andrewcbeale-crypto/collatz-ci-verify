@@ -116,7 +116,7 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
             2 ^ (cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) :=
         Nat.pow_le_pow_right (by decide) (Nat.le_add_right _ _)
       calc
-        3 * (3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S) + 2 ^ cumNu2 n S =
+        3 * 3 ^ S * n + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 n S =
             3 ^ (S + 1) * n + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 n S := by ring
         _ ≤ 3 ^ (S + 1) * n + (3 * 3 ^ S - 1) * 2 ^ cumNu2 n S :=
             Nat.add_le_add_left (Nat.mul_le_mul_right _ h_coef) _
