@@ -95,7 +95,7 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       | zero => simpa [TrustedCore.syracuseIter] using hn
       | succ k ihk =>
         rw [step38_syracuseIter_succ_comm]
-        exact (syracuseOdd_spec ihk).1
+        exact (syracuseOdd_spec (TrustedCore.syracuseIter k n) ihk).1
     have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
       rw [mul_comm]
       exact (syracuseOdd_spec _ h_odd_S).2
@@ -116,11 +116,14 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
               Nat.mul_le_mul_left _ h_v_ge1
             have h_sm := Nat.mul_le_mul_right (2 ^ cumNu2 n S) h_sv
             rw [mul_one] at h_sm
-            have h_split :
-                (3 * (3 ^ S - 1) + 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) =
+            have h_rhs :
+                (3 * 3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) =
                   3 * ((3 ^ S - 1) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1)) +
-                    2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by ring
-            rw [h_split] at h_sm
+                    2 * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := by
+              have h3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by decide)
+              zify [h3]
+              ring
+            rw [h_rhs] at h_sm
             rw [Nat.add_mul, Nat.mul_assoc] at h_sm
             omega
 
