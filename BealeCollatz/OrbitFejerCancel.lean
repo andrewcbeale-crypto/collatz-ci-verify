@@ -449,7 +449,7 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
     · simp
     · have hlen : (p.take k).length = k := by
         rw [List.length_take, min_eq_left]
-        have : (p.drop k).length ≥ 2 := by simp [h]
+        have : (p.drop k).length ≥ 2 := by rw [h]; simp
         rw [List.length_drop] at this
         omega
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
