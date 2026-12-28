@@ -443,20 +443,24 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
     swapAdjacent (swapAdjacent p k) k = p ∧
     (swapAdjacent p k).sum = p.sum := by
   constructor
-  · unfold swapAdjacent
-    rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
-    · simp
-    · simp
-    · have hlen : (p.take k).length = k := by
-        rw [List.length_take, min_eq_left]
-    have : (p.drop k).length ≥ 2 := by simp [h]
+  unfold swapAdjacent
+  cases h1 : p.drop k with
+  | nil => rw [h1]
+  | cons x t =>
+    cases h2 : t with
+    | nil => rw [h1, h2]
+    | cons y rest =>
+      have h : p.drop k = x :: y :: rest := by rw [h1, h2]
+      have hlen : (p.take k).length = k := by
+        rw [List.length_take, Nat.min_eq_left]
+        have : (p.drop k).length >= 2 := by rw [h]; simp
         rw [List.length_drop] at this
         omega
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
-        simp [List.take_append_of_le_length hlen.ge, List.take_take]
+        simp [List.take_append_of_le_length (Nat.le_of_eq hlen.symm), List.take_take]
       have hdrop : (p.take k ++ y :: x :: rest).drop k = y :: x :: rest := by
-        simp [List.drop_append_of_le_length hlen.ge]
-      simp [hdrop, htake, ← h, List.take_append_drop]
+        simp [List.drop_append_of_le_length (Nat.le_of_eq hlen.symm)]
+      simp [hdrop, htake, <- h, List.take_append_drop]
   · unfold swapAdjacent
     rcases h : p.drop k with _ | ⟨x, _ | ⟨y, rest⟩⟩
     · simp
