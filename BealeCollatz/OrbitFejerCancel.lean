@@ -120,7 +120,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
     refine ⟨72057594037927936 * (x / 2 ^ 57) + m, ?_⟩
     calc x = 2 ^ 57 * (x / 2 ^ 57) + x % 2 ^ 57 := h_div_mod.symm
       _ = (2 * 72057594037927936) * (x / 2 ^ 57) + (2 * m + 1) := by
-    rw [two_pow_57_even, hm]
+    rw [two_pow_57_even, hm]; omega
       _ = 2 * (72057594037927936 * (x / 2 ^ 57) + m) + 1 := by ring
   have hr'_odd : Odd r' := by
     obtain ⟨m, hm⟩ := eight_classes_odd (x % 2 ^ 57) h_mem_r
@@ -213,7 +213,7 @@ theorem fejerMidScaled_symm (M t : ℕ) (ht : t ≤ M) :
   have hneg : 2 * ((M : ℤ) - (t : ℤ)) - (M : ℤ) = -(2 * (t : ℤ) - (M : ℤ)) := by ring
   rw [hneg, abs_neg]
 
-theorem fejerMidScaled_piecewise (M t : ℕ) (ht : t ≤ M) :
+theorem fejerMidScaled_piecewise (M t : ℕ) (_ht : t ≤ M) :
     (2 * t ≤ M → fejerMidScaled M t = 4 * (t : ℤ)) ∧
   (M <= 2 * t -> fejerMidScaled M t = 4 * ((M : Int) - (t : Int))) := by
   unfold fejerMidScaled
@@ -449,7 +449,7 @@ theorem theorem_56_paired_swap_involution (p : List ℕ) (k : ℕ) :
     · simp
     · have hlen : (p.take k).length = k := by
         rw [List.length_take, min_eq_left]
-        have : (p.drop k).length ≥ 2 := by rw [h]; simp
+        have : (p.drop k).length ≥ 2 := by rw [h]; dsimp
         rw [List.length_drop] at this
         omega
       have htake : (p.take k ++ y :: x :: rest).take k = p.take k := by
