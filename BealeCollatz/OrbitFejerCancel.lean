@@ -97,7 +97,7 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
       rw [h_syr_succ S r' hr'_odd]
       unfold BealeCollatz.TrustedCore.syracuseOdd
       exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
-    exact ⟨h_g1, h_g2, h_g3⟩
+    exact And.intro h_g1 (And.intro h_g2 h_g3)
 
 lemma step38_lift_extract
     (r : ℕ) (hq_all : _root_.BealeCollatz.Step38.verifyClassStep38Exit r = true)
