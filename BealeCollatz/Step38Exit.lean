@@ -11,6 +11,7 @@ import BealeCollatz.Step38Cert6
 import BealeCollatz.Step38Cert7
 import BealeCollatz.ValuationInvariance
 import BealeCollatz.CompBridge
+import BealeCollatz.Theorem115a
 
 namespace BealeCollatz
 open _root_.BealeCollatz.Step38
@@ -90,12 +91,7 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
     have h_step : TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) :=
       step38_syracuseIter_succ_comm S n
     have h_nu : cumNu2 n (S + 1) = cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := rfl
-    have h_odd_S : Odd (TrustedCore.syracuseIter S n) := by
-      induction S generalizing n with
-      | zero => exact hn
-      | succ k ihk =>
-        rw [TrustedCore.syracuseIter]
-        exact (ihk (TrustedCore.syracuseOdd n) (syracuseOdd_spec n hn).1).2.2.2
+    have h_odd_S : Odd (TrustedCore.syracuseIter S n) := odd_syracuseIter S n hn
     have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
       rw [mul_comm]
       exact (syracuseOdd_spec _ h_odd_S).2
