@@ -88,10 +88,8 @@ theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     refine ⟨?_, ⟨?_, ?_⟩⟩
     · rw [h_comp_succ, h_syr_succ S r' hr'_odd, h_odd_step]
     · simp only [cumNu2Comp, cumNu2]; rw [h_cum, h_nu_eq]
-    · rw [h_syr_succ S r' hr'_odd]; unfold BealeCollatz.TrustedCore.syracuseOdd
-
-
-      exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
+    rw [h_syr_succ S r' hr'_odd]; unfold BealeCollatz.TrustedCore.syracuseOdd
+    exact lt_of_le_of_lt (Nat.div_le_self _ _) h_four_bound
 
 lemma step38_lift_extract
     (r : ℕ) (hq_all : _root_.BealeCollatz.Step38.verifyClassStep38Exit r = true)
