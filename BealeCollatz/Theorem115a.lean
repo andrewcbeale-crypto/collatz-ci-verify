@@ -3,11 +3,16 @@ import BealeCollatz.ValuationInvariance
 
 namespace BealeCollatz
 
+lemma syracuseIter_succ_comm (S x : ℕ) :
+    TrustedCore.syracuseIter (S + 1) x = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S x) := by
+  change TrustedCore.syracuseOdd^[S + 1] x = TrustedCore.syracuseOdd (TrustedCore.syracuseOdd^[S] x)
+  exact Function.iterate_succ_apply' TrustedCore.syracuseOdd S x
+
 lemma odd_syracuseIter (S x : ℕ) (hx : Odd x) : Odd (TrustedCore.syracuseIter S x) := by
   induction S with
   | zero => simpa [TrustedCore.syracuseIter] using hx
   | succ S ih =>
-    simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']
+    rw [syracuseIter_succ_comm]
     exact (syracuseOdd_spec _ ih).1
 
 lemma mod_two_pow_le {a b k m : ℕ} (hkm : k ≤ m) (h : a % 2 ^ m = b % 2 ^ m) :
@@ -47,7 +52,7 @@ theorem theorem_115a_cumNu2_congr_two_pow
         syracuseOdd_congr_two_pow (TrustedCore.syracuseIter S n₀) (TrustedCore.syracuseIter S r) A h_odd_S hA h_iter_congr
       exact And.intro
         (by change cumNu2 n₀ S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n₀ + 1) = cumNu2 r S + vS; rw [h_nu_S, hv_step])
-        (by simp only [TrustedCore.syracuseIter, Function.iterate_succ_apply']; exact h_syr_step)
+        (by rw [syracuseIter_succ_comm S n₀, syracuseIter_succ_comm S r]; exact h_syr_step)
   exact And.intro (h_gen 1 (le_refl 1) (by simpa only [add_comm] using h_cong)).1 (fun A hA h_c => (h_gen A hA h_c).2)
 
 end BealeCollatz
