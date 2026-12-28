@@ -47,7 +47,7 @@ private lemma nu2Fast10_eq_nu2 (m : Nat) (hm : Ne m 0) (hlt : m < 2 ^ (16 * 10 +
         rw [heq, padicValNat_two_pow_mul 2 n h4]; simp [h4]; try omega
       · have heq : 2 * n = 2 ^ 1 * n := by norm_num
         rw [heq, padicValNat_two_pow_mul 1 n h2]; simp [h2]; try omega
-      · simp [BealeCollatz.TrustedCore.nu2, hn, padicValNat.eq_zero_of_not_dvd (fun hd => h1 (Nat.mod_eq_zero_of_dvd hd))]
+      · unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hn]; exact (padicValNat.eq_zero_of_not_dvd (fun hd => h1 (by omega))).symm
   exact h_peel 5 m hm hlt
 
 theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
@@ -77,7 +77,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         have : 68 + 2 * (S + 1) = (68 + 2 * S) + 2 := by omega
         rw [this, pow_add]; norm_num
       have h_odd_s : Odd (BealeCollatz.TrustedCore.syracuseIter S r') := by
-        clear ih h_prev h_it h_cum h_bd h_m_ne h_pow_4
+        clear hS ih h_prev h_it h_cum h_bd h_m_ne h_pow_4
         induction S with
         | zero => exact hr'_odd
         | succ k ihk => rw [h_syr_succ k r' hr'_odd]; exact h_step_odd _ ihk
