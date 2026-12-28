@@ -95,7 +95,7 @@ lemma syracuseIter_affine_le (n S : ℕ) (hn : Odd n) :
       | zero => exact hn
       | succ k ihk =>
         rw [TrustedCore.syracuseIter]
-        exact ihk (syracuseOdd_spec n hn).1
+        exact ihk (TrustedCore.syracuseOdd n) (syracuseOdd_spec n hn).1
     have h_mul_step : TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) = 3 * TrustedCore.syracuseIter S n + 1 := by
       rw [mul_comm]
       exact (syracuseOdd_spec _ h_odd_S).2
