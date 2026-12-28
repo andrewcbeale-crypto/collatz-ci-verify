@@ -43,7 +43,7 @@ jobs:
           set -o pipefail
           ulimit -s unlimited
           lake build BealeCollatz.ValuationInvariance BealeCollatz.Theorem115a BealeCollatz.CompBridge BealeCollatz.Step38Exit | tee build_report.txt
-#           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
+          # lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Lean Build Artifacts
         if: always()
         uses: actions/cache/save@v4
