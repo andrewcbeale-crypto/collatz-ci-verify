@@ -25,64 +25,69 @@ namespace BealeCollatz
 open _root_.BealeCollatz.Step38
 
 attribute [local irreducible] nu2Fast syracuseIterComp
-theorem syracuseComp_eq_bridge (r' : ℕ) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
-    ∀ S ≤ 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ∧
-      cumNu2Comp r' S = cumNu2 r' S ∧ BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
-  have h_step_odd : ∀ z : ℕ, Odd z → Odd (BealeCollatz.TrustedCore.syracuseOdd z) :=
+private lemma nu2Fast10_eq_nu2 (m : ?) (hm : m ? 0) (hlt : m < 2 ^ (16 * 10 + 1)) :
+    BealeCollatz.Step38.nu2Fast 10 m = BealeCollatz.TrustedCore.nu2 m := by
+  have h_peel : ? (k n : ?), n ? 0 ? n < 2 ^ (16 * (k + 5) + 1) ?
+      BealeCollatz.Step38.nu2Fast (k + 5) n = BealeCollatz.TrustedCore.nu2 n := by
+    intro k; induction k with
+    | zero => intro n hn hlt_n; exact nu2Fast_eq_nu2 5 n hn hlt_n
+    | succ k ihk =>
+      intro n hn hlt_n
+      rw [BealeCollatz.Step38.nu2Fast]
+      split_ifs with h16 h8 h4 h2 h1
+      ? obtain ?c, rfl? := Nat.dvd_of_mod_eq_zero h16; have hc : c ? 0 := by omega
+        have hpow : 2 ^ (16 * (k + 1 + 5) + 1) = 65536 * 2 ^ (16 * (k + 5) + 1) := by
+          have : 16 * (k + 1 + 5) + 1 = 16 + (16 * (k + 5) + 1) := by omega
+          rw [this, pow_add]
+        rw [Nat.mul_div_cancel_left c (by decide), ihk c hc (by rw [hpow] at hlt_n; omega)]
+        unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hn, if_neg hc]
+      ? have heq : 8 * n = 2 ^ 3 * n := by norm_num
+        rw [heq, padicValNat_two_pow_mul 3 n h8]; simp [h8]; try omega
+      ? have heq : 4 * n = 2 ^ 2 * n := by norm_num
+        rw [heq, padicValNat_two_pow_mul 2 n h4]; simp [h4]; try omega
+      ? have heq : 2 * n = 2 ^ 1 * n := by norm_num
+        rw [heq, padicValNat_two_pow_mul 1 n h2]; simp [h2]; try omega
+      ? exact (nu2_of_odd n hn h1).symm
+  exact h_peel 5 m hm hlt
+
+theorem syracuseComp_eq_bridge (r' : ?) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
+    ? S ? 38, syracuseIterComp S r' = BealeCollatz.TrustedCore.syracuseIter S r' ?
+      cumNu2Comp r' S = cumNu2 r' S ? BealeCollatz.TrustedCore.syracuseIter S r' < 2 ^ (68 + 2 * S) := by
+  have h_step_odd : ? z : ?, Odd z ? Odd (BealeCollatz.TrustedCore.syracuseOdd z) :=
     fun z hz => (syracuseOdd_spec z hz).1
-  have h_syr_succ : ∀ k z : ℕ, Odd z →
+  have h_syr_succ : ? k z : ?, Odd z ?
       BealeCollatz.TrustedCore.syracuseIter (k + 1) z = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter k z) := by
     intro k; induction k with
     | zero => intro z _; rfl
     | succ k ihk => intro z hz; simp only [BealeCollatz.TrustedCore.syracuseIter]; exact ihk _ (h_step_odd z hz)
-  have h_comp_succ : ∀ k z : ℕ, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
+  have h_comp_succ : ? k z : ?, syracuseIterComp (k + 1) z = syracuseOddComp (syracuseIterComp k z) := by
     intro k; induction k with
     | zero => intro z; simp [syracuseIterComp]
     | succ k ihk => intro z; have h1 : syracuseIterComp (k + 1 + 1) z = syracuseIterComp (k + 1) (syracuseOddComp z) := (by simp [syracuseIterComp]); rw [h1, ihk (syracuseOddComp z)]; simp [syracuseIterComp]
   intro S hS; induction S with
-  | zero => exact ⟨by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega⟩
+  | zero => exact ?by simp [syracuseIterComp, BealeCollatz.TrustedCore.syracuseIter], by simp [cumNu2Comp, cumNu2], by dsimp [BealeCollatz.TrustedCore.syracuseIter]; omega?
   | succ S ih =>
-    obtain ⟨h_it, h_cum, h_bd⟩ := ih (Nat.le_of_succ_le hS)
-    have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ≠ 0 := Nat.succ_ne_zero _
+    obtain ?h_it, h_cum, h_bd? := ih (Nat.le_of_succ_le hS)
+    have h_m_ne : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 ? 0 := Nat.succ_ne_zero _
     have h_four_bound : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (68 + 2 * (S + 1)) := by
-      have h_pos : 1 ≤ 2 ^ (68 + 2 * S) := Nat.one_le_two_pow
-      have h_step_pow : 2 ^ (68 + 2 * (S + 1)) = 4 * 2 ^ (68 + 2 * S) := by
-        have h_exp : 68 + 2 * (S + 1) = (68 + 2 * S) + 2 := by omega
-        rw [h_exp, pow_add]
-        have h4 : (2 : ℕ) ^ 2 = 4 := rfl
-        rw [h4]; ring
-      rw [h_step_pow]
-      calc 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1
-          ≤ 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 2 ^ (68 + 2 * S) := Nat.add_le_add_left h_pos _
-        _ < 3 * 2 ^ (68 + 2 * S) + 2 ^ (68 + 2 * S) :=
-            Nat.add_lt_add_right (Nat.mul_lt_mul_of_pos_left h_bd (by decide)) _
-        _ = 4 * 2 ^ (68 + 2 * S) := by ring
-    have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) :=
-      lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) (by omega))
-    have h_nu_eq : nu2Fast 10 (3 * syracuseIterComp S r' + 1) = BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
-    rw [h_it]
-    have h_peel : ? (k m : ?), m ? 0 ? m < 2 ^ (16 * (k + 5) + 1) ?
-        BealeCollatz.Step38.nu2Fast (k + 5) m = BealeCollatz.TrustedCore.nu2 m := by
-      intro k; induction k with
-      | zero => intro m hm hlt; exact nu2Fast_eq_nu2 5 m hm hlt
-      | succ k ihk =>
-        intro m hm hlt
-        rw [BealeCollatz.Step38.nu2Fast]
-        split_ifs with h16 h8 h4 h2 h1
-        ? obtain ?c, rfl? := Nat.dvd_of_mod_eq_zero h16; have hc : c ? 0 := by omega
-          have hpow : 2 ^ (16 * (k + 1 + 5) + 1) = 65536 * 2 ^ (16 * (k + 5) + 1) := by
-            have : 16 * (k + 1 + 5) + 1 = 16 + (16 * (k + 5) + 1) := by omega
-            rw [this, pow_add]
-          rw [Nat.mul_div_cancel_left c (by decide), ihk c hc (by rw [hpow] at hlt; omega)]
-          unfold BealeCollatz.TrustedCore.nu2; rw [if_neg hm, if_neg hc]
-        ? have heq : 8 * m = 2 ^ 3 * m := by norm_num
-          rw [heq, padicValNat_two_pow_mul 3 m h8]; simp [h8]; try omega
-        ? have heq : 4 * m = 2 ^ 2 * m := by norm_num
-          rw [heq, padicValNat_two_pow_mul 2 m h4]; simp [h4]; try omega
-        ? have heq : 2 * m = 2 ^ 1 * m := by norm_num
-          rw [heq, padicValNat_two_pow_mul 1 m h2]; simp [h2]; try omega
-        ? exact (nu2_of_odd m hm h1).symm
-    exact h_peel 5 _ h_m_ne (by simpa [h_it] using h_m_lt160)
+      have h_pow_4 : 2 ^ (68 + 2 * (S + 1)) = 4 * 2 ^ (68 + 2 * S) := by
+        have : 68 + 2 * (S + 1) = (68 + 2 * S) + 2 := by omega
+        rw [this, pow_add]; norm_num
+      have h_odd_s : Odd (BealeCollatz.TrustedCore.syracuseIter S r') := by
+        clear h_it h_cum h_bd h_m_ne h_pow_4
+        induction S with
+        | zero => exact hr'_odd
+        | succ k ihk => rw [h_syr_succ k r' hr'_odd]; exact h_step_odd _ ihk
+      obtain ?t, ht? := h_odd_s
+      have h_ge1 : 1 ? BealeCollatz.TrustedCore.syracuseIter S r' := by omega
+      omega
+    have h_m_lt160 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ (16 * 10 + 1) := by
+      have h_exp : 68 + 2 * (S + 1) ? 16 * 10 + 1 := by omega
+      exact lt_of_lt_of_le h_four_bound (Nat.pow_le_pow_right (by decide) h_exp)
+    have h_nu_eq : BealeCollatz.Step38.nu2Fast 10 (3 * syracuseIterComp S r' + 1) =
+        BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
+      rw [h_it]
+      exact nu2Fast10_eq_nu2 _ h_m_ne h_m_lt160
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     have h_g1 : syracuseIterComp (S + 1) r' = BealeCollatz.TrustedCore.syracuseIter (S + 1) r' := by
