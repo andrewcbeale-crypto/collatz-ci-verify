@@ -110,7 +110,7 @@ theorem theorem_138a_unconditional_step38_eight_class_exit :
       28420443242465439, 106670486768027807] : List ℕ) := by
     unfold inMod57EightClasses at hx
     rw [← two_pow_57_val] at hx
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  simp at hx
   exact hx
   set q := (x / 2 ^ 57) % 2048
   have hq : q < 2048 := Nat.mod_lt _ (by decide)
