@@ -47,7 +47,7 @@ private lemma nu2Fast10_eq_nu2 (m : Nat) (hm : Ne m 0) (hlt : m < 2 ^ (16 * 10 +
         rw [heq, padicValNat_two_pow_mul 2 n h4]; simp [h4]; try omega
       · have heq : 2 * n = 2 ^ 1 * n := by norm_num
         rw [heq, padicValNat_two_pow_mul 1 n h2]; simp [h2]; try omega
-      · exact (nu2_of_odd n hn h1).symm
+      · exact (nu2_of_odd n h1).symm
   exact h_peel 5 m hm hlt
 
 theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 68) :
