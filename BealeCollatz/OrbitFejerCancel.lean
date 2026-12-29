@@ -41,9 +41,9 @@ private lemma nu2Fast_peel65536 (k m : Nat) (hm : Ne m 0) (hlt : m < 2 ^ (16 * k
         have : 16 * (k + 1) + 1 = 16 + (16 * k + 1) := by omega
         rw [this, pow_add]; norm_num
       rw [ih (m / 65536) hc (by omega)]
-      conv_rhs => rw [<- hmul]
       unfold BealeCollatz.TrustedCore.nu2
       rw [if_neg hm, if_neg hc]
+      conv_rhs => rw [<- hmul]
       have h16eq : 65536 * (m / 65536) = 2 ^ 16 * (m / 65536) := by norm_num
       rw [h16eq, padicValNat_two_pow_mul 16 (m / 65536) hc]
     . exact nu2Fast_not_dvd65536 (k + 1) m hm h16
@@ -98,7 +98,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         exact one_le_padicValNat_of_dvd (by omega) (Nat.dvd_of_mod_eq_zero hev)
       have hsh : 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x <= 3 * x + 1 := by
         unfold BealeCollatz.TrustedCore.syracuseOdd
-        rw [Nat.shiftRight_eq_div_pow]
+        rw [Nat.mul_comm]
         exact Nat.div_mul_le_self (3 * x + 1) _
       have hp2 : 2 ^ 1 <= 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) := Nat.pow_le_pow_right (by decide) h1
       have hmul2 : 2 * BealeCollatz.TrustedCore.syracuseOdd x <= 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x :=
@@ -134,11 +134,14 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         | succ k ihp =>
           have hk' : k <= 37 := by omega
           have h1 := ihp hk'
-          have h2 : 3 ^ (k + 1 + 1) * 2 ^ 68 = 3 * (3 ^ (k + 1) * 2 ^ 68) := by ring
           have h3 : 2 ^ (k + 1 + 97) = 2 * 2 ^ (k + 97) := by
             have : k + 1 + 97 = (k + 97) + 1 := by omega
             rw [this, pow_succ]; ring
-          rw [h2, h3]; omega
+          calc 3 ^ (k + 1 + 1) * 2 ^ 68
+              = 3 * (3 ^ (k + 1) * 2 ^ 68) := by ring
+            _ < 3 * 2 ^ (k + 97) := Nat.mul_lt_mul_of_pos_left h1 (by decide)
+            _ <= 2 * (2 * 2 ^ (k + 97)) := by omega
+            _ = 2 ^ (k + 1 + 97) := by rw [h3]; ring
       have hc1 := hpow_cmp S (by omega)
       have hc2 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) <= 3 ^ (S + 1) * 2 ^ 68 := by
         have hstep1 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 <= 3 * (BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by omega
