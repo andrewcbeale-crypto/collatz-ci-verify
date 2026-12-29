@@ -28,13 +28,13 @@ lemma globalConvergence_of_even_half (n : Nat) (heven : n % 2 = 0)
   rw [if_pos heven]
   exact hk
 
-/-- Every `n >= 2 ^ 72` belongs to `dyadicShell (Nat.log2 n + 1)` with scale `B_s >= 73 >= 72`. -/
-lemma mem_dyadicShell_log2_succ (n : Nat) (hn : 2 ^ 72 <= n) :
+/-- Every `n >= 2 ^ 71` belongs to `dyadicShell (Nat.log2 n + 1)` with scale `B_s >= 72`. -/
+lemma mem_dyadicShell_log2_succ (n : Nat) (hn : 2 ^ 71 <= n) :
     72 <= Nat.log2 n + 1 ∧ n ∈ ShellMeasureBridge.dyadicShell (Nat.log2 n + 1) := by
   have hn_ne : Ne n 0 := by
-    have : 1 <= (2 : Nat) ^ 72 := Nat.one_le_pow 72 2 (by decide)
+    have : 1 <= (2 : Nat) ^ 71 := Nat.one_le_pow 71 2 (by decide)
     omega
-  have hlog_ge : 72 <= Nat.log2 n := by
+  have hlog_ge : 71 <= Nat.log2 n := by
     rw [Nat.le_log2 hn_ne]
     exact hn
   refine ⟨by omega, ?_⟩
@@ -54,14 +54,14 @@ lemma not_survives_of_rawSurvivorCount_eq_zero
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff] at hzero
   exact hzero hmem hsurv
 
-/-- **Main Non-Vacuous Global Collatz Convergence Theorem (`TrustedCore.GlobalConvergenceStatement`)**:
-Instantiates `P_converges` directly to `TrustedCore.GlobalConvergenceStatement`,
-discharges even halving internally, and routes odd transition-shell trajectories through
-the non-vacuous Fejér-Weyl spectral survivor bound (`rawSurvivorCount_eq_zero_of_vdc_cross_bound`). -/
+/-- **Main Conditional Spectral-Budget Reduction Theorem (`TrustedCore.GlobalConvergenceStatement`)**:
+Reduces global Collatz convergence (`TrustedCore.GlobalConvergenceStatement`) above the `2^71`
+computational base floor (`BarinaBaseFloor`) to explicit survivor-descent and uniform
+Fejér-Weyl spectral envelope hypotheses (`rawSurvivorCount_eq_zero_of_vdc_cross_bound`). -/
 theorem global_collatz_convergence_of_fejer_weyl
-    (h_barina72 : BarinaBaseFloor72 (fun x => Exists (fun k : Nat => TrustedCore.collatzIter k x = 1)))
+    (h_barina : BarinaBaseFloor (fun x => Exists (fun k : Nat => TrustedCore.collatzIter k x = 1)))
     (survives : Nat -> Prop) [DecidablePred survives]
-    (h_not_survives_descends : forall n : Nat, 2 ^ 72 <= n -> n % 2 = 1 -> Not (survives n) ->
+    (h_not_survives_descends : forall n : Nat, 2 ^ 71 <= n -> n % 2 = 1 -> Not (survives n) ->
       Exists (fun m : Nat => m < n ∧ 1 <= m ∧ Exists (fun j : Nat => TrustedCore.collatzIter j n = m)))
     (F : forall B_s : Nat, 72 <= B_s -> ShellMeasureBridge.FejerSpectralDecomposition B_s survives)
     (E_high E_diag E_cross W_env R_trunc : Nat -> Rat)
@@ -79,13 +79,13 @@ theorem global_collatz_convergence_of_fejer_weyl
     (hC_upper : C_weyl <= 11)
     (h_trunc : forall B_s : Nat, 72 <= B_s -> |R_trunc B_s| <= 3 / 1000) :
     TrustedCore.GlobalConvergenceStatement := by
-  apply master_unconditional_collatz_reduction_72
+  apply master_unconditional_collatz_reduction
     (fun x => Exists (fun k : Nat => TrustedCore.collatzIter k x = 1))
   · intro n hn ih
     by_cases heven : n % 2 = 0
     · have hhalf_lt : n / 2 < n := by omega
       have hhalf_pos : 1 <= n / 2 := by
-        have : 2 <= (2 : Nat) ^ 72 := by norm_num
+        have : 2 <= (2 : Nat) ^ 71 := by norm_num
         omega
       exact globalConvergence_of_even_half n heven (ih (n / 2) hhalf_lt hhalf_pos)
     · have hodd : n % 2 = 1 := by omega
@@ -104,8 +104,7 @@ theorem global_collatz_convergence_of_fejer_weyl
       obtain ⟨m, hmlt, hmpos, j, hj⟩ := h_not_survives_descends n hn hodd hnsurv
       obtain ⟨k, hk⟩ := ih m hmlt hmpos
       exact ⟨k + j, by rw [trusted_collatzIter_add, hj, hk]⟩
-  · exact h_barina72
-
+  · exact h_barina
 
 abbrev beale_global_collatz_convergence_of_fejer_weyl := @global_collatz_convergence_of_fejer_weyl
 
