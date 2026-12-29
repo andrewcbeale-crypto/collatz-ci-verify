@@ -108,7 +108,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         2 ^ k * (BealeCollatz.TrustedCore.syracuseIter k r' + 1) <= 3 ^ k * (r' + 1) := by
       intro k hk
       induction k with
-      | zero => simp
+      | zero => simp [BealeCollatz.TrustedCore.syracuseIter]
       | succ k ihk =>
         have hk37 : k <= 37 := by omega
         have hodd_k : Odd (BealeCollatz.TrustedCore.syracuseIter k r') := by
