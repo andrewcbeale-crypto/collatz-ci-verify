@@ -9,6 +9,14 @@ namespace BealeCollatz
 lemma trusted_collatzIter_succ (k x : Nat) :
     TrustedCore.collatzIter (k + 1) x = TrustedCore.collatzIter k (TrustedCore.collatz x) := rfl
 
+/-- Composition of `TrustedCore.collatzIter` across `k + j` steps. -/
+lemma trusted_collatzIter_add (k j x : Nat) :
+    TrustedCore.collatzIter (k + j) x = TrustedCore.collatzIter k (TrustedCore.collatzIter j x) := by
+  induction j generalizing x with
+  | zero => rfl
+  | succ j ih =>
+    rw [← Nat.add_assoc, trusted_collatzIter_succ, trusted_collatzIter_succ, ih]
+
 /-- Even numbers inherit global convergence directly from `n / 2`. -/
 lemma globalConvergence_of_even_half (n : Nat) (heven : n % 2 = 0)
     (h_half : Exists (fun k : Nat => TrustedCore.collatzIter k (n / 2) = 1)) :
@@ -54,7 +62,7 @@ theorem global_collatz_convergence_of_fejer_weyl
     (h_barina72 : BarinaBaseFloor72 (fun x => Exists (fun k : Nat => TrustedCore.collatzIter k x = 1)))
     (survives : Nat -> Prop) [DecidablePred survives]
     (h_not_survives_descends : forall n : Nat, 2 ^ 72 <= n -> n % 2 = 1 -> Not (survives n) ->
-      Exists (fun m : Nat => m < n ∧ 1 <= m ∧ Exists (fun k : Nat => TrustedCore.collatzIter k m = 1)))
+      Exists (fun m : Nat => m < n ∧ 1 <= m ∧ Exists (fun j : Nat => TrustedCore.collatzIter j n = m)))
     (F : forall B_s : Nat, 72 <= B_s -> ShellMeasureBridge.FejerSpectralDecomposition B_s survives)
     (E_high E_diag E_cross W_env R_trunc : Nat -> Rat)
     (H : Nat -> Nat) (C_weyl : Rat)
@@ -93,8 +101,9 @@ theorem global_collatz_convergence_of_fejer_weyl
           (h_mu B_s hB72) (h_err_split B_s hB72) h_decomp h_diag h_tail
       have hnsurv : Not (survives n) :=
         not_survives_of_rawSurvivorCount_eq_zero B_s n survives hmem hzero
-      obtain ⟨m, hmlt, hmpos, hconv⟩ := h_not_survives_descends n hn hodd hnsurv
-      exact hconv
+      obtain ⟨m, hmlt, hmpos, j, hj⟩ := h_not_survives_descends n hn hodd hnsurv
+      obtain ⟨k, hk⟩ := ih m hmlt hmpos
+      exact ⟨k + j, by rw [trusted_collatzIter_add, hj, hk]⟩
   · exact h_barina72
 
 end BealeCollatz
