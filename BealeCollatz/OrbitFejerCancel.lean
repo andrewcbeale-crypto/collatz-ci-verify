@@ -98,7 +98,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
         exact one_le_padicValNat_of_dvd (by omega) (Nat.dvd_of_mod_eq_zero hev)
       have hsh : 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x <= 3 * x + 1 := by
         unfold BealeCollatz.TrustedCore.syracuseOdd
-        rw [Nat.shiftRight_eq_div_pow, Nat.mul_comm]
+        rw [Nat.shiftRight_eq_div_pow]
         exact Nat.div_mul_le_self (3 * x + 1) _
       have hp2 : 2 ^ 1 <= 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) := Nat.pow_le_pow_right (by decide) h1
       have hmul2 : 2 * BealeCollatz.TrustedCore.syracuseOdd x <= 2 ^ BealeCollatz.TrustedCore.nu2 (3 * x + 1) * BealeCollatz.TrustedCore.syracuseOdd x :=
@@ -112,7 +112,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
       | succ k ihk =>
         have hk37 : k <= 37 := by omega
         have hodd_k : Odd (BealeCollatz.TrustedCore.syracuseIter k r') := by
-          clear hS ih h_prev h_it h_cum h_bd h_m_ne h_pow_4 h_odd_s h_step_lin ihk hk hk37
+          clear hS ih h_prev h_it h_cum h_bd h_m_ne h_odd_s h_step_lin ihk hk hk37
           induction k with
           | zero => exact hr'_odd
           | succ j ihj => rw [h_syr_succ j r' hr'_odd]; exact h_step_odd _ ihj
@@ -127,10 +127,37 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
           _ = 3 ^ (k + 1) * (r' + 1) := by ring
     have h_m_lt97 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 < 2 ^ 97 := by
       have hlin := h_iter_lin S (by omega)
-      have h3 : 3 ^ S <= 3 ^ 37 := Nat.pow_le_pow_right (by decide) (by omega)
-      have h2S : 2 ^ 0 <= 2 ^ S := Nat.pow_le_pow_right (by decide) (by omega)
-      have h38 : 3 * 3 ^ 37 * 2 ^ 68 < 2 ^ 97 := by decide
-      nlinarith
+      have hpow_cmp : forall k : Nat, k <= 37 -> 3 ^ (k + 1) * 2 ^ 68 < 2 ^ (k + 97) := by
+        intro k hk
+        induction k with
+        | zero => decide
+        | succ k ihp =>
+          have hk' : k <= 37 := by omega
+          have h1 := ihp hk'
+          have h2 : 3 ^ (k + 1 + 1) * 2 ^ 68 = 3 * (3 ^ (k + 1) * 2 ^ 68) := by ring
+          have h3 : 2 ^ (k + 1 + 97) = 2 * 2 ^ (k + 97) := by
+            have : k + 1 + 97 = (k + 97) + 1 := by omega
+            rw [this, pow_succ]; ring
+          omega
+      have hc1 := hpow_cmp S (by omega)
+      have hc2 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) <= 3 ^ (S + 1) * 2 ^ 68 := by
+        have hstep1 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 <= 3 * (BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by omega
+        have hstep2 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) <= 3 * (2 ^ S * (BealeCollatz.TrustedCore.syracuseIter S r' + 1)) := by
+          have : 3 * (2 ^ S * (BealeCollatz.TrustedCore.syracuseIter S r' + 1)) = 2 ^ S * (3 * (BealeCollatz.TrustedCore.syracuseIter S r' + 1)) := by ring
+          rw [this]
+          exact Nat.mul_le_mul_left _ hstep1
+        have hstep3 : 3 * (2 ^ S * (BealeCollatz.TrustedCore.syracuseIter S r' + 1)) <= 3 * (3 ^ S * (r' + 1)) :=
+          Nat.mul_le_mul_left 3 hlin
+        have hstep4 : 3 * (3 ^ S * (r' + 1)) <= 3 ^ (S + 1) * 2 ^ 68 := by
+          have hr1 : r' + 1 <= 2 ^ 68 := by omega
+          have : 3 * (3 ^ S * (r' + 1)) = 3 ^ (S + 1) * (r' + 1) := by ring
+          rw [this]
+          exact Nat.mul_le_mul_left _ hr1
+        omega
+      have hc3 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) < 2 ^ S * 2 ^ 97 := by
+        have : 2 ^ (S + 97) = 2 ^ S * 2 ^ 97 := by rw [pow_add]
+        omega
+      exact Nat.lt_of_mul_lt_mul_left hc3
     have h_nu_eq : BealeCollatz.Step38.nu2Fast 10 (3 * syracuseIterComp S r' + 1) =
         BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
       rw [h_it]
