@@ -112,7 +112,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
       | succ k ihk =>
         have hk37 : k <= 37 := by omega
         have hodd_k : Odd (BealeCollatz.TrustedCore.syracuseIter k r') := by
-          clear hS ih h_prev h_it h_cum h_bd h_m_ne h_odd_s h_step_lin ihk hk hk37
+          clear hS ih h_prev h_it h_cum h_bd h_m_ne h_step_lin ihk hk hk37
           induction k with
           | zero => exact hr'_odd
           | succ j ihj => rw [h_syr_succ j r' hr'_odd]; exact h_step_odd _ ihj
@@ -138,7 +138,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
           have h3 : 2 ^ (k + 1 + 97) = 2 * 2 ^ (k + 97) := by
             have : k + 1 + 97 = (k + 97) + 1 := by omega
             rw [this, pow_succ]; ring
-          omega
+          rw [h2, h3]; omega
       have hc1 := hpow_cmp S (by omega)
       have hc2 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) <= 3 ^ (S + 1) * 2 ^ 68 := by
         have hstep1 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 <= 3 * (BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by omega
