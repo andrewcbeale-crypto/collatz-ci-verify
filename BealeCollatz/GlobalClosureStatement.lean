@@ -106,4 +106,7 @@ theorem global_collatz_convergence_of_fejer_weyl
       exact ⟨k + j, by rw [trusted_collatzIter_add, hj, hk]⟩
   · exact h_barina72
 
+
+abbrev beale_global_collatz_convergence_of_fejer_weyl := @global_collatz_convergence_of_fejer_weyl
+
 end BealeCollatz
