@@ -5,4 +5,5 @@ import BealeCollatz.Theorem115a
 import BealeCollatz.Step38Exit
 import BealeCollatz.OrbitFejerCancel
 import BealeCollatz.UnconditionalClosure
+import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.PuristAudit

@@ -66,3 +66,4 @@ jobs:
           lake exe lean4checker --fresh BealeFramework_v4_1_3
           lake exe lean4checker --fresh BealeCollatz.OrbitFejerCancel
           lake exe lean4checker BealeCollatz.UnconditionalClosure
+          lake exe lean4checker BealeCollatz.GlobalClosureStatement
