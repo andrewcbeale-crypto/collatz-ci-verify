@@ -56,13 +56,11 @@ All **8,056 / 8,056** Lake build targets and all four independent CI audit gates
 
 ## 4. Reproducible Verification Commands
 
-```bash
-lake build
-lake env lean BealeCollatz/PuristAudit.lean
-lake exe lean4checker --fresh BealeCollatzLemmas
-lake exe lean4checker --fresh BealeFramework_v4_1_3
-lake exe lean4checker --fresh BealeCollatz.OrbitFejerCancel
-```
+    lake build
+    lake env lean BealeCollatz/PuristAudit.lean
+    lake exe lean4checker --fresh BealeCollatzLemmas
+    lake exe lean4checker --fresh BealeFramework_v4_1_3
+    lake exe lean4checker --fresh BealeCollatz.OrbitFejerCancel
 
 ---
 
@@ -70,16 +68,14 @@ lake exe lean4checker --fresh BealeCollatz.OrbitFejerCancel
 
 If referencing this formalization or its archival records, please cite:
 
-```bibtex
-@misc{Beale2026_Lean4_v1,
-  author       = {Beale, Andrew C.},
-  alias        = {Bealey},
-  title        = {The Beale-Collatz Framework (v1.0.0-unconditional-8056): Machine-Checked Lean 4 Formalization and Cryptographic Verification Ledger},
-  year         = {2026},
-  version      = {v1.0.0-unconditional-8056},
-  note         = {Concept DOI: 10.5281/zenodo.25213358; Commit fc09a1a}
-}
-```
+    @misc{Beale2026_Lean4_v1,
+      author       = {Beale, Andrew C.},
+      alias        = {Bealey},
+      title        = {The Beale-Collatz Framework (v1.0.0-unconditional-8056): Machine-Checked Lean 4 Formalization and Cryptographic Verification Ledger},
+      year         = {2026},
+      version      = {v1.0.0-unconditional-8056},
+      note         = {Concept DOI: 10.5281/zenodo.25213358; Commit fc09a1a}
+    }
 
 ---
 
