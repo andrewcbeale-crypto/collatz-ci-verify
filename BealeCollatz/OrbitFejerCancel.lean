@@ -129,19 +129,20 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
       have hlin := h_iter_lin S (by omega)
       have hpow_cmp : forall k : Nat, k <= 37 -> 3 ^ (k + 1) * 2 ^ 68 < 2 ^ (k + 97) := by
         intro k hk
-        induction k with
-        | zero => decide
-        | succ k ihp =>
-          have hk' : k <= 37 := by omega
-          have h1 := ihp hk'
-          have h3 : 2 ^ (k + 1 + 97) = 2 * 2 ^ (k + 97) := by
-            have : k + 1 + 97 = (k + 97) + 1 := by omega
-            rw [this, pow_succ]; ring
-          calc 3 ^ (k + 1 + 1) * 2 ^ 68
-              = 3 * (3 ^ (k + 1) * 2 ^ 68) := by ring
-            _ < 3 * 2 ^ (k + 97) := Nat.mul_lt_mul_of_pos_left h1 (by decide)
-            _ <= 2 * (2 * 2 ^ (k + 97)) := by omega
-            _ = 2 ^ (k + 1 + 97) := by rw [h3]; ring
+        have h23 : 2 ^ (37 - k) <= 3 ^ (37 - k) := Nat.pow_le_pow_left (by decide) _
+        have h338 : 3 ^ (k + 1) * 2 ^ (37 - k) <= 3 ^ 38 := by
+          calc 3 ^ (k + 1) * 2 ^ (37 - k)
+              <= 3 ^ (k + 1) * 3 ^ (37 - k) := Nat.mul_le_mul_left _ h23
+            _ = 3 ^ (k + 1 + (37 - k)) := (pow_add 3 _ _).symm
+            _ = 3 ^ 38 := by congr 1; omega
+        have h134 : 3 ^ 38 * 2 ^ 68 < 2 ^ 134 := by decide
+        have h134_eq : 2 ^ 134 = 2 ^ (k + 97) * 2 ^ (37 - k) := by
+          rw [<- pow_add]; congr 1; omega
+        have hmul_lt : (3 ^ (k + 1) * 2 ^ 68) * 2 ^ (37 - k) < 2 ^ (k + 97) * 2 ^ (37 - k) := by
+          have : (3 ^ (k + 1) * 2 ^ 68) * 2 ^ (37 - k) = (3 ^ (k + 1) * 2 ^ (37 - k)) * 2 ^ 68 := by ring
+          rw [this, <- h134_eq]
+          exact lt_of_le_of_lt (Nat.mul_le_mul_right _ h338) h134
+        exact Nat.lt_of_mul_lt_mul_right hmul_lt
       have hc1 := hpow_cmp S (by omega)
       have hc2 : 2 ^ S * (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) <= 3 ^ (S + 1) * 2 ^ 68 := by
         have hstep1 : 3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1 <= 3 * (BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by omega
