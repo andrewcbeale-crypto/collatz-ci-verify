@@ -66,7 +66,7 @@ theorem syracuseComp_eq_bridge (r' : Nat) (hr'_odd : Odd r') (hr'_lt : r' < 2 ^ 
     have h_nu_eq : BealeCollatz.Step38.nu2Fast 10 (3 * syracuseIterComp S r' + 1) =
         BealeCollatz.TrustedCore.nu2 (3 * BealeCollatz.TrustedCore.syracuseIter S r' + 1) := by
       rw [h_it]
-      exact nu2Fast_eq_nu2 10 _ h_m_ne h_m_lt160
+      exact nu2Fast_eq_nu2 5 _ h_m_ne h_m_lt160
     have h_odd_step : syracuseOddComp (syracuseIterComp S r') = BealeCollatz.TrustedCore.syracuseOdd (BealeCollatz.TrustedCore.syracuseIter S r') := by
       unfold syracuseOddComp BealeCollatz.TrustedCore.syracuseOdd; rw [Nat.shiftRight_eq_div_pow, h_nu_eq, h_it]
     have h_g1 : syracuseIterComp (S + 1) r' = BealeCollatz.TrustedCore.syracuseIter (S + 1) r' := by
